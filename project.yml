@@ -1,0 +1,36 @@
+name: MacOSSettings
+options:
+  bundleIdPrefix: com.terhechte
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+targets:
+  MacOSSettings:
+    type: application
+    platform: macOS
+    sources:
+      - MacOSSettings
+    info:
+      path: MacOSSettings/Info.plist
+      properties:
+        CFBundleDisplayName: System Preferences Classic
+        CFBundleName: System Preferences Classic
+        LSApplicationCategoryType: public.app-category.utilities
+        NSBluetoothAlwaysUsageDescription: System Preferences Classic shows and controls your Bluetooth devices.
+        NSAppleEventsUsageDescription: System Preferences Classic uses System Events to apply some settings.
+        NSLocationWhenInUseUsageDescription: System Preferences Classic needs location access to show the name of your Wi-Fi network.
+        NSHumanReadableCopyright: ""
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.terhechte.MacOSSettings
+        PRODUCT_NAME: System Preferences Classic
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_APP_SANDBOX: NO
+        GENERATE_INFOPLIST_FILE: NO
+        COMBINE_HIDPI_IMAGES: YES

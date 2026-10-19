@@ -1,0 +1,389 @@
+import SwiftUI
+
+// MARK: - pmset snapshot
+
+fileprivate struct PowerSnapshot {
+    var battery: [String: Int] = [:]
+    var ac: [String: Int] = [:]
+    var caps: Set<String> = []
+    var hasBattery = false
+    var statusLine = ""
+    var sched = ""
+
+    func values(for scope: PowerScope) -> [String: Int] {
+        switch scope {
+        case .battery: return battery
+        case .adapter, .all: return ac
+        }
+    }
+
+    static func load() async -> PowerSnapshot {
+        var snap = PowerSnapshot()
+        async let custom = Shell.runAsync("/usr/bin/pmset", ["-g", "custom"])
+        async let batt = Shell.runAsync("/usr/bin/pmset", ["-g", "batt"])
+        async let sched = Shell.runAsync("/usr/bin/pmset", ["-g", "sched"])
+        async let cap = Shell.runAsync("/usr/bin/pmset", ["-g", "cap"])
+        let (c, b, s, k) = await (custom, batt, sched, cap)
+
+        var section: String?
+        for line in c.out.split(separator: "\n") {
+            let trimmed = line.trimmingCharacters(in: .whitespaces)
+            if trimmed.hasSuffix(":") { section = String(trimmed.dropLast()); continue }
+            let parts = trimmed.split(separator: " ", maxSplits: 1).map(String.init)
+            guard parts.count == 2, let first = parts[1].split(separator: " ").first, let n = Int(first) else { continue }
+            if section == "Battery Power" { snap.battery[parts[0]] = n }
+            else if section == "AC Power" { snap.ac[parts[0]] = n }
+        }
+        for line in k.out.split(separator: "\n") where !line.hasSuffix(":") {
+            snap.caps.insert(line.trimmingCharacters(in: .whitespaces))
+        }
+        snap.hasBattery = b.out.contains("InternalBattery")
+        snap.statusLine = parseBattery(b.out)
+        snap.sched = s.out
+        return snap
+    }
+
+    private static func parseBattery(_ text: String) -> String {
+        guard let line = text.split(separator: "\n").first(where: { $0.contains("InternalBattery") }) else { return "" }
+        // "-InternalBattery-0 (id=…)\t80%; AC attached; not charging present: true"
+        let tail = line.split(separator: "\t", maxSplits: 1).last.map(String.init) ?? String(line)
+        let fields = tail.split(separator: ";").map { $0.trimmingCharacters(in: .whitespaces) }
+        guard let percent = fields.first else { return "" }
+        var parts = ["Battery: \(percent)"]
+        if fields.count > 1 { parts.append(fields[1].replacingOccurrences(of: "AC attached", with: "power adapter connected")) }
+        if fields.count > 2 {
+            let status = fields[2].replacingOccurrences(of: " present: true", with: "").replacingOccurrences(of: " present: false", with: "")
+            parts.append(status)
+        }
+        return parts.joined(separator: " — ")
+    }
+}
+
+fileprivate enum PowerScope {
+    case battery, adapter, all
+
+    var flag: String {
+        switch self {
+        case .battery: return "-b"
+        case .adapter: return "-c"
+        case .all: return "-a"
+        }
+    }
+}
+
+// MARK: - Pane
+
+struct EnergySaverPane: View {
+    @State private var showSchedule = false
+
+    var body: some View {
+        AsyncContent(load: { await PowerSnapshot.load() }) { snap, reload in
+            VStack(alignment: .leading, spacing: 12) {
+                if !snap.statusLine.isEmpty {
+                    Text(snap.statusLine).font(.system(size: 12)).foregroundStyle(.secondary)
+                }
+
+                if snap.hasBattery {
+                    PrefTabView {
+                        PowerPage(snap: snap, scope: .battery, reload: reload)
+                            .prefTab("Battery")
+                        PowerPage(snap: snap, scope: .adapter, reload: reload)
+                            .prefTab("Power Adapter")
+                    }
+                } else {
+                    PowerPage(snap: snap, scope: .all, reload: reload)
+                }
+
+                HStack {
+                    Spacer()
+                    Button("Schedule…") { showSchedule = true }
+                }
+                .sheet(isPresented: $showSchedule, onDismiss: reload) {
+                    ScheduleSheet(initialText: snap.sched)
+                }
+            }
+        }
+    }
+}
+
+// MARK: - One page of settings
+
+private let displaySleepStops = [1, 2, 3, 4, 5, 10, 15, 20, 30, 45, 60, 90, 120, 150, 180, 0]
+
+private func sleepLabel(_ minutes: Int) -> String {
+    if minutes == 0 { return "Never" }
+    if minutes < 60 { return minutes == 1 ? "1 min" : "\(minutes) min" }
+    let h = Double(minutes) / 60
+    if minutes % 60 == 0 { return h == 1 ? "1 hr" : "\(Int(h)) hrs" }
+    return String(format: "%.1f hrs", h)
+}
+
+private struct PowerPage: View {
+    let snap: PowerSnapshot
+    let scope: PowerScope
+    let reload: () -> Void
+
+    @State private var stopIndex: Double = 0
+
+    private var values: [String: Int] { snap.values(for: scope) }
+    private func has(_ key: String) -> Bool { snap.caps.contains(key) || values[key] != nil }
+
+    var body: some View {
+        PrefForm {
+            if has("displaysleep") {
+                PrefRow("Turn display off after:") {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Slider(value: $stopIndex, in: 0...Double(displaySleepStops.count - 1), step: 1) { editing in
+                            if !editing { commitDisplaySleep() }
+                        }
+                        .frame(width: 300)
+                        HStack {
+                            ForEach(["1 min", "15 min", "1 hr", "3 hrs", "Never"], id: \.self) { label in
+                                Text(label)
+                                if label != "Never" { Spacer() }
+                            }
+                        }
+                        .font(.system(size: 10))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 300)
+                        // Only show the value when it isn't already one of the tick labels.
+                        let current = sleepLabel(displaySleepStops[Int(stopIndex)])
+                        if !["1 min", "15 min", "1 hr", "3 hrs", "Never"].contains(current) {
+                            Text(current).font(.system(size: 11, weight: .medium))
+                        }
+                    }
+                }
+            }
+
+            Divider()
+
+            Section {
+                if has("sleep") {
+                    Toggle("Prevent your Mac from automatically sleeping when the display is off",
+                           isOn: Binding(get: { values["sleep"] == 0 }, set: setPreventSleep))
+                }
+                if has("disksleep") {
+                    Toggle("Put hard disks to sleep when possible",
+                           isOn: Binding(get: { (values["disksleep"] ?? 0) != 0 }, set: { set("disksleep", $0 ? 10 : 0) }))
+                }
+                if has("womp") {
+                    Toggle("Wake for network access",
+                           isOn: Binding(get: { values["womp"] == 1 }, set: { set("womp", $0 ? 1 : 0) }))
+                }
+                if has("powernap") {
+                    Toggle("Enable Power Nap",
+                           isOn: Binding(get: { values["powernap"] == 1 }, set: { set("powernap", $0 ? 1 : 0) }))
+                }
+                if scope != .battery && has("autorestart") {
+                    Toggle("Start up automatically after a power failure",
+                           isOn: Binding(get: { values["autorestart"] == 1 }, set: { set("autorestart", $0 ? 1 : 0) }))
+                }
+                if has("lowpowermode") {
+                    Toggle("Low Power Mode",
+                           isOn: Binding(get: { values["lowpowermode"] == 1 }, set: { set("lowpowermode", $0 ? 1 : 0) }))
+                }
+            }
+        }
+        .padding(.top, 8)
+        .onAppear { stopIndex = Double(indexForDisplaySleep(values["displaysleep"] ?? 0)) }
+    }
+
+    private func indexForDisplaySleep(_ minutes: Int) -> Int {
+        if let exact = displaySleepStops.firstIndex(of: minutes) { return exact }
+        // Between stops: choose the nearest non-zero one.
+        let candidates = displaySleepStops.enumerated().filter { $0.element != 0 }
+        return candidates.min(by: { abs($0.element - minutes) < abs($1.element - minutes) })?.offset ?? 0
+    }
+
+    private func pmset(_ args: String) {
+        _ = Shell.runAdminReporting("/usr/bin/pmset \(scope.flag) \(args)")
+        reload()
+    }
+
+    private func set(_ key: String, _ value: Int) {
+        pmset("\(key) \(value)")
+    }
+
+    private func commitDisplaySleep() {
+        let minutes = displaySleepStops[Int(stopIndex)]
+        guard minutes != (values["displaysleep"] ?? -1) else { return }
+        let sleep = values["sleep"] ?? 0
+        // The system can't sleep before the display does; keep "sleep" at or after "displaysleep".
+        if minutes != 0, sleep != 0, sleep < minutes {
+            pmset("displaysleep \(minutes) sleep \(minutes)")
+        } else {
+            pmset("displaysleep \(minutes)")
+        }
+    }
+
+    private static let previousSleepKey = "EnergySaver.previousSleep"
+
+    private func setPreventSleep(_ prevent: Bool) {
+        let current = values["sleep"] ?? 0
+        if prevent {
+            if current != 0 { UserDefaults.standard.set(current, forKey: Self.previousSleepKey + scope.flag) }
+            set("sleep", 0)
+        } else {
+            let remembered = UserDefaults.standard.integer(forKey: Self.previousSleepKey + scope.flag)
+            let display = values["displaysleep"] ?? 0
+            set("sleep", remembered > 0 ? remembered : (display > 0 ? display : 10))
+        }
+    }
+}
+
+// MARK: - Schedule sheet
+
+private struct ScheduleSheet: View {
+    let initialText: String
+    @Environment(\.dismiss) private var dismiss
+
+    private static let dayOptions: [(String, String)] = [
+        ("MTWRFSU", "Every Day"), ("MTWRF", "Weekdays"), ("SU", "Weekends"),
+        ("M", "Monday"), ("T", "Tuesday"), ("W", "Wednesday"), ("R", "Thursday"),
+        ("F", "Friday"), ("S", "Saturday"), ("U", "Sunday"),
+    ]
+
+    @State private var text = ""
+    @State private var wakeOn = false
+    @State private var wakeDays = "MTWRF"
+    @State private var wakeTime = Self.time(7, 0)
+    @State private var sleepOn = false
+    @State private var sleepKind = "sleep"
+    @State private var sleepDays = "MTWRFSU"
+    @State private var sleepTime = Self.time(22, 0)
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Schedule").font(.headline)
+
+            GroupBox("Current schedule") {
+                ScrollView {
+                    Text(text.isEmpty ? "Reading…" : Self.readable(text))
+                        .font(.system(size: 11, design: .monospaced))
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(6)
+                }
+                .frame(height: 90)
+            }
+
+            VStack(alignment: .leading, spacing: 10) {
+                row(isOn: $wakeOn, title: "Start up or wake", days: $wakeDays, time: $wakeTime)
+                HStack(spacing: 8) {
+                    Toggle("", isOn: $sleepOn).labelsHidden()
+                    Picker("", selection: $sleepKind) {
+                        Text("Sleep").tag("sleep")
+                        Text("Shut Down").tag("shutdown")
+                    }
+                    .labelsHidden().fixedSize().disabled(!sleepOn)
+                    Picker("", selection: $sleepDays) {
+                        ForEach(Self.dayOptions, id: \.0) { Text($0.1).tag($0.0) }
+                    }
+                    .labelsHidden().fixedSize().disabled(!sleepOn)
+                    DatePicker("", selection: $sleepTime, displayedComponents: .hourAndMinute)
+                        .labelsHidden().disabled(!sleepOn)
+                }
+            }
+
+            NoteText("macOS supports one repeating start-up/wake event and one repeating sleep/shut-down event.")
+
+            HStack {
+                Button("Cancel Repeating Events") { cancelRepeat() }
+                Spacer()
+                Button("Cancel") { dismiss() }
+                Button("OK") { apply() }.keyboardShortcut(.defaultAction).disabled(!wakeOn && !sleepOn)
+            }
+        }
+        .padding(20)
+        .frame(width: 500)
+        .onAppear {
+            text = initialText
+            prefill(from: initialText)
+        }
+    }
+
+    private func row(isOn: Binding<Bool>, title: String, days: Binding<String>, time: Binding<Date>) -> some View {
+        HStack(spacing: 8) {
+            Toggle(title, isOn: isOn)
+                .frame(width: 130, alignment: .leading)
+            Picker("", selection: days) {
+                ForEach(Self.dayOptions, id: \.0) { Text($0.1).tag($0.0) }
+            }
+            .labelsHidden().fixedSize().disabled(!isOn.wrappedValue)
+            DatePicker("", selection: time, displayedComponents: .hourAndMinute)
+                .labelsHidden().disabled(!isOn.wrappedValue)
+        }
+    }
+
+    private static func time(_ h: Int, _ m: Int) -> Date {
+        Calendar.current.date(bySettingHour: h, minute: m, second: 0, of: Date()) ?? Date()
+    }
+
+    private static func formatted(_ date: Date) -> String {
+        let c = Calendar.current
+        return String(format: "%02d:%02d:00", c.component(.hour, from: date), c.component(.minute, from: date))
+    }
+
+    /// Best-effort parse of the "Repeating power events:" block of `pmset -g sched`.
+    private func prefill(from text: String) {
+        guard let range = text.range(of: "Repeating power events:") else { return }
+        let block = text[range.upperBound...].split(separator: "\n")
+        for line in block {
+            let l = line.lowercased()
+            let isWake = l.contains("wake") || l.contains("poweron") || l.contains("power on")
+            let isDown = l.contains("sleep") || l.contains("shutdown") || l.contains("shut down")
+            guard isWake || isDown else { continue }
+            let days = l.contains("weekdays") ? "MTWRF" : l.contains("weekends") ? "SU" : "MTWRFSU"
+            let date = Self.parseTime(l) ?? Self.time(isWake ? 7 : 22, 0)
+            if isWake { wakeOn = true; wakeDays = days; wakeTime = date }
+            else { sleepOn = true; sleepDays = days; sleepTime = date; sleepKind = l.contains("shut") ? "shutdown" : "sleep" }
+        }
+    }
+
+    private static func parseTime(_ line: String) -> Date? {
+        guard let match = line.range(of: #"\d{1,2}:\d{2}\s*(am|pm)?"#, options: .regularExpression) else { return nil }
+        let raw = String(line[match]).replacingOccurrences(of: " ", with: "").uppercased()
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        for format in ["h:mma", "H:mm"] {
+            formatter.dateFormat = format
+            if let d = formatter.date(from: raw) {
+                let c = Calendar.current.dateComponents([.hour, .minute], from: d)
+                return time(c.hour ?? 0, c.minute ?? 0)
+            }
+        }
+        return nil
+    }
+
+    private func apply() {
+        var args = ["repeat"]
+        if wakeOn { args += ["wakeorpoweron", wakeDays, Self.formatted(wakeTime)] }
+        if sleepOn { args += [sleepKind, sleepDays, Self.formatted(sleepTime)] }
+        let command = "/usr/bin/pmset " + args.map(Shell.quote).joined(separator: " ")
+        if Shell.runAdminReporting(command) { refreshText(); dismiss() }
+    }
+
+    private func cancelRepeat() {
+        if Shell.runAdminReporting("/usr/bin/pmset repeat cancel") {
+            wakeOn = false; sleepOn = false
+            refreshText()
+        }
+    }
+
+    /// Makes `pmset -g sched` readable: drops events macOS schedules for itself (calendar alarms, etc.)
+    /// and the internal "by 'owner'" suffixes.
+    static func readable(_ raw: String) -> String {
+        let lines = raw.split(separator: "\n").map(String.init).filter { !$0.contains("user-invisible") }
+        let cleaned = lines.map { line in
+            line.replacingOccurrences(of: #" by '[^']*'"#, with: "", options: .regularExpression)
+                .replacingOccurrences(of: #"^\s*\[\d+\]\s*"#, with: "  ", options: .regularExpression)
+        }
+        let result = cleaned.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+        let meaningful = result.filter { !$0.hasSuffix(":") }
+        return meaningful.isEmpty ? "No scheduled events." : result.joined(separator: "\n")
+    }
+
+    private func refreshText() {
+        Task { text = await Shell.runAsync("/usr/bin/pmset", ["-g", "sched"]).out }
+    }
+}

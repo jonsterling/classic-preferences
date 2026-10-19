@@ -1,0 +1,75 @@
+import SwiftUI
+
+/// Classic System Preferences width.
+let preferencesWindowWidth: CGFloat = 668
+
+struct MainView: View {
+    @Bindable var model: AppModel
+
+    var body: some View {
+        Group {
+            if let pane = model.currentPane {
+                PaneHost(pane: pane)
+                    .id(pane.id)
+            } else {
+                GridView()
+            }
+        }
+        .frame(width: preferencesWindowWidth)
+        .fixedSize(horizontal: false, vertical: true)
+        .environment(model)
+        .navigationTitle(model.currentPane?.title ?? "System Preferences")
+        .toolbar {
+            ToolbarItemGroup(placement: .navigation) {
+                ControlGroup {
+                    Button { model.goBack() } label: { Image(systemName: "chevron.left") }
+                        .disabled(!model.canGoBack)
+                        .help("Back")
+                    Button { model.goForward() } label: { Image(systemName: "chevron.right") }
+                        .disabled(!model.canGoForward)
+                        .help("Forward")
+                }
+                .controlGroupStyle(.navigation)
+
+                Button { model.showAll() } label: { Image(systemName: "square.grid.4x3.fill") }
+                    .help("Show All")
+            }
+        }
+        .searchable(text: $model.searchText, placement: .toolbar, prompt: "Search")
+        .onSubmit(of: .search) {
+            if let first = model.searchResults.first { model.open(first.id) }
+        }
+        .alert("System Preferences", isPresented: Binding(
+            get: { model.errorMessage != nil },
+            set: { if !$0 { model.errorMessage = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(model.errorMessage ?? "")
+        }
+    }
+}
+
+/// Hosts a single pane plus the footer with the System Settings fallback.
+struct PaneHost: View {
+    let pane: Pane
+
+    var body: some View {
+        VStack(spacing: 0) {
+            pane.makeView()
+                .padding(20)
+                .frame(maxWidth: .infinity, alignment: .top)
+
+            if let settingsID = pane.settingsID {
+                Divider()
+                HStack {
+                    Spacer()
+                    Button("Open in System Settings…") { DeepLink.open(settingsID) }
+                        .controlSize(.small)
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+            }
+        }
+    }
+}
