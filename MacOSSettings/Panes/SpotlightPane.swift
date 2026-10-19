@@ -88,7 +88,7 @@ private struct VolumeRow: View {
                 if volume.isEnabled {
                     Button("Rebuild Index…") { rebuild() }
                         .controlSize(.small)
-                        .searchTarget("spotlight.rebuild-index")
+                        .searchTarget("spotlight.rebuild-index", bookmarkable: false)
                 }
             }
         }

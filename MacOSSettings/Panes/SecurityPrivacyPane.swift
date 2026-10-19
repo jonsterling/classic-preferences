@@ -225,10 +225,10 @@ private struct FirewallTab: View {
                 Button("Firewall Options…") { showOptions = true }
                     .disabled(state?.enabled != true)
                     .searchTarget("security.firewall-options")
-                    .searchTarget("security.firewall-block-all")
-                    .searchTarget("security.firewall-allow-builtin")
-                    .searchTarget("security.firewall-allow-signed")
-                    .searchTarget("security.firewall-stealth-mode")
+                    .searchTarget("security.firewall-block-all", bookmarkable: false)
+                    .searchTarget("security.firewall-allow-builtin", bookmarkable: false)
+                    .searchTarget("security.firewall-allow-signed", bookmarkable: false)
+                    .searchTarget("security.firewall-stealth-mode", bookmarkable: false)
             }
             NoteText("Changing firewall settings asks for an administrator password.")
             Spacer(minLength: 0)

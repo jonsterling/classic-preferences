@@ -5,6 +5,7 @@ let preferencesWindowWidth: CGFloat = 668
 
 struct MainView: View {
     @Bindable var model: AppModel
+    @State private var showBookmarks = false
 
     var body: some View {
         Group {
@@ -38,6 +39,14 @@ struct MainView: View {
 
                 Button { model.showAll() } label: { Image(systemName: "square.grid.4x3.fill") }
                     .help("Show All")
+
+                Button { showBookmarks.toggle() } label: {
+                    Image(systemName: Bookmarks.shared.ids.isEmpty ? "bookmark" : "bookmark.fill")
+                }
+                .help("Bookmarks")
+                .popover(isPresented: $showBookmarks, arrowEdge: .bottom) {
+                    BookmarksView { showBookmarks = false }
+                }
             }
         }
         .searchable(text: $model.searchText, placement: .toolbar, prompt: "Search")

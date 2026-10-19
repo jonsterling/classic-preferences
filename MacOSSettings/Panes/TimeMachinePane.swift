@@ -217,7 +217,7 @@ struct TimeMachinePane: View {
                     .searchTarget("timemachine.select-backup-disk")
                 Button("Options…") { showOptions = true }
                     .searchTarget("timemachine.options")
-                    .searchTarget("timemachine.exclude-items")
+                    .searchTarget("timemachine.exclude-items", bookmarkable: false)
             }
             .disabled(busy)
             NoteText("Back Up Now, Stop Backup and Back Up Automatically ask for an administrator password.")

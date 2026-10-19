@@ -1,9 +1,11 @@
 import AppKit
+import SwiftUI
 
 /// Development aid: `"System Preferences Classic" -snapshot <dir> [-panes grid,general,dock]`
 /// renders the icon grid and each pane (or only the listed ones) of our own window to PNG files,
 /// then quits. Items can also be `search:<query>` (types into the search field), `setting:<catalog id>`
-/// (opens a search result) or `ask:<query>` (searches, then lets Apple Intelligence pick). Uses `cacheDisplay`, so no Screen Recording permission is needed.
+/// (opens a search result), `ask:<query>` (searches, then lets Apple Intelligence pick) or `bookmarks` (the
+/// bookmarks popover). `-Bookmarks '(id, id)'` presets bookmarks without changing the saved ones. Uses `cacheDisplay`, so no Screen Recording permission is needed.
 /// (User-defaults style arguments are used because bare path arguments make AppKit treat the
 /// launch as "open these documents" and skip creating the main window.)
 @MainActor
@@ -38,6 +40,10 @@ enum Snapshotter {
                     if let index = SettingsSearch.shared.catalog?.index(of: setting) { model.open(setting: index) }
                     // While the control is spotlighted; `-settingWait` for panes that load slowly.
                     wait = UserDefaults.standard.object(forKey: "settingWait") as? Double ?? 1.2
+                } else if id == "bookmarks" {
+                    // The popover is its own window; render its content offscreen instead.
+                    renderOffscreen(BookmarksView(), to: directory.appendingPathComponent("bookmarks.png"))
+                    continue
                 } else if let id {
                     model.open(id)
                 } else {
@@ -50,6 +56,21 @@ enum Snapshotter {
             }
             NSApp.terminate(nil)
         }
+    }
+
+    private static func renderOffscreen<V: View>(_ view: V, to url: URL) {
+        let host = NSHostingView(rootView: view.padding(1).background(Color(nsColor: .windowBackgroundColor)))
+        let size = host.fittingSize
+        let window = NSWindow(contentRect: NSRect(origin: CGPoint(x: -10_000, y: -10_000), size: size),
+                              styleMask: .borderless, backing: .buffered, defer: false)
+        window.appearance = NSApp.effectiveAppearance
+        window.contentView = host
+        window.orderFrontRegardless()
+        host.layoutSubtreeIfNeeded()
+        guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { return }
+        host.cacheDisplay(in: host.bounds, to: rep)
+        try? rep.representation(using: .png, properties: [:])?.write(to: url)
+        window.orderOut(nil)
     }
 
     private static func capture(to url: URL) {

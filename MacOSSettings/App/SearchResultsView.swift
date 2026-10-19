@@ -75,7 +75,15 @@ private struct ResultRow: View {
                     PaneIconView(icon: pane.icon, size: 20)
                 }
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(catalog.title(of: hit.setting)).lineLimit(1)
+                    HStack(spacing: 4) {
+                        Text(catalog.title(of: hit.setting)).lineLimit(1)
+                        if Bookmarks.shared.contains(hit.id) {
+                            Image(systemName: "bookmark.fill")
+                                .font(.system(size: 9))
+                                .foregroundStyle(selected ? Color.white : Color.orange)
+                                .help("Bookmarked")
+                        }
+                    }
                     if location.tab != nil || location.section != nil || catalog.settings[hit.setting].id.contains(".") {
                         Text(search.locationText(for: hit.setting))
                             .font(.system(size: 10))

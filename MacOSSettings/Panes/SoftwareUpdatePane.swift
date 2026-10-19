@@ -86,12 +86,12 @@ struct SoftwareUpdatePane: View {
                     Spacer()
                     Button("Advanced…") { showAdvanced = true }
                         .searchTarget("softwareupdate.advanced")
-                        .searchTarget("softwareupdate.check-for-updates-automatically")
-                        .searchTarget("softwareupdate.download-new-updates")
-                        .searchTarget("softwareupdate.install-macos-updates")
-                        .searchTarget("softwareupdate.install-app-updates")
-                        .searchTarget("softwareupdate.install-security-responses")
-                        .searchTarget("softwareupdate.open-in-system-settings")
+                        .searchTarget("softwareupdate.check-for-updates-automatically", bookmarkable: false)
+                        .searchTarget("softwareupdate.download-new-updates", bookmarkable: false)
+                        .searchTarget("softwareupdate.install-macos-updates", bookmarkable: false)
+                        .searchTarget("softwareupdate.install-app-updates", bookmarkable: false)
+                        .searchTarget("softwareupdate.install-security-responses", bookmarkable: false)
+                        .searchTarget("softwareupdate.open-in-system-settings", bookmarkable: false)
                 }
                 NoteText("Your Mac will check for updates and, depending on your Advanced settings, download and install them in the background. Changes require an administrator password.")
                     .padding(.leading, 20)

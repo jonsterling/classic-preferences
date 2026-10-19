@@ -74,7 +74,7 @@ final class SettingsSearch {
             results = []
             return
         }
-        results = Array(engine.search(query, useSemantic: false).prefix(Self.maxResults))
+        results = Array(engine.search(query, useSemantic: false, boosted: Set(Bookmarks.shared.ids)).prefix(Self.maxResults))
         if offersAsk, !prewarmed {
             prewarmed = true
             SettingPicker.prewarm()
@@ -87,10 +87,11 @@ final class SettingsSearch {
         refineTask?.cancel()
         guard let engine, engine.semantic != nil, !query.isEmpty else { return }
         let query = query
+        let boosted = Set(Bookmarks.shared.ids)
         refineTask = Task { @MainActor in
             try? await Task.sleep(for: delay)
             guard !Task.isCancelled else { return }
-            let hits = await Task.detached(priority: .userInitiated) { engine.search(query) }.value
+            let hits = await Task.detached(priority: .userInitiated) { engine.search(query, boosted: boosted) }.value
             guard !Task.isCancelled, query == self.query else { return }
             let selected = rows.indices.contains(selection) ? rows[selection] : nil
             results = Array(hits.prefix(Self.maxResults))

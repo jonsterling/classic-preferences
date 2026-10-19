@@ -28,21 +28,24 @@ final class SettingsSearchEngine: @unchecked Sendable {
         set { lock.withLock { semanticIndex = newValue } }
     }
 
-    /// Results worth showing, best first.
-    func search(_ query: String, useSemantic: Bool = true, limit: Int = 12) -> [SearchHit] {
-        let hits = rank(query, useSemantic: useSemantic)
+    /// Results worth showing, best first. Settings in `boosted` (bookmarks) rank higher.
+    func search(_ query: String, useSemantic: Bool = true, boosted: Set<String> = [], limit: Int = 12) -> [SearchHit] {
+        let hits = rank(query, useSemantic: useSemantic, boosted: boosted)
         guard let top = hits.first?.score else { return [] }
         return Array(hits.prefix { $0.score >= Self.minimumScore && $0.score >= top * 0.55 }.prefix(limit))
     }
 
     /// The best `count` settings regardless of thresholds, for the language model to choose from.
     func candidates(for query: String, count: Int = 8) -> [SearchHit] {
-        Array(rank(query, useSemantic: true).prefix(count))
+        Array(rank(query, useSemantic: true, boosted: []).prefix(count))
     }
+
+    /// Added to a bookmarked setting's score, enough to put a matching bookmark above equally good matches.
+    static let bookmarkBoost = 0.15
 
     static let minimumScore = 0.4
 
-    private func rank(_ query: String, useSemantic: Bool) -> [SearchHit] {
+    private func rank(_ query: String, useSemantic: Bool, boosted: Set<String>) -> [SearchHit] {
         let lexicalScores = lexical.scores(for: query)
         let similarities = useSemantic ? (semantic?.similarities(for: query) ?? [:]) : [:]
 
@@ -50,8 +53,9 @@ final class SettingsSearchEngine: @unchecked Sendable {
         for setting in Set(lexicalScores.keys).union(similarities.keys) {
             let lex = lexicalScores[setting] ?? 0
             let sem = Self.normalize(similarity: similarities[setting] ?? 0)
-            let score = max(lex, 0.85 * sem) + 0.1 * min(lex, sem)
+            var score = max(lex, 0.85 * sem) + 0.1 * min(lex, sem)
             guard score > 0 else { continue }
+            if boosted.contains(catalog.settings[setting].id) { score += Self.bookmarkBoost }
             hits.append(SearchHit(setting: setting, id: catalog.settings[setting].id, score: score, lexical: lex, semantic: sem))
         }
         // Ties (a word that matches a whole pane and one of its settings): the specific setting first.

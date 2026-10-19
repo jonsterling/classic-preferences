@@ -169,7 +169,7 @@ struct BluetoothPane: View {
                 Button(device.connected ? "Disconnect" : "Connect") { toggle(device) }
                     .controlSize(.small)
                     .disabled(!isOn)
-                    .searchTarget("bluetooth.connect-disconnect")
+                    .searchTarget("bluetooth.connect-disconnect", bookmarkable: false)
             }
         }
         .padding(.horizontal, 10).padding(.vertical, 6)

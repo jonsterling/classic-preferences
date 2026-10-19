@@ -29,6 +29,10 @@ understands other wordings ("monitor", "screen too yellow", "taskbar"), unfinish
 
 Other languages can be added as `SearchPhrasings.<lang>.json` (see `DEVELOPING.md`).
 
+Opening a result spotlights the control. **Bookmarks**: right-click (or Control-click) a setting and choose "Add to
+Bookmarks". Bookmarked settings get a small orange dot, are listed under the bookmark button in the toolbar, and rank
+first in search.
+
 ## What each pane can do
 
 ✅ native · 🔒 admin password · ↗ opens System Settings

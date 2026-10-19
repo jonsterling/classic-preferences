@@ -138,13 +138,13 @@ struct ExtensionsPane: View {
                     Label(g.rawValue, systemImage: g.symbol).tag(g)
                 }
                 .frame(width: 170)
-                .searchTarget("extensions.actions")
-                .searchTarget("extensions.finder")
-                .searchTarget("extensions.share-menu")
-                .searchTarget("extensions.quick-look")
-                .searchTarget("extensions.photos-editing")
-                .searchTarget("extensions.file-providers")
-                .searchTarget("extensions.other")
+                .searchTarget("extensions.actions", bookmarkable: false)
+                .searchTarget("extensions.finder", bookmarkable: false)
+                .searchTarget("extensions.share-menu", bookmarkable: false)
+                .searchTarget("extensions.quick-look", bookmarkable: false)
+                .searchTarget("extensions.photos-editing", bookmarkable: false)
+                .searchTarget("extensions.file-providers", bookmarkable: false)
+                .searchTarget("extensions.other", bookmarkable: false)
 
                 Group {
                     if let items {
@@ -200,7 +200,7 @@ struct ExtensionsPane: View {
         HStack(spacing: 8) {
             Toggle("", isOn: Binding(get: { item.isEnabled }, set: { toggle(item, $0) }))
                 .labelsHidden()
-                .searchTarget("extensions.enable-extension")
+                .searchTarget("extensions.enable-extension", bookmarkable: false)
             Image(nsImage: NSWorkspace.shared.icon(forFile: item.iconPath))
                 .resizable().frame(width: 24, height: 24)
             VStack(alignment: .leading, spacing: 1) {

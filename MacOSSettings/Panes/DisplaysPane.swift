@@ -282,7 +282,7 @@ private struct NightShiftTab: View {
                     }
                     .fixedSize()
                     .searchTarget("displays.night-shift-schedule")
-                    .searchTarget("displays.night-shift-custom-times")
+                    .searchTarget("displays.night-shift-custom-times", bookmarkable: false)
 
                     if mode == .custom {
                         PrefRow("From:") {

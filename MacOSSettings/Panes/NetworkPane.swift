@@ -361,9 +361,9 @@ private struct ServiceDetailView: View {
                 Button("Advanced…", action: onAdvanced)
                     .disabled(detail == nil || service.disabled)
                     .searchTarget("network.advanced")
-                    .searchTarget("network.manual-ip")
-                    .searchTarget("network.edit-dns-servers")
-                    .searchTarget("network.edit-search-domains")
+                    .searchTarget("network.manual-ip", bookmarkable: false)
+                    .searchTarget("network.edit-dns-servers", bookmarkable: false)
+                    .searchTarget("network.edit-search-domains", bookmarkable: false)
             }
         }
     }
@@ -429,7 +429,7 @@ private struct ServiceDetailView: View {
             }
         }
         .searchTarget("network.network-name")
-        .searchTarget("network.location-services-for-wifi")
+        .searchTarget("network.location-services-for-wifi", bookmarkable: false)
     }
 }
 

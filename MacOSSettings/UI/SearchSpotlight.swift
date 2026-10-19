@@ -2,12 +2,16 @@ import SwiftUI
 import AppKit
 
 // Like the classic app: opening a search result dims the pane and puts a spotlight on the matching control.
+// The same tag makes the control bookmarkable: right-click → "Add to Bookmarks", shown with a dot beside it.
 
 extension View {
     /// Marks this control (or row) as the place of search catalog entry `id` ("general.appearance"). Opening that
-    /// search result scrolls it into view and spotlights it for a moment.
-    func searchTarget(_ id: String) -> some View {
-        modifier(SearchTargetModifier(id: id))
+    /// search result scrolls it into view and spotlights it for a moment, and right-clicking it offers to bookmark it.
+    ///
+    /// Pass `bookmarkable: false` where the view only stands in for the setting (the button opening the sheet that
+    /// holds it, a list of categories) or repeats on every row of a list.
+    func searchTarget(_ id: String, bookmarkable: Bool = true) -> some View {
+        modifier(SearchTargetModifier(id: id, bookmarkable: bookmarkable))
     }
 }
 
@@ -21,10 +25,30 @@ struct SearchSpotlightKey: PreferenceKey {
 
 private struct SearchTargetModifier: ViewModifier {
     let id: String
+    let bookmarkable: Bool
     @State private var active = false
     @State private var generation = UUID()
 
     func body(content: Content) -> some View {
+        if bookmarkable {
+            spotlighted(content)
+                .overlay(alignment: .topLeading) {
+                    // Beside the first line, so rows with a subtitle or a slider keep it next to their title.
+                    if Bookmarks.shared.contains(id) { BookmarkDot().offset(x: -12, y: 5.5) }
+                }
+                .contextMenu {
+                    if Bookmarks.shared.contains(id) {
+                        Button("Remove from Bookmarks", systemImage: "bookmark.slash") { Bookmarks.shared.remove(id) }
+                    } else {
+                        Button("Add to Bookmarks", systemImage: "bookmark") { Bookmarks.shared.toggle(id) }
+                    }
+                }
+        } else {
+            spotlighted(content)
+        }
+    }
+
+    private func spotlighted(_ content: Content) -> some View {
         content
             // `transform…` keeps a spotlight published by a tagged child (chained or nested tags).
             .transformAnchorPreference(key: SearchSpotlightKey.self, value: .bounds) { value, anchor in
@@ -97,5 +121,16 @@ struct SearchSpotlight: View {
         }
         .allowsHitTesting(false)
         .transition(.opacity)
+    }
+}
+
+/// The subtle marker beside a bookmarked control.
+struct BookmarkDot: View {
+    var body: some View {
+        Circle()
+            .fill(Color.orange)
+            .frame(width: 6, height: 6)
+            .help("Bookmarked")
+            .accessibilityLabel("Bookmarked")
     }
 }

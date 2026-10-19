@@ -99,9 +99,9 @@ struct EnergySaverPane: View {
                     Spacer()
                     Button("Schedule…") { showSchedule = true }
                         .searchTarget("energy.schedule")
-                        .searchTarget("energy.schedule-start-up-or-wake")
-                        .searchTarget("energy.schedule-sleep-shut-down")
-                        .searchTarget("energy.cancel-repeating-events")
+                        .searchTarget("energy.schedule-start-up-or-wake", bookmarkable: false)
+                        .searchTarget("energy.schedule-sleep-shut-down", bookmarkable: false)
+                        .searchTarget("energy.cancel-repeating-events", bookmarkable: false)
                 }
                 .sheet(isPresented: $showSchedule, onDismiss: reload) {
                     ScheduleSheet(initialText: snap.sched)

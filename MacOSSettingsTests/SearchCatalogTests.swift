@@ -73,7 +73,7 @@ struct SearchCatalogTests {
     }
 
     @Test func everyControlEntryIsTaggedOnce() throws {
-        let tagPattern = try Regex(#"\.searchTarget\("([^"]+)"\)"#)
+        let tagPattern = try Regex(#"\.searchTarget\("([^"]+)""#)
         for (pane, source) in Self.paneSources {
             let tags = source.matches(of: tagPattern).map { String($0.output[1].substring!) }
             let controls = Self.catalog.settings.filter { $0.location.pane == pane && !Self.isContainer($0) }.map(\.id)
