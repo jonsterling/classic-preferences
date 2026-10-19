@@ -366,8 +366,9 @@ struct PrefTabView<Content: View>: View {
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .top)
-                    .padding(.top, 18)
-                    .padding([.horizontal, .bottom], 6)
+                    .padding(.top, 24)
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 16)
                 }
                 .padding(.top, 11)
 
