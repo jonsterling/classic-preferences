@@ -16,22 +16,50 @@ final class AppModel {
         didSet {
             // Like the classic app: typing a search returns to the icon grid.
             if !searchText.isEmpty, currentID != nil { navigate(to: nil) }
+            SettingsSearch.shared.update(searchText)
         }
     }
+
+    /// Tab (`PrefTabView` title) and sidebar item to select once the opened pane appears; cleared when consumed.
+    var pendingTab: String?
+    var pendingSection: String?
+    /// Search catalog id of the control to spotlight once it appears (see `searchTarget(_:)`).
+    var pendingHighlight: String?
+    private var highlightRequested = Date.distantPast
 
     var currentPane: Pane? { currentID.flatMap(PaneRegistry.pane(id:)) }
     var canGoBack: Bool { !backStack.isEmpty }
     var canGoForward: Bool { !forwardStack.isEmpty }
     var isSearching: Bool { !searchText.trimmingCharacters(in: .whitespaces).isEmpty }
 
-    var searchResults: [Pane] {
-        guard isSearching else { return [] }
-        return PaneRegistry.all.filter { $0.matches(searchText) }
+    /// Panes containing a current search result, spotlighted in the grid.
+    var matchingPaneIDs: Set<String> {
+        guard isSearching, let catalog = SettingsSearch.shared.catalog else { return [] }
+        return Set(SettingsSearch.shared.results.map { catalog.settings[$0.setting].location.pane })
     }
 
-    func open(_ id: String) {
+    func open(_ id: String, tab: String? = nil, section: String? = nil) {
         searchText = ""
+        pendingTab = tab
+        pendingSection = section
+        pendingHighlight = nil
         navigate(to: id)
+    }
+
+    /// Opens the pane of a search catalog entry at its tab and sidebar item.
+    func open(setting: Int) {
+        guard let entry = SettingsSearch.shared.catalog?.settings[setting] else { return }
+        open(entry.location.pane, tab: entry.location.tab, section: entry.location.section)
+        pendingHighlight = entry.id
+        highlightRequested = Date()
+    }
+
+    /// True (once) if the control for `id` should be spotlighted now. Requests expire after a few seconds, so
+    /// switching to a tab later doesn't flash an old result.
+    func consumeHighlight(_ id: String) -> Bool {
+        guard pendingHighlight == id, Date().timeIntervalSince(highlightRequested) < 4 else { return false }
+        pendingHighlight = nil
+        return true
     }
 
     func showAll() {
@@ -39,12 +67,18 @@ final class AppModel {
     }
 
     func goBack() {
+        pendingTab = nil
+        pendingSection = nil
+        pendingHighlight = nil
         guard let previous = backStack.popLast() else { return }
         forwardStack.append(currentID)
         currentID = previous
     }
 
     func goForward() {
+        pendingTab = nil
+        pendingSection = nil
+        pendingHighlight = nil
         guard let next = forwardStack.popLast() else { return }
         backStack.append(currentID)
         currentID = next

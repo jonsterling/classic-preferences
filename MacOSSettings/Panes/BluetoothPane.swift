@@ -101,11 +101,14 @@ struct BluetoothPane: View {
         VStack(spacing: 12) {
             BluetoothGlyph(on: isOn).frame(width: 96, height: 96).padding(.top, 20)
             Text("Bluetooth: \(power == nil ? "Unavailable" : (isOn ? "On" : "Off"))").fontWeight(.semibold)
+                .searchTarget("bluetooth.status")
             if let power {
                 Button(power ? "Turn Bluetooth Off" : "Turn Bluetooth On") { setPower(!power) }
+                    .searchTarget("bluetooth.power")
             }
             if isOn, !computerName.isEmpty {
                 NoteText("Now discoverable as “\(computerName)”.").multilineTextAlignment(.center)
+                    .searchTarget("bluetooth.discoverable-name")
             }
             Spacer()
         }
@@ -138,10 +141,12 @@ struct BluetoothPane: View {
             }
             .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.secondary.opacity(0.4)))
             .frame(maxHeight: .infinity)
+            .searchTarget("bluetooth.device-list")
 
             SystemSettingsLink(title: "Pair new devices or remove paired devices…",
                                paneID: "com.apple.BluetoothSettings",
                                detail: "Pairing and removal are only available in System Settings.")
+                .searchTarget("bluetooth.pair-remove")
         }
     }
 
@@ -164,6 +169,7 @@ struct BluetoothPane: View {
                 Button(device.connected ? "Disconnect" : "Connect") { toggle(device) }
                     .controlSize(.small)
                     .disabled(!isOn)
+                    .searchTarget("bluetooth.connect-disconnect")
             }
         }
         .padding(.horizontal, 10).padding(.vertical, 6)

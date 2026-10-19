@@ -81,6 +81,7 @@ struct EnergySaverPane: View {
             VStack(alignment: .leading, spacing: 12) {
                 if !snap.statusLine.isEmpty {
                     Text(snap.statusLine).font(.system(size: 12)).foregroundStyle(.secondary)
+                        .searchTarget("energy.battery-status")
                 }
 
                 if snap.hasBattery {
@@ -97,6 +98,10 @@ struct EnergySaverPane: View {
                 HStack {
                     Spacer()
                     Button("Schedule…") { showSchedule = true }
+                        .searchTarget("energy.schedule")
+                        .searchTarget("energy.schedule-start-up-or-wake")
+                        .searchTarget("energy.schedule-sleep-shut-down")
+                        .searchTarget("energy.cancel-repeating-events")
                 }
                 .sheet(isPresented: $showSchedule, onDismiss: reload) {
                     ScheduleSheet(initialText: snap.sched)
@@ -153,6 +158,7 @@ private struct PowerPage: View {
                         }
                     }
                 }
+                .searchTarget("energy.turn-display-off")
             }
 
             Divider()
@@ -161,26 +167,32 @@ private struct PowerPage: View {
                 if has("sleep") {
                     Toggle("Prevent your Mac from automatically sleeping when the display is off",
                            isOn: Binding(get: { values["sleep"] == 0 }, set: setPreventSleep))
+                    .searchTarget("energy.prevent-sleep")
                 }
                 if has("disksleep") {
                     Toggle("Put hard disks to sleep when possible",
                            isOn: Binding(get: { (values["disksleep"] ?? 0) != 0 }, set: { set("disksleep", $0 ? 10 : 0) }))
+                    .searchTarget("energy.hard-disks-sleep")
                 }
                 if has("womp") {
                     Toggle("Wake for network access",
                            isOn: Binding(get: { values["womp"] == 1 }, set: { set("womp", $0 ? 1 : 0) }))
+                    .searchTarget("energy.wake-for-network-access")
                 }
                 if has("powernap") {
                     Toggle("Enable Power Nap",
                            isOn: Binding(get: { values["powernap"] == 1 }, set: { set("powernap", $0 ? 1 : 0) }))
+                    .searchTarget("energy.power-nap")
                 }
                 if scope != .battery && has("autorestart") {
                     Toggle("Start up automatically after a power failure",
                            isOn: Binding(get: { values["autorestart"] == 1 }, set: { set("autorestart", $0 ? 1 : 0) }))
+                    .searchTarget("energy.start-after-power-failure")
                 }
                 if has("lowpowermode") {
                     Toggle("Low Power Mode",
                            isOn: Binding(get: { values["lowpowermode"] == 1 }, set: { set("lowpowermode", $0 ? 1 : 0) }))
+                    .searchTarget("energy.low-power-mode")
                 }
             }
         }

@@ -148,6 +148,7 @@ struct TimeMachinePane: View {
                 Text("Time Machine").font(.system(size: 14, weight: .semibold))
                 if info.destination != nil {
                     Toggle("Back Up Automatically", isOn: Binding(get: { autoBackup }, set: setAutoBackup))
+                        .searchTarget("timemachine.back-up-automatically")
                 }
             }
             .frame(width: 190)
@@ -176,9 +177,11 @@ struct TimeMachinePane: View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(d.name).font(.system(size: 14, weight: .semibold))
+                    .searchTarget("timemachine.backup-disk")
                 Text(d.kind.isEmpty ? "Backup disk" : "\(d.kind) backup disk").foregroundStyle(.secondary)
                 if let used = d.bytesUsed, let free = d.bytesAvailable {
                     NoteText("\(Self.bytes(free)) available of \(Self.bytes(used + free))")
+                        .searchTarget("timemachine.backup-disk-space")
                 }
             }
             Divider()
@@ -186,14 +189,17 @@ struct TimeMachinePane: View {
                 GridRow {
                     Text("Latest backup:").foregroundStyle(.secondary).gridColumnAlignment(.trailing)
                     Text(info.latestBackup ?? "None")
+                        .searchTarget("timemachine.latest-backup")
                 }
                 GridRow {
                     Text("Next backup:").foregroundStyle(.secondary)
                     Text(nextBackup(info))
+                        .searchTarget("timemachine.next-backup")
                 }
                 GridRow {
                     Text("Status:").foregroundStyle(.secondary)
                     statusView(info.status)
+                        .searchTarget("timemachine.backup-status")
                 }
             }
             if info.status.running, let p = info.status.percent {
@@ -202,11 +208,16 @@ struct TimeMachinePane: View {
             HStack {
                 if info.status.running {
                     Button("Stop Backup") { run("/usr/bin/tmutil stopbackup") }
+                        .searchTarget("timemachine.stop-backup")
                 } else {
                     Button("Back Up Now") { run("/usr/bin/tmutil startbackup") }
+                        .searchTarget("timemachine.back-up-now")
                 }
                 Button("Select Disk…") { openSettings() }
+                    .searchTarget("timemachine.select-backup-disk")
                 Button("Options…") { showOptions = true }
+                    .searchTarget("timemachine.options")
+                    .searchTarget("timemachine.exclude-items")
             }
             .disabled(busy)
             NoteText("Back Up Now, Stop Backup and Back Up Automatically ask for an administrator password.")

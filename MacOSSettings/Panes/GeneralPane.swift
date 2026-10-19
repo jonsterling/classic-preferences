@@ -35,6 +35,7 @@ struct GeneralPane: View {
             }
             .pickerStyle(.radioGroup)
             .horizontalRadioGroupLayout()
+            .searchTarget("general.appearance")
 
             PrefRow("Accent color:") {
                 HStack(spacing: 7) {
@@ -45,16 +46,20 @@ struct GeneralPane: View {
                     }
                 }
             }
+            .searchTarget("general.accent-color")
 
             DefaultsPicker(title: "Highlight color:", domain: Prefs.global, key: "AppleHighlightColor",
                            defaultValue: nil, options: Self.highlightColors, kicks: Self.colorKicks)
+                .searchTarget("general.highlight-color")
 
             DefaultsPicker(title: "Sidebar icon size:", domain: Prefs.global, key: "NSTableViewDefaultSizeMode",
                            defaultValue: 2, options: [(1, "Small"), (2, "Medium"), (3, "Large")])
+                .searchTarget("general.sidebar-icon-size")
 
             DefaultsToggle(title: "Allow wallpaper tinting in windows", domain: Prefs.global,
                            key: "AppleReduceDesktopTinting", defaultValue: true, inverted: true,
                            kicks: [.notify("AppleReduceDesktopTintingChanged")])
+                .searchTarget("general.wallpaper-tinting")
 
             Divider()
 
@@ -64,24 +69,30 @@ struct GeneralPane: View {
                                      ("WhenScrolling", "When scrolling"),
                                      ("Always", "Always")],
                            style: .radio, kicks: [.notify("AppleShowScrollBarsSettingChanged")])
+                .searchTarget("general.show-scroll-bars")
 
             DefaultsPicker(title: "Click in the scroll bar to:", domain: Prefs.global, key: "AppleScrollerPagingBehavior",
                            defaultValue: false,
                            options: [(false, "Jump to the next page"), (true, "Jump to the spot that’s clicked")],
                            style: .radio, kicks: [.notify("AppleNoRedisplayAppearancePreferenceChanged")])
+                .searchTarget("general.scroll-bar-click")
 
             Divider()
 
             DefaultBrowserPicker()
+                .searchTarget("general.default-web-browser")
 
             DefaultsPicker(title: "Prefer tabs:", domain: Prefs.global, key: "AppleWindowTabbingMode",
                            defaultValue: "fullscreen",
                            options: [("manual", "never"), ("fullscreen", "in full screen"), ("always", "always")])
+                .searchTarget("general.prefer-tabs")
 
             DefaultsToggle(title: "Ask to keep changes when closing documents", domain: Prefs.global,
                            key: "NSCloseAlwaysConfirmsChanges")
+                .searchTarget("general.ask-keep-changes")
             DefaultsToggle(title: "Close windows when quitting an app", domain: Prefs.global,
                            key: "NSQuitAlwaysKeepsWindows", defaultValue: true, inverted: true)
+                .searchTarget("general.close-windows-on-quit")
             NoteText("When selected, open documents and windows will not be restored when you re-open an app.")
         }
         .onAppear(perform: load)

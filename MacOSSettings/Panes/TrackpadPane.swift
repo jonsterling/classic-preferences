@@ -157,6 +157,7 @@ private struct PointAndClickTab: View {
         PrefForm {
             TrackpadToggle(title: "Look up & data detectors", caption: "Tap with three fingers",
                            key: "TrackpadThreeFingerTapGesture", onValue: 2)
+                .searchTarget("trackpad.look-up-data-detectors")
 
             PrefRow("Secondary click:") {
                 Picker("", selection: Binding(get: { secondary }, set: setSecondary)) {
@@ -164,8 +165,10 @@ private struct PointAndClickTab: View {
                 }
                 .labelsHidden().fixedSize()
             }
+            .searchTarget("trackpad.secondary-click")
 
             TrackpadToggle(title: "Tap to click", caption: "Tap with one finger", key: "Clicking")
+                .searchTarget("trackpad.tap-to-click")
 
             Divider()
 
@@ -177,10 +180,12 @@ private struct PointAndClickTab: View {
                 }
                 .pickerStyle(.segmented).labelsHidden().fixedSize()
             }
+            .searchTarget("trackpad.click-pressure")
 
             CheckRow(caption: "Press firmly to look up and preview, with haptic feedback") {
                 Toggle("Force Click and haptic feedback", isOn: Binding(get: { force }, set: setForce))
             }
+            .searchTarget("trackpad.force-click")
 
             Divider()
 
@@ -193,6 +198,7 @@ private struct PointAndClickTab: View {
                                Double(Self.trackingStops.indices.min { abs(Self.trackingStops[$0] - v) < abs(Self.trackingStops[$1] - v) } ?? 0)
                            },
                            kicks: TP.kicks)
+                .searchTarget("trackpad.tracking-speed")
 
             NoteText("Some trackpad changes take effect after you log out and back in.")
         }
@@ -248,10 +254,14 @@ private struct ScrollAndZoomTab: View {
                                key: "com.apple.swipescrolldirection", defaultValue: true,
                                kicks: [.notify("SwipeScrollDirectionDidChangeNotification"), .activateSettings])
             }
+            .searchTarget("trackpad.scroll-direction")
             TrackpadToggle(title: "Zoom in or out", caption: "Pinch with two fingers", key: "TrackpadPinch", defaultOn: true)
+                .searchTarget("trackpad.zoom-in-out")
             TrackpadToggle(title: "Smart zoom", caption: "Double-tap with two fingers",
                            key: "TrackpadTwoFingerDoubleTapGesture", defaultOn: true)
+                .searchTarget("trackpad.smart-zoom")
             TrackpadToggle(title: "Rotate", caption: "Rotate with two fingers", key: "TrackpadRotate", defaultOn: true)
+                .searchTarget("trackpad.rotate")
             NoteText("Some trackpad changes take effect after you log out and back in.")
         }
     }
@@ -267,27 +277,35 @@ private struct MoreGesturesTab: View {
                                key: "AppleEnableSwipeNavigateWithScrolls", defaultValue: true,
                                kicks: TP.kicks)
             }
+            .searchTarget("trackpad.swipe-between-pages")
 
             SystemSettingsLink(title: "Swipe between full-screen apps",
                                paneID: "com.apple.Trackpad-Settings.extension",
                                detail: "Choose the number of fingers in System Settings.")
+                .searchTarget("trackpad.swipe-between-full-screen-apps")
 
             TrackpadToggle(title: "Notification Center", caption: "Swipe left from the right edge with two fingers",
                            key: "TrackpadTwoFingerFromRightEdgeSwipeGesture", onValue: 3, defaultOn: true)
+                .searchTarget("trackpad.notification-center-gesture")
 
             DomainToggle(title: "Mission Control", caption: "Swipe up with three or four fingers",
                          domain: "com.apple.dock", key: "showMissionControlGestureEnabled", kicks: [.dock])
+                .searchTarget("trackpad.mission-control-gesture")
             DomainToggle(title: "App Exposé", caption: "Swipe down with three or four fingers",
                          domain: "com.apple.dock", key: "showAppExposeGestureEnabled", kicks: [.dock])
+                .searchTarget("trackpad.app-expose")
             DomainToggle(title: "Launchpad", caption: "Pinch with thumb and three fingers",
                          domain: "com.apple.dock", key: "showLaunchpadGestureEnabled", kicks: [.dock])
+                .searchTarget("trackpad.launchpad-gesture")
             DomainToggle(title: "Show Desktop", caption: "Spread with thumb and three fingers",
                          domain: "com.apple.dock", key: "showDesktopGestureEnabled", kicks: [.dock])
+                .searchTarget("trackpad.show-desktop")
 
             Divider()
 
             TrackpadToggle(title: "Three-finger drag", caption: "Move windows and items by dragging with three fingers",
                            key: "TrackpadThreeFingerDrag")
+                .searchTarget("trackpad.three-finger-drag")
             NoteText("Some trackpad changes take effect after you log out and back in.")
         }
     }

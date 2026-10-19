@@ -59,11 +59,14 @@ struct ICloudPane: View {
                 Text(account.signedIn ? (account.name ?? "Signed in to iCloud") : "Not signed in")
                     .font(.system(size: 14, weight: .semibold))
                     .multilineTextAlignment(.center)
+                    .searchTarget("icloud.account-status")
                 NoteText(account.signedIn ? "Your Apple Account is signed in on this Mac." : "Sign in with your Apple Account in System Settings to use iCloud.")
                     .multilineTextAlignment(.center)
                 Button("Account Details…") { DeepLink.open("com.apple.systempreferences.AppleIDSettings") }
                     .padding(.top, 6)
+                    .searchTarget("icloud.account-details")
                 Button("Manage…") { DeepLink.open("com.apple.systempreferences.AppleIDSettings", anchor: "icloud") }
+                    .searchTarget("icloud.manage")
             }
             .frame(width: 180)
 
@@ -77,6 +80,7 @@ struct ICloudPane: View {
                             statusLabel(for: service)
                         }
                         .padding(.vertical, 3).padding(.horizontal, 10)
+                        .modifier(ServiceSearchTarget(serviceID: service.id))
                         if service.id != services.last?.id { Divider() }
                     }
                 }
@@ -93,6 +97,27 @@ struct ICloudPane: View {
     private func statusLabel(for service: ICloudService) -> some View {
         if let enabled = service.keys.compactMap({ account.services[$0] }).first {
             StatusDot(enabled, enabled ? "On" : "Off").font(.system(size: 11)).foregroundStyle(.secondary)
+        }
+    }
+}
+
+private struct ServiceSearchTarget: ViewModifier {
+    let serviceID: String
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        switch serviceID {
+        case "drive": content.searchTarget("icloud.drive")
+        case "photos": content.searchTarget("icloud.photos")
+        case "passwords": content.searchTarget("icloud.passwords-keychain")
+        case "mail": content.searchTarget("icloud.mail")
+        case "contacts": content.searchTarget("icloud.contacts")
+        case "calendars": content.searchTarget("icloud.calendars")
+        case "reminders": content.searchTarget("icloud.reminders")
+        case "notes": content.searchTarget("icloud.notes")
+        case "safari": content.searchTarget("icloud.safari")
+        case "findmy": content.searchTarget("icloud.find-my-mac")
+        default: content
         }
     }
 }

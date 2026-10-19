@@ -388,11 +388,55 @@ struct PrefTabView<Content: View>: View {
                 .labelsHidden()
                 .fixedSize()
             }
+            .onAppear { selectPendingTab(in: subviews) }
+            .onChange(of: AppModel.shared.pendingTab) { selectPendingTab(in: subviews) }
         }
+    }
+
+    /// Switches to the tab a search result asked for (`AppModel.pendingTab`), if this view has it.
+    private func selectPendingTab(in subviews: SubviewsCollection) {
+        let model = AppModel.shared
+        guard let tab = model.pendingTab,
+              let newIndex = subviews.firstIndex(where: { $0.containerValues.prefTabTitle == tab }) else { return }
+        index = newIndex
+        selection?.wrappedValue = subviews[newIndex].containerValues.prefTabTag
+        model.pendingTab = nil
     }
 
     private func currentIndex(in subviews: SubviewsCollection) -> Int {
         guard let selection, let tag = selection.wrappedValue else { return index }
         return subviews.firstIndex { $0.containerValues.prefTabTag == tag } ?? 0
+    }
+}
+
+// MARK: - Sidebar items selected by search
+
+extension View {
+    /// Lets search results select a sidebar item in this pane. `select` gets the requested item's title (the
+    /// catalog's `section`) and returns whether it exists here.
+    ///
+    ///     List(…, selection: $selection) { … }
+    ///         .prefSection { title in
+    ///             guard let item = Item.allCases.first(where: { $0.title == title }) else { return false }
+    ///             selection = item
+    ///             return true
+    ///         }
+    func prefSection(_ select: @escaping (String) -> Bool) -> some View {
+        modifier(PrefSectionModifier(select: select))
+    }
+}
+
+private struct PrefSectionModifier: ViewModifier {
+    let select: (String) -> Bool
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear(perform: apply)
+            .onChange(of: AppModel.shared.pendingSection) { apply() }
+    }
+
+    private func apply() {
+        guard let section = AppModel.shared.pendingSection, select(section) else { return }
+        AppModel.shared.pendingSection = nil
     }
 }

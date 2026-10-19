@@ -12,9 +12,13 @@ struct SiriPane: View {
 
             PrefForm {
                 PrefRow("Ask Siri:") { status(assistantEnabled) }
+                    .searchTarget("siri.ask-siri")
                 PrefRow("Keyboard shortcut:") { status(shortcutEnabled) }
+                    .searchTarget("siri.keyboard-shortcut")
                 PrefRow("Show Siri in menu bar:") { status(menuBarVisible) }
+                    .searchTarget("siri.menu-bar")
                 PrefRow("Allow explicit content:") { status(explicit) }
+                    .searchTarget("siri.explicit-content")
             }
 
             Divider()
@@ -22,9 +26,11 @@ struct SiriPane: View {
             SystemSettingsLink(title: "Siri & Apple Intelligence",
                                paneID: "com.apple.Siri-Settings.extension",
                                detail: "Turn Siri on or off, language, voice, and Apple Intelligence features.")
+                .searchTarget("siri.siri-apple-intelligence")
             SystemSettingsLink(title: "Spotlight",
                                paneID: "com.apple.Spotlight-Settings.extension",
                                detail: "Siri Suggestions and search results.")
+                .searchTarget("siri.spotlight")
         }
         .onAppear(perform: load)
     }

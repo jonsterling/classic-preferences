@@ -10,9 +10,24 @@ xcodebuild -project MacOSSettings.xcodeproj -scheme MacOSSettings -derivedDataPa
 open "build/main/Build/Products/Debug/System Preferences Classic.app"
 ```
 
-Requires macOS 14+ (classic in-content tabs need macOS 15+). The app isn't sandboxed. Settings that need root ask
+Requires macOS 15+. The app isn't sandboxed. Settings that need root ask
 for an administrator password, and macOS remembers it for about 5 minutes. See `DEVELOPING.md` for the architecture,
 and `research/` for how every setting was investigated.
+
+## Search
+
+The search field finds individual settings, not just panes, and opens them at the right tab or sidebar item. It
+understands other wordings ("monitor", "screen too yellow", "taskbar"), unfinished words and typos:
+
+1. **Phrasings**: 377 settings with ~20 alternative phrasings each (`MacOSSettings/Resources/SearchPhrasings.en.json`),
+   matched word by word, with rare words weighted higher.
+2. **On-device embeddings**: `NLEmbedding` sentence vectors catch queries that share no words with any phrasing. They're
+   computed on first launch (~15 s in the background) and cached per OS build.
+3. **Apple Intelligence** (macOS 26+, when enabled): for sentence-like queries an "Ask" row lets the on-device model
+   pick the best of the top 8 candidates, e.g. "how do I stop my Mac from sleeping when I close the lid". The model
+   can only answer with one of those candidates.
+
+Other languages can be added as `SearchPhrasings.<lang>.json` (see `DEVELOPING.md`).
 
 ## What each pane can do
 
@@ -58,5 +73,3 @@ and `research/` for how every setting was investigated.
 - Many `defaults` keys are undocumented, and some aren't set on this Mac (e.g. key repeat, several trackpad and clock
   keys), so whether macOS 27 picks them up still needs confirming.
 - The Bluetooth pane triggers the Bluetooth permission prompt the first time it opens. It hasn't been snapshotted.
-- In snapshots the selected tab of a tab view renders as a blank white pill (offscreen capture of the glass segmented
-  control); check this in the live app.

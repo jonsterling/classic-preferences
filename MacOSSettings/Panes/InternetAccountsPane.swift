@@ -31,6 +31,7 @@ struct InternetAccountsPane: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(10)
                 .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.04)))
+                .searchTarget("internetaccounts.account-list")
             }
             .frame(width: 210)
 
@@ -52,6 +53,7 @@ struct InternetAccountsPane: View {
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
+                        .modifier(ProviderSearchTarget(providerID: provider.id))
                         if provider.id != providers.last?.id { Divider() }
                     }
                 }
@@ -62,5 +64,22 @@ struct InternetAccountsPane: View {
         }
         .padding(20)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+}
+
+private struct ProviderSearchTarget: ViewModifier {
+    let providerID: String
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        switch providerID {
+        case "icloud": content.searchTarget("internetaccounts.icloud")
+        case "exchange": content.searchTarget("internetaccounts.exchange")
+        case "google": content.searchTarget("internetaccounts.google")
+        case "yahoo": content.searchTarget("internetaccounts.yahoo")
+        case "aol": content.searchTarget("internetaccounts.aol")
+        case "other": content.searchTarget("internetaccounts.other")
+        default: content
+        }
     }
 }

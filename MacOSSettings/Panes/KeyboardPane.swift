@@ -36,6 +36,7 @@ private struct KeyboardTab: View {
                            transform: { Self.repeatStops[Int($0.rounded())] },
                            inverseTransform: { Self.nearestIndex(Self.repeatStops, $0) },
                            kicks: [.activateSettings])
+            .searchTarget("keyboard.key-repeat")
 
             DefaultsSlider(title: "Delay Until Repeat:", domain: Prefs.global, key: "InitialKeyRepeat", defaultValue: 25,
                            range: 0...Double(Self.delayStops.count - 1), step: 1,
@@ -43,6 +44,7 @@ private struct KeyboardTab: View {
                            transform: { Self.delayStops[Int($0.rounded())] },
                            inverseTransform: { Self.nearestIndex(Self.delayStops, $0) },
                            kicks: [.activateSettings])
+            .searchTarget("keyboard.delay-until-repeat")
 
             PrefRow("") { NoteText("Changes to the repeat rate and delay apply after you log out and back in.") }
 
@@ -53,14 +55,17 @@ private struct KeyboardTab: View {
                            options: [(0, "Do Nothing"), (1, "Change Input Source"),
                                      (2, "Show Emoji & Symbols"), (3, "Start Dictation")],
                            kicks: [.activateSettings])
+            .searchTarget("keyboard.globe-key")
 
             Section {
                 DefaultsToggle(title: "Use F1, F2, etc. keys as standard function keys", domain: Prefs.global,
                                key: "com.apple.keyboard.fnState", kicks: [.activateSettings])
+                    .searchTarget("keyboard.function-keys")
                 NoteText("When this option is selected, press the Fn key to use the special features printed on each key.")
 
                 Toggle("Use keyboard navigation to move focus between controls", isOn: Binding(
                     get: { keyboardNav }, set: setKeyboardNav))
+                .searchTarget("keyboard.keyboard-navigation")
                 NoteText("Press Control+F7 to turn this option on or off.")
             }
 
@@ -68,6 +73,7 @@ private struct KeyboardTab: View {
 
             SystemSettingsLink(title: "Modifier Keys…", paneID: "com.apple.Keyboard-Settings.extension",
                                detail: "Change what Caps Lock, Control, Option, Command and Fn do.")
+                .searchTarget("keyboard.modifier-keys")
         }
         .onAppear {
             guard !navLoaded else { return }
@@ -92,13 +98,17 @@ private struct KeyboardTextTab: View {
             Section {
                 DefaultsToggle(title: "Correct spelling automatically", domain: Prefs.global,
                                key: "NSAutomaticSpellingCorrectionEnabled", defaultValue: true)
+                    .searchTarget("keyboard.correct-spelling")
                 DefaultsToggle(title: "Capitalize words automatically", domain: Prefs.global,
                                key: "NSAutomaticCapitalizationEnabled", defaultValue: true)
+                    .searchTarget("keyboard.capitalize-automatically")
                 DefaultsToggle(title: "Add period with double-space", domain: Prefs.global,
                                key: "NSAutomaticPeriodSubstitutionEnabled", defaultValue: true)
+                    .searchTarget("keyboard.period-with-double-space")
                 MultiKeyToggle(title: "Use smart quotes and dashes", domain: Prefs.global,
                                keys: ["NSAutomaticQuoteSubstitutionEnabled", "NSAutomaticDashSubstitutionEnabled"],
                                defaultValue: true)
+                    .searchTarget("keyboard.smart-quotes-and-dashes")
             }
             NoteText("These options apply to apps you open after changing them.")
 
@@ -106,6 +116,7 @@ private struct KeyboardTextTab: View {
 
             SystemSettingsLink(title: "Text Replacements…", paneID: "com.apple.Keyboard-Settings.extension",
                                detail: "Replace short abbreviations with longer text as you type.")
+                .searchTarget("keyboard.text-replacements")
         }
     }
 }
@@ -299,11 +310,26 @@ private struct KeyboardShortcutsTab: View {
     @State private var selection = HotKeys.categories[1].id
     @State private var dict: [String: Any] = [:]
 
+    @ViewBuilder
+    private func categoryRow(_ category: HotKeyCategory) -> some View {
+        let label = Label(category.name, systemImage: category.symbol)
+        switch category.name {
+        case "Launchpad & Dock": label.searchTarget("keyboard.shortcut-dock-and-launchpad")
+        case "Mission Control": label.searchTarget("keyboard.shortcut-mission-control")
+        case "Keyboard": label.searchTarget("keyboard.shortcut-keyboard-focus")
+        case "Input Sources": label.searchTarget("keyboard.shortcut-input-sources")
+        case "Screenshots": label.searchTarget("keyboard.shortcut-screenshots")
+        case "Spotlight": label.searchTarget("keyboard.shortcut-spotlight")
+        case "Accessibility": label.searchTarget("keyboard.shortcut-accessibility")
+        default: label
+        }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top, spacing: 12) {
                 List(HotKeys.categories, selection: $selection) { category in
-                    Label(category.name, systemImage: category.symbol)
+                    categoryRow(category)
                         .tag(category.id)
                 }
                 .frame(width: 190)
@@ -335,7 +361,9 @@ private struct KeyboardShortcutsTab: View {
                 Spacer()
                 Button("Open Keyboard Shortcuts…") {
                     DeepLink.open("com.apple.Keyboard-Settings.extension", anchor: "KeyboardShortcutsSettings")
-                }.controlSize(.small)
+                }
+                .controlSize(.small)
+                .searchTarget("keyboard.open-keyboard-shortcuts")
             }
         }
         .padding(.top, 4)
@@ -414,11 +442,14 @@ private struct KeyboardInputSourcesTab: View {
                         .onTapGesture(count: 2) { select(item) }
                     }
                     .frame(height: 250)
+                    .searchTarget("keyboard.input-source-list")
 
                     HStack(spacing: 0) {
                         Button { showAdd = true } label: { Image(systemName: "plus").frame(width: 24, height: 20) }
+                            .searchTarget("keyboard.add-input-source")
                         Button { removeSelected() } label: { Image(systemName: "minus").frame(width: 24, height: 20) }
                             .disabled(selectedItem == nil || enabled.count < 2)
+                            .searchTarget("keyboard.remove-input-source")
                         Spacer()
                         Button("Use Selected") { if let item = selectedItem { select(item) } }
                             .controlSize(.small)
@@ -436,6 +467,7 @@ private struct KeyboardInputSourcesTab: View {
                     Toggle("Show Input menu in menu bar", isOn: Binding(
                         get: { showMenu },
                         set: { showMenu = $0; Prefs.set("visible", $0, domain: "com.apple.TextInputMenu") }))
+                    .searchTarget("keyboard.show-input-menu")
                     NoteText("Switch with the shortcuts in the Shortcuts tab. This option may need a log out to take effect.")
                     Spacer()
                 }

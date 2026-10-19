@@ -370,8 +370,10 @@ struct SoundPane: View {
                         Image(systemName: "speaker.wave.3.fill").font(.system(size: 10)).foregroundStyle(.secondary)
                         Toggle("Mute", isOn: Binding(get: { model.muted }, set: { model.setMuted($0) }))
                             .disabled(!model.canMute)
+                            .searchTarget("sound.mute")
                     }
                 }
+                .searchTarget("sound.output-volume")
             }
             if !model.canSetVolume && model.defaultOutput != nil {
                 NoteText("The selected output device doesn’t support software volume control.")
@@ -409,6 +411,7 @@ private struct SoundEffectsTab: View {
                     .width(80)
             }
             .frame(height: 130)
+            .searchTarget("sound.alert-sound")
 
             PrefForm {
                 Picker("Play sound effects through:", selection: Binding(
@@ -418,17 +421,22 @@ private struct SoundEffectsTab: View {
                     ForEach(model.outputs) { Text($0.name).tag($0.id) }
                 }
                 .fixedSize()
+                .searchTarget("sound.play-effects-through")
 
                 LabeledSlider(title: "Alert volume:", value: $alertVolume, range: 0...1,
                               onCommit: commitAlertVolume)
+                    .searchTarget("sound.alert-volume")
 
                 Section {
                     DefaultsToggle(title: "Play user interface sound effects", domain: Prefs.global,
                                    key: "com.apple.sound.uiaudio.enabled", defaultValue: true)
+                        .searchTarget("sound.ui-sound-effects")
                     DefaultsToggle(title: "Play feedback when volume is changed", domain: Prefs.global,
                                    key: "com.apple.sound.beep.feedback", defaultValue: true)
+                        .searchTarget("sound.volume-feedback")
                     if let startupSound {
                         Toggle("Play sound on startup", isOn: Binding(get: { startupSound }, set: setStartup))
+                            .searchTarget("sound.startup-sound")
                     }
                 }
             }
@@ -511,16 +519,13 @@ private struct DeviceTab: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(output ? "Select a device for sound output:" : "Select a device for sound input:")
                 .font(.system(size: 12))
-            Table(devices, selection: Binding(
-                get: { output ? model.defaultOutput : model.defaultInput },
-                set: { id in
-                    guard let id else { return }
-                    output ? model.selectOutput(id) : model.selectInput(id)
-                })) {
-                TableColumn("Name") { Text($0.name) }
-                TableColumn("Type") { Text($0.transport).foregroundStyle(.secondary) }.width(110)
+            if output {
+                deviceTable(devices)
+                    .searchTarget("sound.output-device")
+            } else {
+                deviceTable(devices)
+                    .searchTarget("sound.input-device")
             }
-            .frame(height: 140)
 
             GroupBox {
                 PrefForm {
@@ -529,6 +534,7 @@ private struct DeviceTab: View {
                             LabeledSlider(title: "Balance:", value: Binding(get: { model.balance }, set: { model.balance = $0 }),
                                           range: 0...1, minLabel: "left", maxLabel: "right",
                                           onLiveChange: { model.setBalance($0) })
+                                .searchTarget("sound.balance")
                         } else {
                             NoteText("The selected device has no settings.")
                         }
@@ -537,6 +543,7 @@ private struct DeviceTab: View {
                             LabeledSlider(title: "Input volume:", value: Binding(get: { model.inputVolume }, set: { model.inputVolume = $0 }),
                                           range: 0...1, minLabel: "", maxLabel: "",
                                           onLiveChange: { model.setInputVolume($0) })
+                                .searchTarget("sound.input-volume")
                         } else {
                             NoteText("The selected device has no settings.")
                         }
@@ -548,5 +555,18 @@ private struct DeviceTab: View {
             }
         }
         .padding(.top, 8)
+    }
+
+    private func deviceTable(_ devices: [AudioDev]) -> some View {
+        Table(devices, selection: Binding(
+            get: { output ? model.defaultOutput : model.defaultInput },
+            set: { id in
+                guard let id else { return }
+                output ? model.selectOutput(id) : model.selectInput(id)
+            })) {
+            TableColumn("Name") { Text($0.name) }
+            TableColumn("Type") { Text($0.transport).foregroundStyle(.secondary) }.width(110)
+        }
+        .frame(height: 140)
     }
 }

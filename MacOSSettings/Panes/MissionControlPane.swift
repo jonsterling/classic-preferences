@@ -8,12 +8,16 @@ struct MissionControlPane: View {
             Section {
                 DefaultsToggle(title: "Automatically rearrange Spaces based on most recent use",
                                domain: "com.apple.dock", key: "mru-spaces", defaultValue: true, kicks: [.dock])
+                    .searchTarget("missioncontrol.rearrange-spaces")
                 DefaultsToggle(title: "When switching to an application, switch to a Space with open windows for it",
                                domain: Prefs.global, key: "AppleSpacesSwitchOnActivate", defaultValue: true, kicks: [.dock])
+                    .searchTarget("missioncontrol.switch-space-on-activate")
                 DefaultsToggle(title: "Group windows by application",
                                domain: "com.apple.dock", key: "expose-group-apps", kicks: [.dock])
+                    .searchTarget("missioncontrol.group-windows")
                 DefaultsToggle(title: "Displays have separate Spaces",
                                domain: "com.apple.spaces", key: "spans-displays", inverted: true)
+                    .searchTarget("missioncontrol.separate-spaces")
                 NoteText("Changing “Displays have separate Spaces” takes effect after you log out and back in.")
             }
 
@@ -21,6 +25,7 @@ struct MissionControlPane: View {
 
             Section {
                 DefaultsToggle(title: "Stage Manager", domain: "com.apple.WindowManager", key: "GloballyEnabled")
+                    .searchTarget("missioncontrol.stage-manager")
                 NoteText("Keeps the current window in the center and arranges your other windows at the side.")
             }
 
@@ -33,10 +38,12 @@ struct MissionControlPane: View {
                     Button("Hot Corners…") { showHotCorners = true }
                 }
             }
+            .searchTarget("missioncontrol.hot-corners")
 
             SystemSettingsLink(title: "Click wallpaper to reveal desktop",
                                paneID: "com.apple.Desktop-Settings.extension",
                                detail: "This option is only available in System Settings.")
+                .searchTarget("missioncontrol.click-wallpaper-reveal-desktop")
         }
         .sheet(isPresented: $showHotCorners) { HotCornersSheet() }
     }

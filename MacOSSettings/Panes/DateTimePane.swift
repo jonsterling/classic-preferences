@@ -30,6 +30,7 @@ private struct DateTab: View {
                 .frame(maxWidth: .infinity)
             }
             .padding(.vertical, 8)
+            .searchTarget("datetime.current-date-and-time")
 
             Divider()
 
@@ -48,6 +49,7 @@ private struct DateTab: View {
                         }
                     }
                 }
+                .searchTarget("datetime.set-automatically")
                 PrefRow("Time server:") {
                     HStack {
                         TextField("", text: $serverField, prompt: Text("time.apple.com"))
@@ -58,6 +60,7 @@ private struct DateTab: View {
                             .disabled(serverField.trimmingCharacters(in: .whitespaces).isEmpty)
                     }
                 }
+                .searchTarget("datetime.time-server")
             }
 
             NoteText("Whether network time is on can only be read with administrator rights, so checking or changing it asks for your password. Some versions of macOS may not accept a custom time server.")
@@ -131,6 +134,7 @@ private struct TimeZoneTab: View {
                 .frame(maxWidth: .infinity)
             }
             .padding(.vertical, 8)
+            .searchTarget("datetime.current-time-zone")
 
             Divider()
 
@@ -149,6 +153,7 @@ private struct TimeZoneTab: View {
                         }
                     }
                 }
+                .searchTarget("datetime.automatic-time-zone")
 
                 Picker("Region:", selection: $area) {
                     ForEach(Self.areas, id: \.self) { Text($0).tag($0) }
@@ -157,6 +162,7 @@ private struct TimeZoneTab: View {
                 .onChange(of: area) { _, new in
                     if let first = Self.grouped[new]?.first, !(Self.grouped[new]?.contains(zoneID) ?? false) { zoneID = first }
                 }
+                .searchTarget("datetime.region")
 
                 PrefRow("Closest city:") {
                     HStack {
@@ -170,6 +176,7 @@ private struct TimeZoneTab: View {
                             .disabled(zoneID == current.identifier)
                     }
                 }
+                .searchTarget("datetime.closest-city")
             }
 
             NoteText("Changing the time zone requires an administrator password. Automatic time zones also need Location Services to be enabled for System Services in Privacy & Security.")
@@ -228,14 +235,20 @@ private struct ClockTab: View {
                 DefaultsPicker(title: "Clock options:", domain: clock, key: "IsAnalog", defaultValue: false,
                                options: [(false, "Digital"), (true, "Analog")],
                                style: .radioHorizontal, kicks: kicks)
+                    .searchTarget("datetime.clock-style")
                 Section {
                     DefaultsToggle(title: "Display the time with seconds", domain: clock, key: "ShowSeconds", kicks: kicks)
+                        .searchTarget("datetime.show-seconds")
                     DefaultsToggle(title: "Show AM/PM", domain: clock, key: "ShowAMPM", defaultValue: true, kicks: kicks)
+                        .searchTarget("datetime.show-am-pm")
                     DefaultsToggle(title: "Show the day of the week", domain: clock, key: "ShowDayOfWeek", defaultValue: true, kicks: kicks)
+                        .searchTarget("datetime.show-day-of-week")
                     DefaultsToggle(title: "Flash the time separators", domain: clock, key: "FlashDateSeparators", kicks: kicks)
+                        .searchTarget("datetime.flash-time-separators")
                 }
                 DefaultsPicker(title: "Show the date:", domain: clock, key: "ShowDate", defaultValue: 0,
                                options: [(0, "When space allows"), (1, "Always"), (2, "Never")], kicks: kicks)
+                    .searchTarget("datetime.show-date")
             }
             NoteText("These settings apply to the clock in the menu bar. Control Center restarts when you change one.")
             Spacer(minLength: 0)

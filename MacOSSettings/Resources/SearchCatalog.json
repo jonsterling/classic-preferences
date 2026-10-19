@@ -1,0 +1,2266 @@
+{
+ "settings": [
+  {
+   "id": "general",
+   "pane": "general",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "general.appearance",
+   "pane": "general",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "general.accent-color",
+   "pane": "general",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "general.highlight-color",
+   "pane": "general",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "general.sidebar-icon-size",
+   "pane": "general",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "general.wallpaper-tinting",
+   "pane": "general",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "general.show-scroll-bars",
+   "pane": "general",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "general.scroll-bar-click",
+   "pane": "general",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "general.default-web-browser",
+   "pane": "general",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "general.prefer-tabs",
+   "pane": "general",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "general.ask-keep-changes",
+   "pane": "general",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "general.close-windows-on-quit",
+   "pane": "general",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "desktop",
+   "pane": "desktop",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "desktop.desktop",
+   "pane": "desktop",
+   "tab": "Desktop",
+   "section": null
+  },
+  {
+   "id": "desktop.display-picker",
+   "pane": "desktop",
+   "tab": "Desktop",
+   "section": null
+  },
+  {
+   "id": "desktop.wallpaper-picture",
+   "pane": "desktop",
+   "tab": "Desktop",
+   "section": null
+  },
+  {
+   "id": "desktop.scaling",
+   "pane": "desktop",
+   "tab": "Desktop",
+   "section": null
+  },
+  {
+   "id": "desktop.choose-folder",
+   "pane": "desktop",
+   "tab": "Desktop",
+   "section": null
+  },
+  {
+   "id": "desktop.choose-picture",
+   "pane": "desktop",
+   "tab": "Desktop",
+   "section": null
+  },
+  {
+   "id": "desktop.apple-pictures",
+   "pane": "desktop",
+   "tab": "Desktop",
+   "section": null
+  },
+  {
+   "id": "desktop.screen-saver",
+   "pane": "desktop",
+   "tab": "Screen Saver",
+   "section": null
+  },
+  {
+   "id": "desktop.screen-saver-choice",
+   "pane": "desktop",
+   "tab": "Screen Saver",
+   "section": null
+  },
+  {
+   "id": "desktop.screen-saver-start-after",
+   "pane": "desktop",
+   "tab": "Screen Saver",
+   "section": null
+  },
+  {
+   "id": "desktop.screen-saver-clock",
+   "pane": "desktop",
+   "tab": "Screen Saver",
+   "section": null
+  },
+  {
+   "id": "desktop.screen-saver-preview",
+   "pane": "desktop",
+   "tab": "Screen Saver",
+   "section": null
+  },
+  {
+   "id": "dock",
+   "pane": "dock",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "dock.size",
+   "pane": "dock",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "dock.magnification",
+   "pane": "dock",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "dock.position",
+   "pane": "dock",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "dock.minimize-effect",
+   "pane": "dock",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "dock.double-click-title-bar",
+   "pane": "dock",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "dock.minimize-to-application",
+   "pane": "dock",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "dock.animate-opening",
+   "pane": "dock",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "dock.autohide",
+   "pane": "dock",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "dock.show-indicators",
+   "pane": "dock",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "dock.show-recents",
+   "pane": "dock",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "dock.menu-bar-autohide",
+   "pane": "dock",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "missioncontrol",
+   "pane": "missioncontrol",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "missioncontrol.rearrange-spaces",
+   "pane": "missioncontrol",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "missioncontrol.switch-space-on-activate",
+   "pane": "missioncontrol",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "missioncontrol.group-windows",
+   "pane": "missioncontrol",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "missioncontrol.separate-spaces",
+   "pane": "missioncontrol",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "missioncontrol.stage-manager",
+   "pane": "missioncontrol",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "missioncontrol.hot-corners",
+   "pane": "missioncontrol",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "missioncontrol.click-wallpaper-reveal-desktop",
+   "pane": "missioncontrol",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "language",
+   "pane": "language",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "language.preferred-languages",
+   "pane": "language",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "language.add-language",
+   "pane": "language",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "language.remove-language",
+   "pane": "language",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "language.reorder-languages",
+   "pane": "language",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "language.region",
+   "pane": "language",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "language.calendar",
+   "pane": "language",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "language.first-day-of-week",
+   "pane": "language",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "language.temperature",
+   "pane": "language",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "language.measurement-units",
+   "pane": "language",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "language.24-hour-time",
+   "pane": "language",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "language.format-preview",
+   "pane": "language",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "security",
+   "pane": "security",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "security.general",
+   "pane": "security",
+   "tab": "General",
+   "section": null
+  },
+  {
+   "id": "security.filevault",
+   "pane": "security",
+   "tab": "FileVault",
+   "section": null
+  },
+  {
+   "id": "security.firewall",
+   "pane": "security",
+   "tab": "Firewall",
+   "section": null
+  },
+  {
+   "id": "security.privacy",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": null
+  },
+  {
+   "id": "security.require-password",
+   "pane": "security",
+   "tab": "General",
+   "section": null
+  },
+  {
+   "id": "security.allow-apps-from",
+   "pane": "security",
+   "tab": "General",
+   "section": null
+  },
+  {
+   "id": "security.filevault-toggle",
+   "pane": "security",
+   "tab": "FileVault",
+   "section": null
+  },
+  {
+   "id": "security.firewall-toggle",
+   "pane": "security",
+   "tab": "Firewall",
+   "section": null
+  },
+  {
+   "id": "security.firewall-options",
+   "pane": "security",
+   "tab": "Firewall",
+   "section": null
+  },
+  {
+   "id": "security.firewall-block-all",
+   "pane": "security",
+   "tab": "Firewall",
+   "section": null
+  },
+  {
+   "id": "security.firewall-allow-builtin",
+   "pane": "security",
+   "tab": "Firewall",
+   "section": null
+  },
+  {
+   "id": "security.firewall-allow-signed",
+   "pane": "security",
+   "tab": "Firewall",
+   "section": null
+  },
+  {
+   "id": "security.firewall-stealth-mode",
+   "pane": "security",
+   "tab": "Firewall",
+   "section": null
+  },
+  {
+   "id": "security.privacy-location",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": "Location Services"
+  },
+  {
+   "id": "security.privacy-contacts",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": "Contacts"
+  },
+  {
+   "id": "security.privacy-calendars",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": "Calendars"
+  },
+  {
+   "id": "security.privacy-reminders",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": "Reminders"
+  },
+  {
+   "id": "security.privacy-photos",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": "Photos"
+  },
+  {
+   "id": "security.privacy-camera",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": "Camera"
+  },
+  {
+   "id": "security.privacy-microphone",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": "Microphone"
+  },
+  {
+   "id": "security.privacy-screen",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": "Screen Recording"
+  },
+  {
+   "id": "security.privacy-accessibility",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": "Accessibility"
+  },
+  {
+   "id": "security.privacy-input",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": "Input Monitoring"
+  },
+  {
+   "id": "security.privacy-fulldisk",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": "Full Disk Access"
+  },
+  {
+   "id": "security.privacy-automation",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": "Automation"
+  },
+  {
+   "id": "security.privacy-devtools",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": "Developer Tools"
+  },
+  {
+   "id": "security.privacy-localnetwork",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": "Local Network"
+  },
+  {
+   "id": "security.privacy-bluetooth",
+   "pane": "security",
+   "tab": "Privacy",
+   "section": "Bluetooth"
+  },
+  {
+   "id": "spotlight",
+   "pane": "spotlight",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "spotlight.search-results",
+   "pane": "spotlight",
+   "tab": "Search Results",
+   "section": null
+  },
+  {
+   "id": "spotlight.privacy",
+   "pane": "spotlight",
+   "tab": "Privacy",
+   "section": null
+  },
+  {
+   "id": "spotlight.search-result-categories",
+   "pane": "spotlight",
+   "tab": "Search Results",
+   "section": null
+  },
+  {
+   "id": "spotlight.indexing",
+   "pane": "spotlight",
+   "tab": "Search Results",
+   "section": null
+  },
+  {
+   "id": "spotlight.rebuild-index",
+   "pane": "spotlight",
+   "tab": "Search Results",
+   "section": null
+  },
+  {
+   "id": "notifications",
+   "pane": "notifications",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "notifications.settings",
+   "pane": "notifications",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "notifications.focus",
+   "pane": "notifications",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "notifications.application-list",
+   "pane": "notifications",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "displays",
+   "pane": "displays",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "displays.display",
+   "pane": "displays",
+   "tab": "Display",
+   "section": null
+  },
+  {
+   "id": "displays.night-shift",
+   "pane": "displays",
+   "tab": "Night Shift",
+   "section": null
+  },
+  {
+   "id": "displays.arrangement",
+   "pane": "displays",
+   "tab": "Arrangement",
+   "section": null
+  },
+  {
+   "id": "displays.display-picker",
+   "pane": "displays",
+   "tab": "Display",
+   "section": null
+  },
+  {
+   "id": "displays.resolution",
+   "pane": "displays",
+   "tab": "Display",
+   "section": null
+  },
+  {
+   "id": "displays.scaled-resolution",
+   "pane": "displays",
+   "tab": "Display",
+   "section": null
+  },
+  {
+   "id": "displays.refresh-rate",
+   "pane": "displays",
+   "tab": "Display",
+   "section": null
+  },
+  {
+   "id": "displays.brightness",
+   "pane": "displays",
+   "tab": "Display",
+   "section": null
+  },
+  {
+   "id": "displays.night-shift-schedule",
+   "pane": "displays",
+   "tab": "Night Shift",
+   "section": null
+  },
+  {
+   "id": "displays.night-shift-custom-times",
+   "pane": "displays",
+   "tab": "Night Shift",
+   "section": null
+  },
+  {
+   "id": "displays.night-shift-manual",
+   "pane": "displays",
+   "tab": "Night Shift",
+   "section": null
+  },
+  {
+   "id": "displays.night-shift-color-temperature",
+   "pane": "displays",
+   "tab": "Night Shift",
+   "section": null
+  },
+  {
+   "id": "displays.mirror-displays",
+   "pane": "displays",
+   "tab": "Arrangement",
+   "section": null
+  },
+  {
+   "id": "displays.rearrange-displays",
+   "pane": "displays",
+   "tab": "Arrangement",
+   "section": null
+  },
+  {
+   "id": "energy",
+   "pane": "energy",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "energy.battery",
+   "pane": "energy",
+   "tab": "Battery",
+   "section": null
+  },
+  {
+   "id": "energy.power-adapter",
+   "pane": "energy",
+   "tab": "Power Adapter",
+   "section": null
+  },
+  {
+   "id": "energy.turn-display-off",
+   "pane": "energy",
+   "tab": "Battery",
+   "section": null
+  },
+  {
+   "id": "energy.prevent-sleep",
+   "pane": "energy",
+   "tab": "Battery",
+   "section": null
+  },
+  {
+   "id": "energy.hard-disks-sleep",
+   "pane": "energy",
+   "tab": "Battery",
+   "section": null
+  },
+  {
+   "id": "energy.wake-for-network-access",
+   "pane": "energy",
+   "tab": "Battery",
+   "section": null
+  },
+  {
+   "id": "energy.power-nap",
+   "pane": "energy",
+   "tab": "Battery",
+   "section": null
+  },
+  {
+   "id": "energy.start-after-power-failure",
+   "pane": "energy",
+   "tab": "Power Adapter",
+   "section": null
+  },
+  {
+   "id": "energy.low-power-mode",
+   "pane": "energy",
+   "tab": "Battery",
+   "section": null
+  },
+  {
+   "id": "energy.battery-status",
+   "pane": "energy",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "energy.schedule",
+   "pane": "energy",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "energy.schedule-start-up-or-wake",
+   "pane": "energy",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "energy.schedule-sleep-shut-down",
+   "pane": "energy",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "energy.cancel-repeating-events",
+   "pane": "energy",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "keyboard",
+   "pane": "keyboard",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "keyboard.keyboard",
+   "pane": "keyboard",
+   "tab": "Keyboard",
+   "section": null
+  },
+  {
+   "id": "keyboard.text",
+   "pane": "keyboard",
+   "tab": "Text",
+   "section": null
+  },
+  {
+   "id": "keyboard.shortcuts",
+   "pane": "keyboard",
+   "tab": "Shortcuts",
+   "section": null
+  },
+  {
+   "id": "keyboard.input-sources",
+   "pane": "keyboard",
+   "tab": "Input Sources",
+   "section": null
+  },
+  {
+   "id": "keyboard.key-repeat",
+   "pane": "keyboard",
+   "tab": "Keyboard",
+   "section": null
+  },
+  {
+   "id": "keyboard.delay-until-repeat",
+   "pane": "keyboard",
+   "tab": "Keyboard",
+   "section": null
+  },
+  {
+   "id": "keyboard.globe-key",
+   "pane": "keyboard",
+   "tab": "Keyboard",
+   "section": null
+  },
+  {
+   "id": "keyboard.function-keys",
+   "pane": "keyboard",
+   "tab": "Keyboard",
+   "section": null
+  },
+  {
+   "id": "keyboard.keyboard-navigation",
+   "pane": "keyboard",
+   "tab": "Keyboard",
+   "section": null
+  },
+  {
+   "id": "keyboard.modifier-keys",
+   "pane": "keyboard",
+   "tab": "Keyboard",
+   "section": null
+  },
+  {
+   "id": "keyboard.correct-spelling",
+   "pane": "keyboard",
+   "tab": "Text",
+   "section": null
+  },
+  {
+   "id": "keyboard.capitalize-automatically",
+   "pane": "keyboard",
+   "tab": "Text",
+   "section": null
+  },
+  {
+   "id": "keyboard.period-with-double-space",
+   "pane": "keyboard",
+   "tab": "Text",
+   "section": null
+  },
+  {
+   "id": "keyboard.smart-quotes-and-dashes",
+   "pane": "keyboard",
+   "tab": "Text",
+   "section": null
+  },
+  {
+   "id": "keyboard.text-replacements",
+   "pane": "keyboard",
+   "tab": "Text",
+   "section": null
+  },
+  {
+   "id": "keyboard.shortcut-dock-and-launchpad",
+   "pane": "keyboard",
+   "tab": "Shortcuts",
+   "section": null
+  },
+  {
+   "id": "keyboard.shortcut-mission-control",
+   "pane": "keyboard",
+   "tab": "Shortcuts",
+   "section": null
+  },
+  {
+   "id": "keyboard.shortcut-keyboard-focus",
+   "pane": "keyboard",
+   "tab": "Shortcuts",
+   "section": null
+  },
+  {
+   "id": "keyboard.shortcut-input-sources",
+   "pane": "keyboard",
+   "tab": "Shortcuts",
+   "section": null
+  },
+  {
+   "id": "keyboard.shortcut-screenshots",
+   "pane": "keyboard",
+   "tab": "Shortcuts",
+   "section": null
+  },
+  {
+   "id": "keyboard.shortcut-spotlight",
+   "pane": "keyboard",
+   "tab": "Shortcuts",
+   "section": null
+  },
+  {
+   "id": "keyboard.shortcut-accessibility",
+   "pane": "keyboard",
+   "tab": "Shortcuts",
+   "section": null
+  },
+  {
+   "id": "keyboard.open-keyboard-shortcuts",
+   "pane": "keyboard",
+   "tab": "Shortcuts",
+   "section": null
+  },
+  {
+   "id": "keyboard.input-source-list",
+   "pane": "keyboard",
+   "tab": "Input Sources",
+   "section": null
+  },
+  {
+   "id": "keyboard.add-input-source",
+   "pane": "keyboard",
+   "tab": "Input Sources",
+   "section": null
+  },
+  {
+   "id": "keyboard.remove-input-source",
+   "pane": "keyboard",
+   "tab": "Input Sources",
+   "section": null
+  },
+  {
+   "id": "keyboard.show-input-menu",
+   "pane": "keyboard",
+   "tab": "Input Sources",
+   "section": null
+  },
+  {
+   "id": "mouse",
+   "pane": "mouse",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "mouse.tracking-speed",
+   "pane": "mouse",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "mouse.scrolling-speed",
+   "pane": "mouse",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "mouse.double-click-speed",
+   "pane": "mouse",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "mouse.scroll-direction",
+   "pane": "mouse",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "mouse.secondary-click",
+   "pane": "mouse",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "trackpad",
+   "pane": "trackpad",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "trackpad.point-click",
+   "pane": "trackpad",
+   "tab": "Point & Click",
+   "section": null
+  },
+  {
+   "id": "trackpad.scroll-zoom",
+   "pane": "trackpad",
+   "tab": "Scroll & Zoom",
+   "section": null
+  },
+  {
+   "id": "trackpad.more-gestures",
+   "pane": "trackpad",
+   "tab": "More Gestures",
+   "section": null
+  },
+  {
+   "id": "trackpad.look-up-data-detectors",
+   "pane": "trackpad",
+   "tab": "Point & Click",
+   "section": null
+  },
+  {
+   "id": "trackpad.secondary-click",
+   "pane": "trackpad",
+   "tab": "Point & Click",
+   "section": null
+  },
+  {
+   "id": "trackpad.tap-to-click",
+   "pane": "trackpad",
+   "tab": "Point & Click",
+   "section": null
+  },
+  {
+   "id": "trackpad.click-pressure",
+   "pane": "trackpad",
+   "tab": "Point & Click",
+   "section": null
+  },
+  {
+   "id": "trackpad.force-click",
+   "pane": "trackpad",
+   "tab": "Point & Click",
+   "section": null
+  },
+  {
+   "id": "trackpad.tracking-speed",
+   "pane": "trackpad",
+   "tab": "Point & Click",
+   "section": null
+  },
+  {
+   "id": "trackpad.scroll-direction",
+   "pane": "trackpad",
+   "tab": "Scroll & Zoom",
+   "section": null
+  },
+  {
+   "id": "trackpad.zoom-in-out",
+   "pane": "trackpad",
+   "tab": "Scroll & Zoom",
+   "section": null
+  },
+  {
+   "id": "trackpad.smart-zoom",
+   "pane": "trackpad",
+   "tab": "Scroll & Zoom",
+   "section": null
+  },
+  {
+   "id": "trackpad.rotate",
+   "pane": "trackpad",
+   "tab": "Scroll & Zoom",
+   "section": null
+  },
+  {
+   "id": "trackpad.swipe-between-pages",
+   "pane": "trackpad",
+   "tab": "More Gestures",
+   "section": null
+  },
+  {
+   "id": "trackpad.swipe-between-full-screen-apps",
+   "pane": "trackpad",
+   "tab": "More Gestures",
+   "section": null
+  },
+  {
+   "id": "trackpad.notification-center-gesture",
+   "pane": "trackpad",
+   "tab": "More Gestures",
+   "section": null
+  },
+  {
+   "id": "trackpad.mission-control-gesture",
+   "pane": "trackpad",
+   "tab": "More Gestures",
+   "section": null
+  },
+  {
+   "id": "trackpad.app-expose",
+   "pane": "trackpad",
+   "tab": "More Gestures",
+   "section": null
+  },
+  {
+   "id": "trackpad.launchpad-gesture",
+   "pane": "trackpad",
+   "tab": "More Gestures",
+   "section": null
+  },
+  {
+   "id": "trackpad.show-desktop",
+   "pane": "trackpad",
+   "tab": "More Gestures",
+   "section": null
+  },
+  {
+   "id": "trackpad.three-finger-drag",
+   "pane": "trackpad",
+   "tab": "More Gestures",
+   "section": null
+  },
+  {
+   "id": "printers",
+   "pane": "printers",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "printers.printer-list",
+   "pane": "printers",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "printers.add-printer",
+   "pane": "printers",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "printers.remove-printer",
+   "pane": "printers",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "printers.default-printer",
+   "pane": "printers",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "printers.default-paper-size",
+   "pane": "printers",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "printers.open-print-queue",
+   "pane": "printers",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "printers.share-printer",
+   "pane": "printers",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "printers.printer-info",
+   "pane": "printers",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "sound",
+   "pane": "sound",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "sound.sound-effects",
+   "pane": "sound",
+   "tab": "Sound Effects",
+   "section": null
+  },
+  {
+   "id": "sound.output",
+   "pane": "sound",
+   "tab": "Output",
+   "section": null
+  },
+  {
+   "id": "sound.input",
+   "pane": "sound",
+   "tab": "Input",
+   "section": null
+  },
+  {
+   "id": "sound.alert-sound",
+   "pane": "sound",
+   "tab": "Sound Effects",
+   "section": null
+  },
+  {
+   "id": "sound.play-effects-through",
+   "pane": "sound",
+   "tab": "Sound Effects",
+   "section": null
+  },
+  {
+   "id": "sound.alert-volume",
+   "pane": "sound",
+   "tab": "Sound Effects",
+   "section": null
+  },
+  {
+   "id": "sound.ui-sound-effects",
+   "pane": "sound",
+   "tab": "Sound Effects",
+   "section": null
+  },
+  {
+   "id": "sound.volume-feedback",
+   "pane": "sound",
+   "tab": "Sound Effects",
+   "section": null
+  },
+  {
+   "id": "sound.startup-sound",
+   "pane": "sound",
+   "tab": "Sound Effects",
+   "section": null
+  },
+  {
+   "id": "sound.output-device",
+   "pane": "sound",
+   "tab": "Output",
+   "section": null
+  },
+  {
+   "id": "sound.balance",
+   "pane": "sound",
+   "tab": "Output",
+   "section": null
+  },
+  {
+   "id": "sound.input-device",
+   "pane": "sound",
+   "tab": "Input",
+   "section": null
+  },
+  {
+   "id": "sound.input-volume",
+   "pane": "sound",
+   "tab": "Input",
+   "section": null
+  },
+  {
+   "id": "sound.output-volume",
+   "pane": "sound",
+   "tab": "Output",
+   "section": null
+  },
+  {
+   "id": "sound.mute",
+   "pane": "sound",
+   "tab": "Output",
+   "section": null
+  },
+  {
+   "id": "startupdisk",
+   "pane": "startupdisk",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "startupdisk.volume-list",
+   "pane": "startupdisk",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "startupdisk.selected-system-info",
+   "pane": "startupdisk",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "startupdisk.restart",
+   "pane": "startupdisk",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "icloud",
+   "pane": "icloud",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "icloud.account-status",
+   "pane": "icloud",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "icloud.account-details",
+   "pane": "icloud",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "icloud.manage",
+   "pane": "icloud",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "icloud.drive",
+   "pane": "icloud",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "icloud.photos",
+   "pane": "icloud",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "icloud.passwords-keychain",
+   "pane": "icloud",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "icloud.mail",
+   "pane": "icloud",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "icloud.contacts",
+   "pane": "icloud",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "icloud.calendars",
+   "pane": "icloud",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "icloud.reminders",
+   "pane": "icloud",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "icloud.notes",
+   "pane": "icloud",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "icloud.safari",
+   "pane": "icloud",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "icloud.find-my-mac",
+   "pane": "icloud",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "internetaccounts",
+   "pane": "internetaccounts",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "internetaccounts.account-list",
+   "pane": "internetaccounts",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "internetaccounts.icloud",
+   "pane": "internetaccounts",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "internetaccounts.exchange",
+   "pane": "internetaccounts",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "internetaccounts.google",
+   "pane": "internetaccounts",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "internetaccounts.yahoo",
+   "pane": "internetaccounts",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "internetaccounts.aol",
+   "pane": "internetaccounts",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "internetaccounts.other",
+   "pane": "internetaccounts",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "softwareupdate",
+   "pane": "softwareupdate",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "softwareupdate.check-for-updates",
+   "pane": "softwareupdate",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "softwareupdate.update-now",
+   "pane": "softwareupdate",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "softwareupdate.available-updates",
+   "pane": "softwareupdate",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "softwareupdate.current-macos-version",
+   "pane": "softwareupdate",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "softwareupdate.last-checked",
+   "pane": "softwareupdate",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "softwareupdate.automatic-updates",
+   "pane": "softwareupdate",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "softwareupdate.advanced",
+   "pane": "softwareupdate",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "softwareupdate.check-for-updates-automatically",
+   "pane": "softwareupdate",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "softwareupdate.download-new-updates",
+   "pane": "softwareupdate",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "softwareupdate.install-macos-updates",
+   "pane": "softwareupdate",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "softwareupdate.install-app-updates",
+   "pane": "softwareupdate",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "softwareupdate.install-security-responses",
+   "pane": "softwareupdate",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "softwareupdate.open-in-system-settings",
+   "pane": "softwareupdate",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.location",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.service-list",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.status",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.wifi-power",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.configure-ipv4",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.ip-address",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.subnet-mask",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.router",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.dns-servers",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.search-domains",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.network-name",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.location-services-for-wifi",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.advanced",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.manual-ip",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.edit-dns-servers",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "network.edit-search-domains",
+   "pane": "network",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "bluetooth",
+   "pane": "bluetooth",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "bluetooth.power",
+   "pane": "bluetooth",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "bluetooth.status",
+   "pane": "bluetooth",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "bluetooth.discoverable-name",
+   "pane": "bluetooth",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "bluetooth.device-list",
+   "pane": "bluetooth",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "bluetooth.connect-disconnect",
+   "pane": "bluetooth",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "bluetooth.pair-remove",
+   "pane": "bluetooth",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "extensions",
+   "pane": "extensions",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "extensions.show-apple-extensions",
+   "pane": "extensions",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "extensions.enable-extension",
+   "pane": "extensions",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "extensions.refresh",
+   "pane": "extensions",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "extensions.actions",
+   "pane": "extensions",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "extensions.finder",
+   "pane": "extensions",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "extensions.share-menu",
+   "pane": "extensions",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "extensions.quick-look",
+   "pane": "extensions",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "extensions.photos-editing",
+   "pane": "extensions",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "extensions.file-providers",
+   "pane": "extensions",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "extensions.other",
+   "pane": "extensions",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "sharing",
+   "pane": "sharing",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "sharing.computer-name",
+   "pane": "sharing",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "sharing.local-hostname",
+   "pane": "sharing",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "sharing.airdrop",
+   "pane": "sharing",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "sharing.screen-sharing",
+   "pane": "sharing",
+   "tab": null,
+   "section": "Screen Sharing"
+  },
+  {
+   "id": "sharing.file-sharing",
+   "pane": "sharing",
+   "tab": null,
+   "section": "File Sharing"
+  },
+  {
+   "id": "sharing.media-sharing",
+   "pane": "sharing",
+   "tab": null,
+   "section": "Media Sharing"
+  },
+  {
+   "id": "sharing.printer-sharing",
+   "pane": "sharing",
+   "tab": null,
+   "section": "Printer Sharing"
+  },
+  {
+   "id": "sharing.remote-login",
+   "pane": "sharing",
+   "tab": null,
+   "section": "Remote Login"
+  },
+  {
+   "id": "sharing.remote-management",
+   "pane": "sharing",
+   "tab": null,
+   "section": "Remote Management"
+  },
+  {
+   "id": "sharing.remote-apple-events",
+   "pane": "sharing",
+   "tab": null,
+   "section": "Remote Apple Events"
+  },
+  {
+   "id": "sharing.bluetooth-sharing",
+   "pane": "sharing",
+   "tab": null,
+   "section": "Bluetooth Sharing"
+  },
+  {
+   "id": "sharing.internet-sharing",
+   "pane": "sharing",
+   "tab": null,
+   "section": "Internet Sharing"
+  },
+  {
+   "id": "sharing.content-caching",
+   "pane": "sharing",
+   "tab": null,
+   "section": "Content Caching"
+  },
+  {
+   "id": "sharing.airplay-receiver",
+   "pane": "sharing",
+   "tab": null,
+   "section": "AirPlay Receiver"
+  },
+  {
+   "id": "users",
+   "pane": "users",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "users.add-user",
+   "pane": "users",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "users.delete-user",
+   "pane": "users",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "users.account-info",
+   "pane": "users",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "users.administer",
+   "pane": "users",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "users.change-password",
+   "pane": "users",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "users.guest-user",
+   "pane": "users",
+   "tab": null,
+   "section": "Guest User"
+  },
+  {
+   "id": "users.login-options",
+   "pane": "users",
+   "tab": null,
+   "section": "Login Options"
+  },
+  {
+   "id": "users.automatic-login",
+   "pane": "users",
+   "tab": null,
+   "section": "Login Options"
+  },
+  {
+   "id": "users.display-login-window-as",
+   "pane": "users",
+   "tab": null,
+   "section": "Login Options"
+  },
+  {
+   "id": "users.show-power-buttons",
+   "pane": "users",
+   "tab": null,
+   "section": "Login Options"
+  },
+  {
+   "id": "users.show-password-hints",
+   "pane": "users",
+   "tab": null,
+   "section": "Login Options"
+  },
+  {
+   "id": "screentime",
+   "pane": "screentime",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "screentime.downtime",
+   "pane": "screentime",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "screentime.app-limits",
+   "pane": "screentime",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "screentime.communication",
+   "pane": "screentime",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "screentime.content-privacy",
+   "pane": "screentime",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "siri",
+   "pane": "siri",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "siri.ask-siri",
+   "pane": "siri",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "siri.keyboard-shortcut",
+   "pane": "siri",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "siri.menu-bar",
+   "pane": "siri",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "siri.explicit-content",
+   "pane": "siri",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "siri.siri-apple-intelligence",
+   "pane": "siri",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "siri.spotlight",
+   "pane": "siri",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "datetime",
+   "pane": "datetime",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "datetime.date-time",
+   "pane": "datetime",
+   "tab": "Date & Time",
+   "section": null
+  },
+  {
+   "id": "datetime.current-date-and-time",
+   "pane": "datetime",
+   "tab": "Date & Time",
+   "section": null
+  },
+  {
+   "id": "datetime.set-automatically",
+   "pane": "datetime",
+   "tab": "Date & Time",
+   "section": null
+  },
+  {
+   "id": "datetime.time-server",
+   "pane": "datetime",
+   "tab": "Date & Time",
+   "section": null
+  },
+  {
+   "id": "datetime.time-zone",
+   "pane": "datetime",
+   "tab": "Time Zone",
+   "section": null
+  },
+  {
+   "id": "datetime.automatic-time-zone",
+   "pane": "datetime",
+   "tab": "Time Zone",
+   "section": null
+  },
+  {
+   "id": "datetime.region",
+   "pane": "datetime",
+   "tab": "Time Zone",
+   "section": null
+  },
+  {
+   "id": "datetime.closest-city",
+   "pane": "datetime",
+   "tab": "Time Zone",
+   "section": null
+  },
+  {
+   "id": "datetime.current-time-zone",
+   "pane": "datetime",
+   "tab": "Time Zone",
+   "section": null
+  },
+  {
+   "id": "datetime.clock",
+   "pane": "datetime",
+   "tab": "Clock",
+   "section": null
+  },
+  {
+   "id": "datetime.clock-style",
+   "pane": "datetime",
+   "tab": "Clock",
+   "section": null
+  },
+  {
+   "id": "datetime.show-seconds",
+   "pane": "datetime",
+   "tab": "Clock",
+   "section": null
+  },
+  {
+   "id": "datetime.show-am-pm",
+   "pane": "datetime",
+   "tab": "Clock",
+   "section": null
+  },
+  {
+   "id": "datetime.show-day-of-week",
+   "pane": "datetime",
+   "tab": "Clock",
+   "section": null
+  },
+  {
+   "id": "datetime.flash-time-separators",
+   "pane": "datetime",
+   "tab": "Clock",
+   "section": null
+  },
+  {
+   "id": "datetime.show-date",
+   "pane": "datetime",
+   "tab": "Clock",
+   "section": null
+  },
+  {
+   "id": "timemachine",
+   "pane": "timemachine",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "timemachine.back-up-automatically",
+   "pane": "timemachine",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "timemachine.back-up-now",
+   "pane": "timemachine",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "timemachine.stop-backup",
+   "pane": "timemachine",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "timemachine.select-backup-disk",
+   "pane": "timemachine",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "timemachine.backup-disk",
+   "pane": "timemachine",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "timemachine.backup-disk-space",
+   "pane": "timemachine",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "timemachine.latest-backup",
+   "pane": "timemachine",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "timemachine.next-backup",
+   "pane": "timemachine",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "timemachine.backup-status",
+   "pane": "timemachine",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "timemachine.options",
+   "pane": "timemachine",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "timemachine.exclude-items",
+   "pane": "timemachine",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "accessibility",
+   "pane": "accessibility",
+   "tab": null,
+   "section": null
+  },
+  {
+   "id": "accessibility.voiceover",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "VoiceOver"
+  },
+  {
+   "id": "accessibility.voiceover-status",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "VoiceOver"
+  },
+  {
+   "id": "accessibility.voiceover-utility",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "VoiceOver"
+  },
+  {
+   "id": "accessibility.voiceover-options",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "VoiceOver"
+  },
+  {
+   "id": "accessibility.zoom",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Zoom"
+  },
+  {
+   "id": "accessibility.zoom-keyboard-shortcuts",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Zoom"
+  },
+  {
+   "id": "accessibility.zoom-style",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Zoom"
+  },
+  {
+   "id": "accessibility.display",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Display"
+  },
+  {
+   "id": "accessibility.invert-colors",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Display"
+  },
+  {
+   "id": "accessibility.increase-contrast",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Display"
+  },
+  {
+   "id": "accessibility.reduce-transparency",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Display"
+  },
+  {
+   "id": "accessibility.reduce-motion",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Display"
+  },
+  {
+   "id": "accessibility.differentiate-without-color",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Display"
+  },
+  {
+   "id": "accessibility.pointer-size",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Display"
+  },
+  {
+   "id": "accessibility.color-filters",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Display"
+  },
+  {
+   "id": "accessibility.spoken-content",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Spoken Content"
+  },
+  {
+   "id": "accessibility.descriptions",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Descriptions"
+  },
+  {
+   "id": "accessibility.captions",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Captions"
+  },
+  {
+   "id": "accessibility.prefer-closed-captions-sdh",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Captions"
+  },
+  {
+   "id": "accessibility.caption-style",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Captions"
+  },
+  {
+   "id": "accessibility.audio",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Audio"
+  },
+  {
+   "id": "accessibility.flash-screen-on-alert",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Audio"
+  },
+  {
+   "id": "accessibility.play-stereo-audio-as-mono",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Audio"
+  },
+  {
+   "id": "accessibility.keyboard",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Keyboard"
+  },
+  {
+   "id": "accessibility.pointer-control",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Pointer Control"
+  },
+  {
+   "id": "accessibility.switch-control",
+   "pane": "accessibility",
+   "tab": null,
+   "section": "Switch Control"
+  }
+ ]
+}

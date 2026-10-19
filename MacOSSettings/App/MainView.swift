@@ -17,6 +17,11 @@ struct MainView: View {
         }
         .frame(width: preferencesWindowWidth)
         .fixedSize(horizontal: false, vertical: true)
+        .overlay(alignment: .topTrailing) {
+            if model.isSearching {
+                SearchResultsView().padding(.top, 6).padding(.trailing, 10)
+            }
+        }
         .environment(model)
         .navigationTitle(model.currentPane?.title ?? "System Preferences")
         .toolbar {
@@ -37,7 +42,7 @@ struct MainView: View {
         }
         .searchable(text: $model.searchText, placement: .toolbar, prompt: "Search")
         .onSubmit(of: .search) {
-            if let first = model.searchResults.first { model.open(first.id) }
+            SettingsSearch.shared.activateSelection()
         }
         .alert("System Preferences", isPresented: Binding(
             get: { model.errorMessage != nil },
@@ -59,6 +64,11 @@ struct PaneHost: View {
             pane.makeView()
                 .padding(20)
                 .frame(maxWidth: .infinity, alignment: .top)
+                .overlayPreferenceValue(SearchSpotlightKey.self) { anchor in
+                    GeometryReader { proxy in
+                        if let anchor { SearchSpotlight(rect: proxy[anchor]) }
+                    }
+                }
 
             if let settingsID = pane.settingsID {
                 Divider()

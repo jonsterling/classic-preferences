@@ -37,6 +37,7 @@ private struct SecurityGeneralTab: View {
                 }
                 NoteText("Current setting as reported by macOS. Newer versions of macOS only allow this to be changed in System Settings.")
             }
+            .searchTarget("security.require-password")
 
             Divider()
 
@@ -54,6 +55,7 @@ private struct SecurityGeneralTab: View {
                         .controlSize(.small)
                 }
             }
+            .searchTarget("security.allow-apps-from")
             Spacer(minLength: 0)
         }
         .padding(20)
@@ -129,6 +131,7 @@ private struct FileVaultTab: View {
                 Button(isOn == true ? "Turn Off FileVault…" : "Turn On FileVault…") {
                     DeepLink.open(securityPaneID, anchor: "FileVault")
                 }
+                .searchTarget("security.filevault-toggle")
             }
             NoteText("Turning FileVault on or off requires an administrator's authorization, which macOS only accepts in System Settings.")
             Spacer(minLength: 0)
@@ -218,8 +221,14 @@ private struct FirewallTab: View {
                     setState("--setglobalstate", on: !(state?.enabled ?? false))
                 }
                 .disabled(state == nil)
+                .searchTarget("security.firewall-toggle")
                 Button("Firewall Options…") { showOptions = true }
                     .disabled(state?.enabled != true)
+                    .searchTarget("security.firewall-options")
+                    .searchTarget("security.firewall-block-all")
+                    .searchTarget("security.firewall-allow-builtin")
+                    .searchTarget("security.firewall-allow-signed")
+                    .searchTarget("security.firewall-stealth-mode")
             }
             NoteText("Changing firewall settings asks for an administrator password.")
             Spacer(minLength: 0)
@@ -345,6 +354,11 @@ private struct PrivacyTab: View {
             }
             .listStyle(.bordered)
             .frame(width: 190, height: 420)
+            .prefSection { title in
+                guard let category = PrivacyCategory.all.first(where: { $0.title == title }) else { return false }
+                selection = category.id
+                return true
+            }
 
             VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 10) {

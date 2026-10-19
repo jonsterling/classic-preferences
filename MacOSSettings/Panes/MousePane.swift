@@ -23,6 +23,7 @@ struct MousePane: View {
                            transform: { Self.trackingStops[Int($0.rounded())] },
                            inverseTransform: { Self.nearest(Self.trackingStops, $0) },
                            kicks: [.activateSettings])
+            .searchTarget("mouse.tracking-speed")
 
             DefaultsSlider(title: "Scrolling speed:", domain: Prefs.global, key: "com.apple.scrollwheel.scaling", defaultValue: 0.6875,
                            range: 0...Double(Self.scrollStops.count - 1), step: 1,
@@ -30,6 +31,7 @@ struct MousePane: View {
                            transform: { Self.scrollStops[Int($0.rounded())] },
                            inverseTransform: { Self.nearest(Self.scrollStops, $0) },
                            kicks: [.activateSettings])
+            .searchTarget("mouse.scrolling-speed")
 
             DefaultsSlider(title: "Double-click speed:", domain: Prefs.global, key: "com.apple.mouse.doubleClickThreshold", defaultValue: 0.5,
                            range: 0...Double(Self.doubleClickStops.count - 1), step: 1,
@@ -37,6 +39,7 @@ struct MousePane: View {
                            transform: { Self.doubleClickStops[Int($0.rounded())] },
                            inverseTransform: { Self.nearest(Self.doubleClickStops, $0) },
                            kicks: [.activateSettings])
+            .searchTarget("mouse.double-click-speed")
 
             Divider()
 
@@ -48,12 +51,14 @@ struct MousePane: View {
                     NoteText("Content tracks finger movement. This setting is shared with the trackpad.")
                 }
             }
+            .searchTarget("mouse.scroll-direction")
 
             Picker("Secondary click:", selection: Binding(get: { secondaryClick }, set: setSecondaryClick)) {
                 Text("Off").tag("OneButton")
                 Text("Click on right side").tag("TwoButton")
             }
             .fixedSize()
+            .searchTarget("mouse.secondary-click")
             PrefRow("") { NoteText("Applies to Apple Magic Mouse and compatible mice.") }
         }
         .onAppear {

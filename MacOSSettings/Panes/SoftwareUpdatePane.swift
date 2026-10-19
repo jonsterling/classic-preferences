@@ -34,17 +34,21 @@ struct SoftwareUpdatePane: View {
                 PaneIconView(icon: .uti("software-update"), size: 64)
                 VStack(alignment: .leading, spacing: 5) {
                     Text("macOS \(Self.versionString())").font(.system(size: 15, weight: .semibold))
+                        .searchTarget("softwareupdate.current-macos-version")
                     statusView
                     if let lastChecked {
                         NoteText("Last checked: \(lastChecked)")
+                            .searchTarget("softwareupdate.last-checked")
                     }
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 8) {
                     Button("Check for Updates") { Task { await check() } }
                         .disabled(isChecking)
+                        .searchTarget("softwareupdate.check-for-updates")
                     Button("Update Now") { DeepLink.open("com.apple.Software-Update-Settings.extension") }
                         .disabled(updates.isEmpty)
+                        .searchTarget("softwareupdate.update-now")
                 }
             }
 
@@ -66,6 +70,7 @@ struct SoftwareUpdatePane: View {
                     }
                 }
                 .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.04)))
+                .searchTarget("softwareupdate.available-updates")
             }
 
             Spacer(minLength: 0)
@@ -77,8 +82,16 @@ struct SoftwareUpdatePane: View {
                         get: { autoUpdate },
                         set: { setAutomatic($0) }
                     ))
+                    .searchTarget("softwareupdate.automatic-updates")
                     Spacer()
                     Button("Advanced…") { showAdvanced = true }
+                        .searchTarget("softwareupdate.advanced")
+                        .searchTarget("softwareupdate.check-for-updates-automatically")
+                        .searchTarget("softwareupdate.download-new-updates")
+                        .searchTarget("softwareupdate.install-macos-updates")
+                        .searchTarget("softwareupdate.install-app-updates")
+                        .searchTarget("softwareupdate.install-security-responses")
+                        .searchTarget("softwareupdate.open-in-system-settings")
                 }
                 NoteText("Your Mac will check for updates and, depending on your Advanced settings, download and install them in the background. Changes require an administrator password.")
                     .padding(.leading, 20)

@@ -58,6 +58,11 @@ struct AccessibilityPane: View {
             }
             .listStyle(.sidebar)
             .frame(width: 170)
+            .prefSection { title in
+                guard let category = AXCategory.allCases.first(where: { $0.title == title }) else { return false }
+                selection = category
+                return true
+            }
 
             Divider()
 
@@ -123,13 +128,16 @@ private struct VoiceOverDetail: View {
             Text("VoiceOver is a screen reader that describes aloud what is on your screen.")
                 .font(.system(size: 12)).fixedSize(horizontal: false, vertical: true)
             StatusDot(running, running ? "VoiceOver is on" : "VoiceOver is off")
+                .searchTarget("accessibility.voiceover-status")
             NoteText("Press Command-F5 to turn VoiceOver on or off.")
             HStack {
                 Button("Open VoiceOver Utility…") { NSWorkspace.shared.open(utility) }
                     .disabled(!FileManager.default.fileExists(atPath: utility.path))
+                    .searchTarget("accessibility.voiceover-utility")
             }
             Divider()
             SystemSettingsLink(title: "VoiceOver options", paneID: accessibilityPaneID, anchor: "VoiceOver")
+                .searchTarget("accessibility.voiceover-options")
         }
         .onAppear(perform: refresh)
         .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didLaunchApplicationNotification)) { _ in refresh() }
@@ -150,10 +158,12 @@ private struct ZoomDetail: View {
             PrefForm {
                 VerifiedToggle(title: "Use keyboard shortcuts to zoom", domain: "com.apple.universalaccess",
                                key: "closeViewHotkeysEnabled")
+                    .searchTarget("accessibility.zoom-keyboard-shortcuts")
             }
             NoteText("With shortcuts on, press Option-Command-8 to turn zoom on or off, and Option-Command-+ / − to zoom in and out.")
             Divider()
             SystemSettingsLink(title: "Zoom style, scroll gesture and more", paneID: accessibilityPaneID, anchor: "Zoom")
+                .searchTarget("accessibility.zoom-style")
         }
     }
 }
@@ -224,7 +234,7 @@ private struct DisplayDetail: View {
             PrefForm {
                 Section {
                     ForEach(displayOptions) { option in
-                        Toggle(option.title, isOn: Binding(get: { values[option.id] ?? false }, set: { set(option, $0) }))
+                        tagged(option, Toggle(option.title, isOn: Binding(get: { values[option.id] ?? false }, set: { set(option, $0) })))
                     }
                 }
                 if hasCursor {
@@ -232,14 +242,28 @@ private struct DisplayDetail: View {
                     LabeledSlider(title: "Pointer size:", value: $cursor, range: 1...4,
                                   minLabel: "Normal", maxLabel: "Large",
                                   onLiveChange: { PrivateAPI.setCursorScale(Float($0)) })
+                        .searchTarget("accessibility.pointer-size")
                 }
             }
             NoteText("If macOS doesn’t accept a change made here, you’ll be offered to make it in System Settings instead.")
             SystemSettingsLink(title: "Color filters, text size and more", paneID: accessibilityPaneID, anchor: "Display")
+                .searchTarget("accessibility.color-filters")
         }
         .onAppear(perform: load)
         .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification)) { _ in
             readValues()
+        }
+    }
+
+    @ViewBuilder
+    private func tagged(_ option: DisplayOption, _ view: some View) -> some View {
+        switch option.id {
+        case "invert": view.searchTarget("accessibility.invert-colors")
+        case "contrast": view.searchTarget("accessibility.increase-contrast")
+        case "transparency": view.searchTarget("accessibility.reduce-transparency")
+        case "motion": view.searchTarget("accessibility.reduce-motion")
+        case "color": view.searchTarget("accessibility.differentiate-without-color")
+        default: view
         }
     }
 
@@ -287,11 +311,13 @@ private struct CaptionsDetail: View {
             Text("Captions").font(.headline)
             PrefForm {
                 Toggle("Prefer closed captions and SDH", isOn: Binding(get: { preferSDH }, set: set))
+                    .searchTarget("accessibility.prefer-closed-captions-sdh")
             }
             NoteText("When available, closed captions and subtitles for the deaf and hard of hearing are used instead of regular subtitles.")
             Divider()
             SystemSettingsLink(title: "Caption style", paneID: accessibilityPaneID, anchor: "Captions",
                                detail: "Fonts, colors and backgrounds of captions.")
+                .searchTarget("accessibility.caption-style")
         }
         .onAppear { preferSDH = MACaptionAppearanceGetDisplayType(.user) == .alwaysOn }
     }
@@ -316,9 +342,11 @@ private struct AudioDetail: View {
             PrefForm {
                 DefaultsToggle(title: "Flash the screen when an alert sound occurs", domain: Prefs.global,
                                key: "com.apple.sound.beep.flash")
+                    .searchTarget("accessibility.flash-screen-on-alert")
             }
             Divider()
             SystemSettingsLink(title: "Play stereo audio as mono", paneID: accessibilityPaneID, anchor: "Audio")
+                .searchTarget("accessibility.play-stereo-audio-as-mono")
         }
     }
 }

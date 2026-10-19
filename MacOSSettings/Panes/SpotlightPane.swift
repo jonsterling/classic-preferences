@@ -30,6 +30,7 @@ private struct SearchResultsTab: View {
             SystemSettingsLink(title: "Search results",
                                paneID: "com.apple.Spotlight-Settings.extension",
                                detail: "Applications, Documents, Folders, Messages, Contacts and other result types.")
+                .searchTarget("spotlight.search-result-categories")
 
             PrefBox("Indexing") {
                 AsyncContent(load: { await Self.loadVolumes() }) { volumes, reload in
@@ -42,6 +43,7 @@ private struct SearchResultsTab: View {
                     }
                 }
             }
+            .searchTarget("spotlight.indexing")
             Spacer(minLength: 0)
         }
         .padding(12)
@@ -86,6 +88,7 @@ private struct VolumeRow: View {
                 if volume.isEnabled {
                     Button("Rebuild Index…") { rebuild() }
                         .controlSize(.small)
+                        .searchTarget("spotlight.rebuild-index")
                 }
             }
         }

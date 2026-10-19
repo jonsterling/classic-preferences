@@ -118,6 +118,7 @@ private struct DesktopTab: View {
                             ForEach(screens.indices, id: \.self) { Text(screens[$0].localizedName).tag($0) }
                         }
                         .fixedSize()
+                        .searchTarget("desktop.display-picker")
                     }
                     Text(currentURL?.deletingPathExtension().lastPathComponent ?? "No picture")
                         .font(.headline)
@@ -129,6 +130,7 @@ private struct DesktopTab: View {
                     }
                     .fixedSize()
                     .disabled(currentURL == nil)
+                    .searchTarget("desktop.scaling")
                     Spacer(minLength: 0)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -141,9 +143,12 @@ private struct DesktopTab: View {
                 Spacer()
                 if folder != Self.systemFolder {
                     Button("Apple Pictures") { setFolder(Self.systemFolder) }.controlSize(.small)
+                        .searchTarget("desktop.apple-pictures")
                 }
                 Button("Choose Folder…") { chooseFolder() }.controlSize(.small)
+                    .searchTarget("desktop.choose-folder")
                 Button("Choose Picture…") { choosePicture() }.controlSize(.small)
+                    .searchTarget("desktop.choose-picture")
             }
 
             ScrollView {
@@ -167,6 +172,7 @@ private struct DesktopTab: View {
             }
             .frame(height: 150)
             .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.04)))
+            .searchTarget("desktop.wallpaper-picture")
 
             NoteText("Pictures marked as downloadable collections (.madesktop) are not listed; pick them in System Settings.")
         }
@@ -312,6 +318,7 @@ private struct ScreenSaverTab: View {
             .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.04)))
             .clipShape(RoundedRectangle(cornerRadius: 6))
             .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Color.primary.opacity(0.2)))
+            .searchTarget("desktop.screen-saver-choice")
 
             PrefForm {
                 Picker("Start after:", selection: Binding(get: { idleTime }, set: setIdle)) {
@@ -321,8 +328,10 @@ private struct ScreenSaverTab: View {
                     }
                 }
                 .fixedSize()
+                .searchTarget("desktop.screen-saver-start-after")
 
                 Toggle("Show with clock", isOn: Binding(get: { showClock }, set: setClock))
+                    .searchTarget("desktop.screen-saver-clock")
             }
 
             HStack {
@@ -330,6 +339,7 @@ private struct ScreenSaverTab: View {
                 Spacer()
                 Button("Preview") { startPreview() }
                     .controlSize(.small)
+                    .searchTarget("desktop.screen-saver-preview")
             }
         }
         .padding(12)

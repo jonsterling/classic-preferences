@@ -2,7 +2,8 @@ import AppKit
 
 /// Development aid: `"System Preferences Classic" -snapshot <dir> [-panes grid,general,dock]`
 /// renders the icon grid and each pane (or only the listed ones) of our own window to PNG files,
-/// then quits. Uses `cacheDisplay`, so no Screen Recording permission is needed.
+/// then quits. Items can also be `search:<query>` (types into the search field), `setting:<catalog id>`
+/// (opens a search result) or `ask:<query>` (searches, then lets Apple Intelligence pick). Uses `cacheDisplay`, so no Screen Recording permission is needed.
 /// (User-defaults style arguments are used because bare path arguments make AppKit treat the
 /// launch as "open these documents" and skip creating the main window.)
 @MainActor
@@ -21,10 +22,31 @@ enum Snapshotter {
         Task {
             try? await Task.sleep(for: .seconds(1))
             for id in ids {
-                if let id { AppModel.shared.open(id) } else { AppModel.shared.showAll() }
-                // Give async loaders (.task) time to finish.
-                try? await Task.sleep(for: .seconds(id == nil ? 0.5 : 2.5))
-                capture(to: directory.appendingPathComponent("\(id ?? "grid").png"))
+                let model = AppModel.shared
+                var wait = 2.5 // Give async loaders (.task) time to finish.
+                if let id, let query = id.dropPrefix("search:") {
+                    model.showAll()
+                    model.searchText = query
+                    wait = 1
+                } else if let id, let query = id.dropPrefix("ask:") {
+                    model.showAll()
+                    model.searchText = query
+                    try? await Task.sleep(for: .seconds(1))
+                    SettingsSearch.shared.activate(.ask)
+                    wait = 6
+                } else if let id, let setting = id.dropPrefix("setting:") {
+                    if let index = SettingsSearch.shared.catalog?.index(of: setting) { model.open(setting: index) }
+                    // While the control is spotlighted; `-settingWait` for panes that load slowly.
+                    wait = UserDefaults.standard.object(forKey: "settingWait") as? Double ?? 1.2
+                } else if let id {
+                    model.open(id)
+                } else {
+                    model.showAll()
+                    wait = 0.5
+                }
+                try? await Task.sleep(for: .seconds(wait))
+                let name = (id ?? "grid").map { $0.isLetter || $0.isNumber || $0 == "." || $0 == "-" ? $0 : "_" }
+                capture(to: directory.appendingPathComponent(String(name) + ".png"))
             }
             NSApp.terminate(nil)
         }
@@ -60,5 +82,11 @@ enum Snapshotter {
         } catch {
             NSLog("snapshot failed: \(error)")
         }
+    }
+}
+
+private extension String {
+    func dropPrefix(_ prefix: String) -> String? {
+        hasPrefix(prefix) ? String(dropFirst(prefix.count)) : nil
     }
 }

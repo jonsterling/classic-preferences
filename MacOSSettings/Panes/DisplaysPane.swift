@@ -84,6 +84,7 @@ struct DisplaysPane: View {
                             ForEach(displays) { Text($0.name).tag($0.id) }
                         }
                         .fixedSize()
+                        .searchTarget("displays.display-picker")
                     }
                 }
                 DisplayTab(displayID: effectiveID)
@@ -158,6 +159,7 @@ private struct DisplayTab: View {
                     }
                     .pickerStyle(.radioGroup)
                     .labelsHidden()
+                    .searchTarget("displays.scaled-resolution")
 
                     if scaled {
                         ScrollViewReader { proxy in
@@ -182,12 +184,14 @@ private struct DisplayTab: View {
                     }
                 }
             }
+            .searchTarget("displays.resolution")
 
             if rates.count > 1, let current {
                 Picker("Refresh Rate:", selection: Binding(get: { current.rateKey }, set: setRate)) {
                     ForEach(rates, id: \.self) { Text("\($0) Hertz").tag($0) }
                 }
                 .fixedSize()
+                .searchTarget("displays.refresh-rate")
             }
 
             if hasBrightness {
@@ -195,6 +199,7 @@ private struct DisplayTab: View {
                 LabeledSlider(title: "Brightness:", value: $brightness, range: 0...1,
                               minLabel: "Dim", maxLabel: "Bright",
                               onLiveChange: { PrivateAPI.setBrightness(Float($0), of: displayID) })
+                    .searchTarget("displays.brightness")
             }
         }
         .padding(.top, 8)
@@ -276,6 +281,8 @@ private struct NightShiftTab: View {
                         Text("Sunset to Sunrise").tag(NightShift.Mode.sunsetToSunrise)
                     }
                     .fixedSize()
+                    .searchTarget("displays.night-shift-schedule")
+                    .searchTarget("displays.night-shift-custom-times")
 
                     if mode == .custom {
                         PrefRow("From:") {
@@ -291,12 +298,14 @@ private struct NightShiftTab: View {
                     }
 
                     Toggle("Manual: Turn On Until Tomorrow", isOn: Binding(get: { active }, set: setActive))
+                        .searchTarget("displays.night-shift-manual")
 
                     Divider()
 
                     LabeledSlider(title: "Color temperature:", value: $strength, range: 0...1,
                                   minLabel: "Less Warm", maxLabel: "More Warm",
                                   onLiveChange: { NightShift.shared.setStrength(Float($0)) })
+                        .searchTarget("displays.night-shift-color-temperature")
                 }
                 .padding(.top, 8)
             } else {
@@ -374,9 +383,11 @@ private struct ArrangementTab: View {
 
             HStack {
                 Toggle("Mirror Displays", isOn: Binding(get: { mirrored }, set: setMirror))
+                    .searchTarget("displays.mirror-displays")
                 Spacer()
                 Button("Arrange in System Settings…") { DeepLink.open("com.apple.Displays-Settings.extension") }
                     .controlSize(.small)
+                    .searchTarget("displays.rearrange-displays")
             }
         }
         .padding(.top, 8)

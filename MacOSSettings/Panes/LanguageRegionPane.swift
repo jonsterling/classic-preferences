@@ -42,10 +42,13 @@ struct LanguageRegionPane: View {
 
                     VStack(spacing: 6) {
                         Button("Add…") { showAdd = true }
+                            .searchTarget("language.add-language")
                         Button("Remove") { remove() }
                             .disabled(selection == nil || languages.count < 2)
+                            .searchTarget("language.remove-language")
                         Button("Move Up") { move(-1) }
                             .disabled(selectedIndex == nil || selectedIndex == 0)
+                            .searchTarget("language.reorder-languages")
                         Button("Move Down") { move(1) }
                             .disabled(selectedIndex == nil || selectedIndex == languages.count - 1)
                     }
@@ -54,22 +57,26 @@ struct LanguageRegionPane: View {
                 }
                 NoteText("The first language is used for menus and dialogs. Language changes take effect after you log out and back in.")
             }
+            .searchTarget("language.preferred-languages")
 
             PrefForm {
                 Picker("Region:", selection: Binding(get: { region }, set: setRegion)) {
                     ForEach(Self.regions, id: \.0) { Text($0.1).tag($0.0) }
                 }
                 .fixedSize()
+                .searchTarget("language.region")
 
                 Picker("Calendar:", selection: Binding(get: { calendarID }, set: setCalendar)) {
                     ForEach(Self.calendars, id: \.0) { Text($0.1).tag($0.0) }
                 }
                 .fixedSize()
+                .searchTarget("language.calendar")
 
                 Picker("First day of week:", selection: Binding(get: { firstWeekday }, set: setWeekday)) {
                     ForEach(Self.weekdays, id: \.0) { Text($0.1).tag($0.0) }
                 }
                 .fixedSize()
+                .searchTarget("language.first-day-of-week")
 
                 Picker("Temperature:", selection: Binding(get: { temperature }, set: setTemperature)) {
                     Text("Automatic").tag(String?.none)
@@ -77,6 +84,7 @@ struct LanguageRegionPane: View {
                     Text("Fahrenheit (°F)").tag(String?.some("Fahrenheit"))
                 }
                 .fixedSize()
+                .searchTarget("language.temperature")
 
                 Picker("Measurement units:", selection: Binding(get: { units }, set: setUnits)) {
                     Text("Automatic").tag(String?.none)
@@ -84,12 +92,15 @@ struct LanguageRegionPane: View {
                     Text("U.S.").tag(String?.some("US"))
                 }
                 .fixedSize()
+                .searchTarget("language.measurement-units")
 
                 Toggle("24-hour time", isOn: Binding(get: { force24 }, set: setForce24))
+                    .searchTarget("language.24-hour-time")
 
                 Divider()
 
                 PrefRow("Format preview:") { preview }
+                    .searchTarget("language.format-preview")
             }
 
             NoteText("Changes apply to apps when they are next opened.")

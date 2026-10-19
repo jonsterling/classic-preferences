@@ -16,12 +16,14 @@ struct NotificationsPane: View {
             SystemSettingsLink(title: "Notification settings",
                                paneID: "com.apple.Notifications-Settings.extension",
                                detail: "Allow notifications, alert style, badges, sounds, previews and grouping.")
+                .searchTarget("notifications.settings")
 
             PrefBox("Focus / Do Not Disturb") {
                 SystemSettingsLink(title: "Focus",
                                    paneID: "com.apple.Focus-Settings.extension",
                                    detail: "Schedules, allowed people and apps, and sharing across devices.")
             }
+            .searchTarget("notifications.focus")
 
             PrefBox("Application notifications") {
                 AsyncContent(load: { await Self.loadApps() }) { apps, _ in
@@ -50,6 +52,7 @@ struct NotificationsPane: View {
                     }
                 }
             }
+            .searchTarget("notifications.application-list")
         }
     }
 

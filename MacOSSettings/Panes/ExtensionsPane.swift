@@ -138,6 +138,13 @@ struct ExtensionsPane: View {
                     Label(g.rawValue, systemImage: g.symbol).tag(g)
                 }
                 .frame(width: 170)
+                .searchTarget("extensions.actions")
+                .searchTarget("extensions.finder")
+                .searchTarget("extensions.share-menu")
+                .searchTarget("extensions.quick-look")
+                .searchTarget("extensions.photos-editing")
+                .searchTarget("extensions.file-providers")
+                .searchTarget("extensions.other")
 
                 Group {
                     if let items {
@@ -165,8 +172,10 @@ struct ExtensionsPane: View {
 
             HStack {
                 Toggle("Show Apple extensions", isOn: $showApple)
+                    .searchTarget("extensions.show-apple-extensions")
                 Spacer()
                 Button("Refresh") { Task { await reload() } }.controlSize(.small)
+                    .searchTarget("extensions.refresh")
             }
             NoteText("Extensions add features to other apps. Turn one off to stop it from running.")
         }
@@ -191,6 +200,7 @@ struct ExtensionsPane: View {
         HStack(spacing: 8) {
             Toggle("", isOn: Binding(get: { item.isEnabled }, set: { toggle(item, $0) }))
                 .labelsHidden()
+                .searchTarget("extensions.enable-extension")
             Image(nsImage: NSWorkspace.shared.icon(forFile: item.iconPath))
                 .resizable().frame(width: 24, height: 24)
             VStack(alignment: .leading, spacing: 1) {

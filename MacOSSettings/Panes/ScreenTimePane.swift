@@ -9,13 +9,17 @@ struct ScreenTimePane: View {
 
             VStack(alignment: .leading, spacing: 12) {
                 row("downtime", "Downtime", "Schedule time away from the screen.")
+                    .searchTarget("screentime.downtime")
                 Divider()
                 row("app-limits", "App Limits", "Set daily time limits for app categories and websites.")
+                    .searchTarget("screentime.app-limits")
                 Divider()
                 row("communication-limits", "Communication", "Limit who you and your family can communicate with.")
+                    .searchTarget("screentime.communication")
                 Divider()
                 row("content-and-privacy-restrictions", "Content & Privacy",
                     "Block inappropriate content and manage privacy settings.")
+                    .searchTarget("screentime.content-privacy")
             }
             .padding(.horizontal, 6)
         }

@@ -168,11 +168,14 @@ struct PrintersPane: View {
                     .overlay {
                         if snapshot.printers.isEmpty { emptyState(snapshot) }
                     }
+                    .searchTarget("printers.printer-list")
 
                     HStack(spacing: 0) {
                         Button { addPrinter() } label: { Image(systemName: "plus").frame(width: 26, height: 20) }
+                            .searchTarget("printers.add-printer")
                         Button { confirmRemove = true } label: { Image(systemName: "minus").frame(width: 26, height: 20) }
                             .disabled(selected(snapshot) == nil || busy)
+                            .searchTarget("printers.remove-printer")
                         Spacer()
                     }
                     .buttonStyle(.borderless)
@@ -198,12 +201,14 @@ struct PrintersPane: View {
                         ForEach(snapshot.printers) { Text($0.title).tag($0.name) }
                     }
                     .fixedSize()
+                    .searchTarget("printers.default-printer")
                     if !paperChoices.isEmpty, let printer = selected(snapshot) {
                         Picker("Default paper size:", selection: Binding(
                             get: { paperCurrent ?? "" }, set: { setPaper(printer, $0) })) {
                             ForEach(paperChoices, id: \.self) { Text(Self.paperNames[$0] ?? $0).tag($0) }
                         }
                         .fixedSize()
+                        .searchTarget("printers.default-paper-size")
                     }
                 }
             }
@@ -246,12 +251,15 @@ struct PrintersPane: View {
                 infoRow("Connection:", printer.connection.isEmpty ? "–" : printer.connection)
                 infoRow("Queue name:", printer.name)
             }
+            .searchTarget("printers.printer-info")
 
             Button("Open Print Queue…") { openQueue() }
+                .searchTarget("printers.open-print-queue")
 
             Toggle("Share this printer on the network", isOn: Binding(
                 get: { printer.isShared }, set: { setShared(printer, $0) }))
                 .disabled(busy)
+                .searchTarget("printers.share-printer")
             NoteText("Changing sharing requires an administrator password.")
             Spacer(minLength: 0)
         }

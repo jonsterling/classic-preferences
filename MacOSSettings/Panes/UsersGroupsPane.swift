@@ -98,8 +98,10 @@ struct UsersGroupsPane: View {
                 HStack(spacing: 4) {
                     Button { DeepLink.open(Self.paneID) } label: { Image(systemName: "plus").frame(width: 20, height: 14) }
                         .help("Adding users is done in System Settings")
+                        .searchTarget("users.add-user")
                     Button { DeepLink.open(Self.paneID) } label: { Image(systemName: "minus").frame(width: 20, height: 14) }
                         .help("Deleting users is done in System Settings")
+                        .searchTarget("users.delete-user")
                     Spacer()
                 }
                 .controlSize(.small)
@@ -148,6 +150,14 @@ struct UsersGroupsPane: View {
             }
         }
         .listStyle(.bordered)
+        .prefSection { title in
+            switch title {
+            case "Guest User": selection = .guest
+            case "Login Options": selection = .loginOptions
+            default: return false
+            }
+            return true
+        }
     }
 
     private func userRow(_ user: UserInfo) -> some View {
@@ -186,13 +196,16 @@ struct UsersGroupsPane: View {
                 PrefRow("Account name:") { Text(user.name).textSelection(.enabled).foregroundStyle(.secondary) }
                 PrefRow("Home folder:") { Text(user.home).lineLimit(1).truncationMode(.middle).textSelection(.enabled).foregroundStyle(.secondary) }
             }
+            .searchTarget("users.account-info")
             Toggle("Allow user to administer this computer", isOn: .constant(user.admin))
                 .disabled(true)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .searchTarget("users.administer")
             Divider()
             SystemSettingsLink(title: "Change password, picture or account type…",
                                paneID: Self.paneID,
                                detail: "Passwords and account details are changed in System Settings.")
+                .searchTarget("users.change-password")
             Spacer(minLength: 0)
         }
     }
@@ -221,19 +234,24 @@ struct UsersGroupsPane: View {
                 PrefRow("Automatic login:") {
                     Text(data.autoLogin ?? "Off").foregroundStyle(.secondary)
                 }
+                .searchTarget("users.automatic-login")
                 Picker("Display login window as:", selection: Binding(
                     get: { data.showFullName }, set: { write("SHOWFULLNAME", .bool($0)) })) {
                     Text("List of users").tag(false)
                     Text("Name and password").tag(true)
                 }
                 .pickerStyle(.radioGroup)
-
-                Divider()
-
+                .searchTarget("users.display-login-window-as")
+            }
+            Divider()
+            // Outside the form: the label column leaves too little room for the long checkbox title.
+            VStack(alignment: .leading, spacing: 6) {
                 Toggle("Show the Sleep, Restart, and Shut Down buttons", isOn: Binding(
                     get: { data.powerButtons }, set: { write("PowerOffDisabled", .bool(!$0)) }))
+                    .searchTarget("users.show-power-buttons")
                 Toggle("Show password hints", isOn: Binding(
                     get: { data.passwordHints }, set: { write("RetriesUntilHint", .int($0 ? 3 : 0)) }))
+                    .searchTarget("users.show-password-hints")
             }
             NoteText("Changes to the login window require an administrator password.")
             Divider()

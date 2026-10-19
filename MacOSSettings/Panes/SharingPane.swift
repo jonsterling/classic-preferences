@@ -200,8 +200,10 @@ struct SharingPane: View {
                 Button("Apply", action: applyName).disabled(!nameChanged)
                 Spacer()
             }
+            .searchTarget("sharing.computer-name")
             NoteText("Computers on your local network can access your computer at: \(nameChanged ? proposedHostName : (states?.localHostName ?? proposedHostName)).local")
                 .padding(.leading, 96)
+                .searchTarget("sharing.local-hostname")
 
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text("AirDrop:").frame(width: 88, alignment: .trailing)
@@ -217,6 +219,7 @@ struct SharingPane: View {
                 }
                 Spacer()
             }
+            .searchTarget("sharing.airdrop")
         }
     }
 
@@ -236,6 +239,11 @@ struct SharingPane: View {
             }
         }
         .listStyle(.bordered)
+        .prefSection { title in
+            guard let kind = SharingKind.allCases.first(where: { $0.title == title }) else { return false }
+            selection = kind
+            return true
+        }
     }
 
     private func toggleBinding(_ kind: SharingKind) -> Binding<Bool> {

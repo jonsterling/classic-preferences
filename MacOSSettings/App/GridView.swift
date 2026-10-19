@@ -32,7 +32,7 @@ private struct PaneTile: View {
     @Environment(AppModel.self) private var model
     let pane: Pane
 
-    private var highlighted: Bool { model.isSearching && pane.matches(model.searchText) }
+    private var highlighted: Bool { model.matchingPaneIDs.contains(pane.id) }
     private var dimmed: Bool { model.isSearching && !highlighted }
 
     var body: some View {

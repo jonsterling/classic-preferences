@@ -14,6 +14,9 @@ targets:
     platform: macOS
     sources:
       - MacOSSettings
+    scheme:
+      testTargets:
+        - MacOSSettingsTests
     info:
       path: MacOSSettings/Info.plist
       properties:
@@ -28,9 +31,27 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.terhechte.MacOSSettings
         PRODUCT_NAME: System Preferences Classic
+        PRODUCT_MODULE_NAME: MacOSSettings
+        # FoundationModels only exists on macOS 26+; the app still launches on 15.
+        OTHER_LDFLAGS: "-weak_framework FoundationModels"
         CODE_SIGN_IDENTITY: "-"
         CODE_SIGN_STYLE: Manual
         ENABLE_HARDENED_RUNTIME: NO
         ENABLE_APP_SANDBOX: NO
         GENERATE_INFOPLIST_FILE: NO
         COMBINE_HIDPI_IMAGES: YES
+  MacOSSettingsTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - MacOSSettingsTests
+    dependencies:
+      - target: MacOSSettings
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.terhechte.MacOSSettingsTests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/System Preferences Classic.app/Contents/MacOS/System Preferences Classic"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual

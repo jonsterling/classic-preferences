@@ -206,6 +206,7 @@ struct NetworkPane: View {
                     }
                     .labelsHidden()
                     .fixedSize()
+                    .searchTarget("network.location")
                     Spacer()
                 }
 
@@ -276,6 +277,7 @@ struct NetworkPane: View {
             }
         }
         .listStyle(.bordered)
+        .searchTarget("network.service-list")
     }
 
     fileprivate static func icon(for service: NetService) -> String {
@@ -337,11 +339,17 @@ private struct ServiceDetailView: View {
             if let detail {
                 PrefForm {
                     PrefRow("Configure IPv4:") { Text(detail.modeText) }
+                        .searchTarget("network.configure-ipv4")
                     PrefRow("IP Address:") { selectable(detail.ip) }
+                        .searchTarget("network.ip-address")
                     PrefRow("Subnet Mask:") { selectable(detail.mask) }
+                        .searchTarget("network.subnet-mask")
                     PrefRow("Router:") { selectable(detail.router) }
+                        .searchTarget("network.router")
                     PrefRow("DNS Server:") { selectable(detail.effectiveDNS.joined(separator: ", ")) }
+                        .searchTarget("network.dns-servers")
                     PrefRow("Search Domains:") { selectable(detail.searchDomains.joined(separator: ", ")) }
+                        .searchTarget("network.search-domains")
                     if service.isWiFi { ssidRow(detail) }
                 }
             } else {
@@ -352,6 +360,10 @@ private struct ServiceDetailView: View {
                 Spacer()
                 Button("Advanced…", action: onAdvanced)
                     .disabled(detail == nil || service.disabled)
+                    .searchTarget("network.advanced")
+                    .searchTarget("network.manual-ip")
+                    .searchTarget("network.edit-dns-servers")
+                    .searchTarget("network.edit-search-domains")
             }
         }
     }
@@ -370,10 +382,12 @@ private struct ServiceDetailView: View {
                 Spacer()
                 if service.isWiFi, let powered = detail?.wifiPowered {
                     Button(powered ? "Turn Wi-Fi Off" : "Turn Wi-Fi On") { onToggleWiFi(service, !powered) }
+                        .searchTarget("network.wifi-power")
                 }
             }
             NoteText(description)
         }
+        .searchTarget("network.status")
     }
 
     private var description: String {
@@ -414,6 +428,8 @@ private struct ServiceDetailView: View {
                 Text(detail.wifiPowered == true ? "Not connected" : "—").foregroundStyle(.secondary)
             }
         }
+        .searchTarget("network.network-name")
+        .searchTarget("network.location-services-for-wifi")
     }
 }
 

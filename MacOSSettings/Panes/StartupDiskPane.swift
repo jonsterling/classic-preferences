@@ -63,10 +63,12 @@ struct StartupDiskPane: View {
             .frame(height: 140)
             .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.05)))
             .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Color.primary.opacity(0.12)))
+            .searchTarget("startupdisk.volume-list")
 
             if let v = selectedVolume {
                 Text("You have selected macOS \(v.osVersion ?? "") on the volume “\(v.name)”.")
                     .font(.system(size: 12, weight: .semibold))
+                    .searchTarget("startupdisk.selected-system-info")
                 if changed {
                     Text("Your computer will start up using \(v.name) after you restart.")
                         .font(.system(size: 12))
@@ -82,6 +84,7 @@ struct StartupDiskPane: View {
                 Spacer()
                 Button("Restart…") { confirmRestart = true }
                     .disabled(appleSilicon || !changed)
+                    .searchTarget("startupdisk.restart")
             }
         }
         .onAppear {
