@@ -199,12 +199,13 @@ struct UsersGroupsPane: View {
             .searchTarget("users.account-info")
             Toggle("Allow user to administer this computer", isOn: .constant(user.admin))
                 .disabled(true)
+                .help("Account type can only be changed in System Settings")
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .searchTarget("users.administer")
             Divider()
-            SystemSettingsLink(title: "Change password, picture or account type…",
+            SystemSettingsLink(title: "Password, picture, and account type",
                                paneID: Self.paneID,
-                               detail: "Passwords and account details are changed in System Settings.")
+                               detail: "These are changed in System Settings. Opens the Users & Groups pane.")
                 .searchTarget("users.change-password")
             Spacer(minLength: 0)
         }

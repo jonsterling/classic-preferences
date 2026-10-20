@@ -97,8 +97,17 @@ private enum TMReader {
                 } else {
                     info.latestBackup = name
                 }
+            } else if latest.ok {
+                info.latestBackup = "None"
             } else {
-                info.latestBackup = "Unavailable (requires Full Disk Access)"
+                let message = (latest.out + " " + latest.err).lowercased()
+                if message.contains("full disk access") || message.contains("not permitted") || message.contains("permission") {
+                    info.latestBackup = "Unavailable (requires Full Disk Access)"
+                } else if message.contains("no machine directory") || message.contains("no backups") {
+                    info.latestBackup = "None"
+                } else {
+                    info.latestBackup = "Unavailable"
+                }
             }
         } else if info.destination != nil {
             info.latestBackup = "Backup disk not connected"

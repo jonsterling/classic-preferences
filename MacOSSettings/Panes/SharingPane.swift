@@ -176,7 +176,7 @@ struct SharingPane: View {
         }
         .onAppear {
             guard !airDropLoaded else { return }
-            airDrop = Prefs.value("DiscoverableMode", domain: "com.apple.sharingd") as? String
+            airDrop = (Prefs.value("DiscoverableMode", domain: "com.apple.sharingd") as? String) ?? "Contacts Only"
             airDropLoaded = true
         }
     }
@@ -229,9 +229,16 @@ struct SharingPane: View {
         List(selection: $selection) {
             ForEach(SharingKind.allCases) { kind in
                 HStack(spacing: 8) {
-                    Toggle("", isOn: toggleBinding(kind))
-                        .labelsHidden()
-                        .disabled(kind.commands == nil || states == nil)
+                    if let states, states.on[kind] == nil {
+                        // State can't be read, so don't show a checkbox that claims "off".
+                        Text("–").foregroundStyle(.secondary).frame(width: 16)
+                            .help("Change this in System Settings")
+                    } else {
+                        Toggle("", isOn: toggleBinding(kind))
+                            .labelsHidden()
+                            .disabled(kind.commands == nil || states == nil)
+                            .help(kind.commands == nil ? "Change this in System Settings" : "")
+                    }
                     Image(systemName: kind.symbol).frame(width: 18).foregroundStyle(.secondary)
                     Text(kind.title).lineLimit(1)
                 }
@@ -292,10 +299,10 @@ struct SharingPane: View {
                 PrefBox("Shared Folders") {
                     ForEach(folders, id: \.self) { Label($0, systemImage: "folder").lineLimit(1) }
                 }
-                NoteText("Add or remove shared folders and set user access in System Settings.")
+                NoteText("Add or remove shared folders and set user access in System Settings under General > Sharing.")
             }
         case .remoteLogin:
-            if let host = states?.localHostName {
+            if states?.on[.remoteLogin] == true, let host = states?.localHostName, !host.isEmpty {
                 NoteText("To log in to this computer remotely, type: ssh \(NSUserName())@\(host).local")
             }
         default:

@@ -11,6 +11,8 @@ final class AppModel {
     private var forwardStack: [String?] = []
 
     var errorMessage: String?
+    /// The welcome guide sheet (first launch, Help › Welcome Guide).
+    var showWelcome = false
 
     var searchText = "" {
         didSet {

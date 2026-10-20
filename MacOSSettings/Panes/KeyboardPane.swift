@@ -72,7 +72,7 @@ private struct KeyboardTab: View {
             Divider()
 
             SystemSettingsLink(title: "Modifier Keys…", paneID: "com.apple.Keyboard-Settings.extension",
-                               detail: "Change what Caps Lock, Control, Option, Command and Fn do.")
+                               detail: "Change what Caps Lock, Control, Option, Command and Fn do. Opens Keyboard settings; click “Keyboard Shortcuts…”, then “Modifier Keys…”.")
                 .searchTarget("keyboard.modifier-keys")
         }
         .onAppear {
@@ -115,13 +115,13 @@ private struct KeyboardTextTab: View {
             Divider()
 
             SystemSettingsLink(title: "Text Replacements…", paneID: "com.apple.Keyboard-Settings.extension",
-                               detail: "Replace short abbreviations with longer text as you type.")
+                               detail: "Replace short abbreviations with longer text as you type. Opens Keyboard settings; look under Text Input.")
                 .searchTarget("keyboard.text-replacements")
         }
     }
 }
 
-/// A checkbox that mirrors one boolean into several keys (reads the first one).
+/// A checkbox that mirrors one boolean into several keys (on only when all of them are on).
 private struct MultiKeyToggle: View {
     let title: String
     let domain: String
@@ -140,8 +140,8 @@ private struct MultiKeyToggle: View {
             }
         ))
         .onAppear {
-            guard !loaded, let first = keys.first else { return }
-            isOn = Prefs.bool(first, domain: domain, default: defaultValue)
+            guard !loaded else { return }
+            isOn = keys.allSatisfy { Prefs.bool($0, domain: domain, default: defaultValue) }
             loaded = true
         }
     }
@@ -462,7 +462,7 @@ private struct KeyboardInputSourcesTab: View {
 
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Input sources").font(.headline)
-                    NoteText("Click “+” to add a keyboard layout to the input menu. Double-click an entry or choose “Use Selected” to switch to it. Select an entry and click “–” to remove it.")
+                    NoteText("Click “+” to add a keyboard layout to the input menu. Double-click an entry or choose “Use Selected” to switch to it. Select an entry and click “–” to remove it; at least one input source must remain.")
                     Divider()
                     Toggle("Show Input menu in menu bar", isOn: Binding(
                         get: { showMenu },

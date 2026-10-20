@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MissionControlPane: View {
     @State private var showHotCorners = false
+    @State private var cornersVersion = 0
 
     var body: some View {
         PrefForm {
@@ -33,7 +34,7 @@ struct MissionControlPane: View {
 
             PrefRow("Hot Corners:") {
                 HStack {
-                    HotCornersSummary()
+                    HotCornersSummary(version: cornersVersion)
                     Spacer()
                     Button("Hot Corners…") { showHotCorners = true }
                 }
@@ -45,7 +46,7 @@ struct MissionControlPane: View {
                                detail: "This option is only available in System Settings.")
                 .searchTarget("missioncontrol.click-wallpaper-reveal-desktop")
         }
-        .sheet(isPresented: $showHotCorners) { HotCornersSheet() }
+        .sheet(isPresented: $showHotCorners, onDismiss: { cornersVersion += 1 }) { HotCornersSheet() }
     }
 }
 
@@ -76,6 +77,9 @@ private func hotCornerValue(_ corner: Corner) -> Int {
 }
 
 private struct HotCornersSummary: View {
+    /// Changes after the sheet closes so the summary is re-read.
+    let version: Int
+
     var body: some View {
         let active = Corner.allCases.filter { hotCornerValue($0) > 1 }.count
         Text(active == 0 ? "None active" : "\(active) of 4 corners active")

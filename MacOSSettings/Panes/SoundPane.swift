@@ -377,6 +377,8 @@ struct SoundPane: View {
             }
             if !model.canSetVolume && model.defaultOutput != nil {
                 NoteText("The selected output device doesn’t support software volume control.")
+            } else if !model.canMute && model.defaultOutput != nil {
+                NoteText("The selected output device doesn’t support muting.")
             }
         }
         .onAppear { model.start() }
@@ -428,7 +430,7 @@ private struct SoundEffectsTab: View {
                     .searchTarget("sound.alert-volume")
 
                 Section {
-                    DefaultsToggle(title: "Play user interface sound effects", domain: Prefs.global,
+                    DefaultsToggle(title: "Play user interface sound effects", domain: "com.apple.systemsound",
                                    key: "com.apple.sound.uiaudio.enabled", defaultValue: true)
                         .searchTarget("sound.ui-sound-effects")
                     DefaultsToggle(title: "Play feedback when volume is changed", domain: Prefs.global,
@@ -474,7 +476,12 @@ private struct SoundEffectsTab: View {
         Task {
             let result = await Shell.runAsync("/usr/sbin/nvram", ["StartupMute"])
             // Absent variable or %00 → the startup chime plays.
-            startupSound = !(result.ok && result.out.contains("%01"))
+            // Only a missing variable means "default" (chime plays); any other failure leaves the toggle hidden.
+            if result.ok {
+                startupSound = !result.out.contains("%01")
+            } else if result.err.contains("not found") {
+                startupSound = true
+            }
         }
     }
 

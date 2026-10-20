@@ -78,7 +78,7 @@ struct SoftwareUpdatePane: View {
             Divider()
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Toggle("Automatically keep my Mac up to date", isOn: Binding(
+                    Toggle("Automatically check for updates", isOn: Binding(
                         get: { autoUpdate },
                         set: { setAutomatic($0) }
                     ))
@@ -93,7 +93,7 @@ struct SoftwareUpdatePane: View {
                         .searchTarget("softwareupdate.install-security-responses", bookmarkable: false)
                         .searchTarget("softwareupdate.open-in-system-settings", bookmarkable: false)
                 }
-                NoteText("Your Mac will check for updates and, depending on your Advanced settings, download and install them in the background. Changes require an administrator password.")
+                NoteText("Your Mac will check for updates in the background. Use Advanced… to choose whether updates are also downloaded and installed automatically. Changes require an administrator password.")
                     .padding(.leading, 20)
             }
             UnsupportedBanner("Installing macOS updates is handled by System Settings, because it needs administrator authorization and restarts your Mac. Use “Update Now” to continue there.")
@@ -160,11 +160,12 @@ struct SoftwareUpdatePane: View {
         updates = []
         let result = await Shell.runAsync("/usr/sbin/softwareupdate", ["-l"])
         let output = result.out + "\n" + result.err
-        guard result.ok || output.contains("Label:") || output.contains("No new software") else {
+        let found = Self.parseUpdates(output)
+        guard !found.isEmpty || output.contains("No new software available") else {
             phase = .failed("The check could not be completed.")
             return
         }
-        updates = Self.parseUpdates(output)
+        updates = found
         phase = .done
         loadState()
     }
@@ -227,6 +228,7 @@ private struct AdvancedUpdateSheet: View {
                     get: { values[option.id] ?? option.defaultValue },
                     set: { set(option, $0) }
                 ))
+                .disabled(option.id != "check" && values["check"] == false)
             }
             NoteText("Each change asks for an administrator password. macOS may only fully honor these settings when changed in System Settings.")
             HStack {
@@ -240,7 +242,9 @@ private struct AdvancedUpdateSheet: View {
         .frame(width: 440)
         .onAppear {
             for option in Self.options {
-                values[option.id] = readSystemBool(option.keys[0], domain: option.domain) ?? option.defaultValue
+                values[option.id] = option.keys
+                    .map { readSystemBool($0, domain: option.domain) ?? option.defaultValue }
+                    .allSatisfy { $0 }
             }
         }
     }

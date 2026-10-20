@@ -6,6 +6,7 @@ let preferencesWindowWidth: CGFloat = 668
 struct MainView: View {
     @Bindable var model: AppModel
     @State private var showBookmarks = false
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         Group {
@@ -24,7 +25,7 @@ struct MainView: View {
             }
         }
         .environment(model)
-        .navigationTitle(model.currentPane?.title ?? "System Preferences")
+        .navigationTitle(model.currentPane?.title ?? "Preferences (Classic)")
         .toolbar {
             ToolbarItemGroup(placement: .navigation) {
                 ControlGroup {
@@ -53,7 +54,14 @@ struct MainView: View {
         .onSubmit(of: .search) {
             SettingsSearch.shared.activateSelection()
         }
-        .alert("System Preferences", isPresented: Binding(
+        .onAppear {
+            AppActivation.openMainWindow = { [openWindow] in openWindow(id: "main") }
+            if WelcomeView.shouldShowAtLaunch { model.showWelcome = true }
+        }
+        .sheet(isPresented: $model.showWelcome) {
+            WelcomeView { model.showWelcome = false }
+        }
+        .alert("Preferences", isPresented: Binding(
             get: { model.errorMessage != nil },
             set: { if !$0 { model.errorMessage = nil } }
         )) {

@@ -57,13 +57,30 @@ enum PrivateAPI {
 
     // MARK: SkyLight – menu bar & cursor
 
-    static var menuBarAutohide: Bool? {
-        symbol(skyLightPath, "SLSGetMenuBarAutohideEnabled", as: GetBool.self)?()
+    /// "Automatically hide and show the menu bar" (macOS 26+ offers four choices). Stored as two global keys,
+    /// the same ones System Settings › Menu Bar writes:
+    /// `_HIHideMenuBar` (hide on the desktop) and `AppleMenuBarVisibleInFullscreen` (keep it shown in full screen).
+    enum MenuBarHiding: String, CaseIterable {
+        case always = "Always", desktopOnly = "On Desktop Only", fullScreenOnly = "In Full Screen Only", never = "Never"
+
+        var hidesOnDesktop: Bool { self == .always || self == .desktopOnly }
+        var visibleInFullScreen: Bool { self == .desktopOnly || self == .never }
     }
 
-    /// Auto-hide via the documented-in-practice `_HIHideMenuBar` key plus its change notification.
-    static func setMenuBarAutohide(_ on: Bool) {
-        Prefs.set("_HIHideMenuBar", on, domain: Prefs.global)
+    static var menuBarHiding: MenuBarHiding {
+        let hide = Prefs.bool("_HIHideMenuBar", domain: Prefs.global)
+        let visibleInFullScreen = Prefs.bool("AppleMenuBarVisibleInFullscreen", domain: Prefs.global)
+        switch (hide, visibleInFullScreen) {
+        case (true, false): return .always
+        case (true, true): return .desktopOnly
+        case (false, false): return .fullScreenOnly
+        case (false, true): return .never
+        }
+    }
+
+    static func setMenuBarHiding(_ value: MenuBarHiding) {
+        Prefs.set("_HIHideMenuBar", value.hidesOnDesktop, domain: Prefs.global)
+        Prefs.set("AppleMenuBarVisibleInFullscreen", value.visibleInFullScreen, domain: Prefs.global)
         Kick.notify("AppleInterfaceMenuBarHidingChangedNotification").apply()
     }
 

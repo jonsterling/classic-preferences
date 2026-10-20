@@ -104,6 +104,7 @@ private struct DesktopTab: View {
     @State private var scaling: Scaling = .fill
     @State private var folder = DesktopTab.systemFolder
     @State private var pictures: [URL] = []
+    @State private var loadingPictures = true
 
     private var screen: NSScreen? { screens.indices.contains(screenIndex) ? screens[screenIndex] : nil }
     private let columns = [GridItem(.adaptive(minimum: 84, maximum: 84), spacing: 8)]
@@ -152,7 +153,9 @@ private struct DesktopTab: View {
             }
 
             ScrollView {
-                if pictures.isEmpty {
+                if loadingPictures {
+                    ProgressView().controlSize(.small).frame(maxWidth: .infinity).padding(.top, 30)
+                } else if pictures.isEmpty {
                     Text("No pictures found in this folder.")
                         .foregroundStyle(.secondary).frame(maxWidth: .infinity).padding(.top, 30)
                 } else {
@@ -174,7 +177,14 @@ private struct DesktopTab: View {
             .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.04)))
             .searchTarget("desktop.wallpaper-picture")
 
-            NoteText("Pictures marked as downloadable collections (.madesktop) are not listed; pick them in System Settings.")
+            if folder == Self.systemFolder {
+                HStack {
+                    NoteText("Dynamic and downloadable wallpapers aren’t listed here. Choose them in System Settings.")
+                    Spacer()
+                    Button("Open System Settings…") { DeepLink.open("com.apple.Wallpaper-Settings.extension") }
+                        .controlSize(.small)
+                }
+            }
         }
         .padding(12)
         .onAppear(perform: load)
@@ -208,9 +218,12 @@ private struct DesktopTab: View {
 
     private func reloadPictures() {
         let folder = folder
+        loadingPictures = true
         Task {
             let urls = await Task.detached(priority: .utility) { Self.pictures(in: folder) }.value
+            guard folder == self.folder else { return }
             pictures = urls
+            loadingPictures = false
         }
     }
 
@@ -295,6 +308,12 @@ private struct ScreenSaverTab: View {
         (1200, "20 Minutes"), (1800, "30 Minutes"), (3600, "1 Hour"), (0, "Never"),
     ]
 
+    private static func customDelayTitle(_ seconds: Int) -> String {
+        if seconds < 60 { return "\(seconds) Seconds" }
+        let minutes = seconds / 60
+        return seconds % 60 == 0 ? "\(minutes) \(minutes == 1 ? "Minute" : "Minutes")" : "\(seconds) Seconds"
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             ScrollView {
@@ -324,7 +343,7 @@ private struct ScreenSaverTab: View {
                 Picker("Start after:", selection: Binding(get: { idleTime }, set: setIdle)) {
                     ForEach(Self.delays, id: \.0) { Text($0.1).tag($0.0) }
                     if !Self.delays.contains(where: { $0.0 == idleTime }) {
-                        Text("\(idleTime / 60) Minutes").tag(idleTime)
+                        Text(Self.customDelayTitle(idleTime)).tag(idleTime)
                     }
                 }
                 .fixedSize()
@@ -335,8 +354,10 @@ private struct ScreenSaverTab: View {
             }
 
             HStack {
-                NoteText("If your choice doesn’t take effect, choose the screen saver in System Settings.")
+                NoteText("Preview runs the screen saver that is currently active. If your choice doesn’t take effect, choose the screen saver in System Settings.")
                 Spacer()
+                Button("Open System Settings…") { DeepLink.open("com.apple.Wallpaper-Settings.extension") }
+                    .controlSize(.small)
                 Button("Preview") { startPreview() }
                     .controlSize(.small)
                     .searchTarget("desktop.screen-saver-preview")

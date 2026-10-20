@@ -90,6 +90,8 @@ private struct VolumeRow: View {
                         .controlSize(.small)
                         .searchTarget("spotlight.rebuild-index", bookmarkable: false)
                 }
+            } else {
+                NoteText("Indexing can't be changed for this volume.")
             }
         }
     }

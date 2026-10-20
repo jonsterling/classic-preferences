@@ -40,8 +40,8 @@ private struct NetOverview {
 }
 
 private struct NetDetail {
-    enum Mode { case dhcp, manual, bootp, off }
-    var mode: Mode = .off
+    enum Mode { case dhcp, manual, bootp, off, unknown }
+    var mode: Mode = .unknown
     var ip = "", mask = "", router = ""
     /// Manually configured DNS servers (what the Advanced sheet edits).
     var manualDNS: [String] = []
@@ -57,6 +57,7 @@ private struct NetDetail {
         case .manual: return "Manually"
         case .bootp: return "Using BOOTP"
         case .off: return "Off"
+        case .unknown: return "—"
         }
     }
 }
@@ -292,10 +293,10 @@ struct NetworkPane: View {
     }
 
     fileprivate static func statusText(_ service: NetService) -> String {
-        if service.disabled { return "Inactive" }
+        if service.disabled { return service.isWiFi ? "Off" : "Inactive" }
         switch service.state {
         case .connected: return "Connected"
-        case .selfAssigned: return "No IP Address"
+        case .selfAssigned: return "Self-Assigned IP"
         case .disconnected: return "Not Connected"
         case .inactive: return service.isWiFi ? "Off" : "Inactive"
         }
@@ -360,6 +361,7 @@ private struct ServiceDetailView: View {
                 Spacer()
                 Button("Advanced…", action: onAdvanced)
                     .disabled(detail == nil || service.disabled)
+                    .help(service.disabled ? "This service is disabled. Enable it in System Settings to edit it." : "")
                     .searchTarget("network.advanced")
                     .searchTarget("network.manual-ip", bookmarkable: false)
                     .searchTarget("network.edit-dns-servers", bookmarkable: false)
@@ -455,6 +457,7 @@ private struct AdvancedSheet: View {
     @State private var router = ""
     @State private var dns: [Entry] = []
     @State private var domains: [Entry] = []
+    @State private var modeTouched = false
 
     init(service: NetService, original: NetDetail, onDone: @escaping () -> Void, onCancel: @escaping () -> Void) {
         self.service = service
@@ -476,7 +479,7 @@ private struct AdvancedSheet: View {
                 tcpip.padding(16).prefTab("TCP/IP", tag: Tab.tcpip)
                 dnsTab.padding(16).prefTab("DNS", tag: Tab.dns)
             }
-            .frame(width: 440, height: 260)
+            .frame(width: 440, height: 290)
             HStack {
                 NoteText("Changes require an administrator password.")
                 Spacer()
@@ -489,11 +492,14 @@ private struct AdvancedSheet: View {
 
     private var tcpip: some View {
         PrefForm {
-            Picker("Configure IPv4:", selection: $useDHCP) {
+            Picker("Configure IPv4:", selection: Binding(get: { useDHCP }, set: { useDHCP = $0; modeTouched = true })) {
                 Text("Using DHCP").tag(true)
                 Text("Manually").tag(false)
             }
             .fixedSize()
+            if original.mode != .dhcp && original.mode != .manual {
+                NoteText("The current IPv4 setup is neither DHCP nor a manual address. Choose a setting to replace it.")
+            }
             if useDHCP {
                 PrefRow("IPv4 Address:") { Text(original.ip.isEmpty ? "—" : original.ip).foregroundStyle(.secondary) }
                 PrefRow("Subnet Mask:") { Text(original.mask.isEmpty ? "—" : original.mask).foregroundStyle(.secondary) }
@@ -507,15 +513,18 @@ private struct AdvancedSheet: View {
     }
 
     private var dnsTab: some View {
-        HStack(alignment: .top, spacing: 14) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("DNS Servers:")
-                EntryList(items: $dns, placeholder: "e.g. 8.8.8.8")
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .top, spacing: 14) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("DNS Servers:")
+                    EntryList(items: $dns, placeholder: "e.g. 8.8.8.8")
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Search Domains:")
+                    EntryList(items: $domains, placeholder: "e.g. example.com")
+                }
             }
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Search Domains:")
-                EntryList(items: $domains, placeholder: "e.g. example.com")
-            }
+            NoteText("Leave DNS Servers empty to use the servers your network provides automatically.")
         }
     }
 
@@ -531,7 +540,7 @@ private struct AdvancedSheet: View {
         let tool = "/usr/sbin/networksetup"
 
         if useDHCP {
-            if original.mode != .dhcp { commands.append("\(tool) -setdhcp \(svc)") }
+            if original.mode == .manual || (modeTouched && original.mode != .dhcp) { commands.append("\(tool) -setdhcp \(svc)") }
         } else {
             let i = ip.trimmingCharacters(in: .whitespaces)
             let m = mask.trimmingCharacters(in: .whitespaces)
@@ -551,7 +560,7 @@ private struct AdvancedSheet: View {
             commands.append("\(tool) -setsearchdomains \(svc) " + (domainList.isEmpty ? "Empty" : domainList.map(Shell.quote).joined(separator: " ")))
         }
         guard !commands.isEmpty else { onCancel(); return }
-        if Shell.runAdminReporting(commands.joined(separator: "; ")) { onDone() }
+        if Shell.runAdminReporting(commands.joined(separator: " && ")) { onDone() }
     }
 }
 

@@ -25,7 +25,7 @@ struct BookmarksView: View {
                         .foregroundStyle(.secondary)
                     Text("No Bookmarks")
                         .font(.system(size: 13, weight: .medium))
-                    Text("Right-click (or Control-click) a setting in any pane and choose “Add to Bookmarks” to keep it here. Bookmarked settings have an orange dot and come first in search.")
+                    Text("Right-click (or Control-click) a setting in any pane and choose “Add to Bookmarks” to keep it here. Bookmarked settings have an orange dot and rank higher in search.")
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)

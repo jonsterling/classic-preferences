@@ -56,11 +56,11 @@ struct ICloudPane: View {
         HStack(alignment: .top, spacing: 24) {
             VStack(spacing: 10) {
                 PaneIconView(icon: .symbol("icloud.fill", .blue), size: 80)
-                Text(account.signedIn ? (account.name ?? "Signed in to iCloud") : "Not signed in")
+                Text(account.signedIn ? (account.name ?? "Signed in to iCloud") : "Status unavailable")
                     .font(.system(size: 14, weight: .semibold))
                     .multilineTextAlignment(.center)
                     .searchTarget("icloud.account-status")
-                NoteText(account.signedIn ? "Your Apple Account is signed in on this Mac." : "Sign in with your Apple Account in System Settings to use iCloud.")
+                NoteText(account.signedIn ? "Your Apple Account is signed in on this Mac." : "This Mac can't tell whether you are signed in to iCloud. Open System Settings to check your Apple Account.")
                     .multilineTextAlignment(.center)
                 Button("Account Details…") { DeepLink.open("com.apple.systempreferences.AppleIDSettings") }
                     .padding(.top, 6)
@@ -85,7 +85,7 @@ struct ICloudPane: View {
                     }
                 }
                 .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.04)))
-                UnsupportedBanner("Apple only allows iCloud settings to be viewed and changed in System Settings, so this pane can't turn services on or off. Use Manage… to continue there.")
+                UnsupportedBanner("Apple only allows iCloud settings to be changed in System Settings, so this pane shows the status of services but can't turn them on or off. Use Manage… to continue there.")
             }
         }
         .padding(20)
@@ -97,6 +97,8 @@ struct ICloudPane: View {
     private func statusLabel(for service: ICloudService) -> some View {
         if let enabled = service.keys.compactMap({ account.services[$0] }).first {
             StatusDot(enabled, enabled ? "On" : "Off").font(.system(size: 11)).foregroundStyle(.secondary)
+        } else {
+            Text("—").font(.system(size: 11)).foregroundStyle(.secondary)
         }
     }
 }

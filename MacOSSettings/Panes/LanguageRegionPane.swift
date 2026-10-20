@@ -20,7 +20,7 @@ struct LanguageRegionPane: View {
     private static let calendars: [(String?, String)] = [
         (nil, "Automatic"), ("gregorian", "Gregorian"), ("iso8601", "ISO 8601"), ("buddhist", "Buddhist"),
         ("chinese", "Chinese"), ("hebrew", "Hebrew"), ("islamic", "Islamic"), ("japanese", "Japanese"),
-        ("persian", "Persian"), ("republicofchina", "Republic of China"),
+        ("persian", "Persian"), ("roc", "Republic of China"),
     ]
 
     var body: some View {
@@ -103,7 +103,7 @@ struct LanguageRegionPane: View {
                     .searchTarget("language.format-preview")
             }
 
-            NoteText("Changes apply to apps when they are next opened.")
+            NoteText("Region, calendar, unit and time format changes apply to apps when they are next opened.")
         }
         .sheet(isPresented: $showAdd) {
             AddLanguageSheet(existing: languages) { code in
@@ -127,7 +127,7 @@ struct LanguageRegionPane: View {
         dateFormatter.timeStyle = .none
         let timeFormatter = DateFormatter()
         timeFormatter.locale = locale
-        timeFormatter.setLocalizedDateFormatFromTemplate(force24 ? "Hmmss" : (Self.localeUses24Hour(locale) ? "Hmmss" : "hmmss"))
+        timeFormatter.setLocalizedDateFormatFromTemplate(force24 ? "Hmmss" : "hmmss")
         let number = NumberFormatter()
         number.locale = locale
         number.numberStyle = .decimal
@@ -192,14 +192,23 @@ struct LanguageRegionPane: View {
 
     private func setCalendar(_ id: String?) {
         settingKeyword("calendar", to: id)
+        firstWeekday = storedWeekday()
     }
 
     // MARK: Other settings
 
     private func setWeekday(_ day: Int?) {
         firstWeekday = day
-        let cal = calendarID ?? "gregorian"
-        Prefs.set("AppleFirstWeekday", day.map { [cal: $0] }, domain: Prefs.global)
+        var dict = (Prefs.value("AppleFirstWeekday", domain: Prefs.global) as? [String: Any]) ?? [:]
+        let key = calendarID ?? "gregorian"
+        if let day { dict[key] = day } else { dict.removeValue(forKey: key) }
+        Prefs.set("AppleFirstWeekday", dict.isEmpty ? nil : dict, domain: Prefs.global)
+    }
+
+    /// The first weekday stored for the currently selected calendar, if any.
+    private func storedWeekday() -> Int? {
+        let dict = Prefs.value("AppleFirstWeekday", domain: Prefs.global) as? [String: Any]
+        return (dict?[calendarID ?? "gregorian"] as? NSNumber)?.intValue
     }
 
     private func setTemperature(_ unit: String?) {
@@ -263,11 +272,7 @@ struct LanguageRegionPane: View {
         if let unit = Prefs.value("AppleMeasurementUnits", domain: Prefs.global) as? String {
             units = unit == "Inches" ? "US" : "Metric"
         }
-        let calendarKey = calendarID ?? "gregorian"
-        if let dict = Prefs.value("AppleFirstWeekday", domain: Prefs.global) as? [String: Any],
-           let day = (dict[calendarKey] as? NSNumber)?.intValue {
-            firstWeekday = day
-        }
+        firstWeekday = storedWeekday()
         if Prefs.value("AppleICUForce24HourTime", domain: Prefs.global) != nil {
             force24 = Prefs.bool("AppleICUForce24HourTime", domain: Prefs.global)
         } else if Prefs.value("AppleICUForce12HourTime", domain: Prefs.global) != nil,

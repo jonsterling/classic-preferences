@@ -245,7 +245,7 @@ private struct DisplayDetail: View {
                         .searchTarget("accessibility.pointer-size")
                 }
             }
-            NoteText("If macOS doesn’t accept a change made here, you’ll be offered to make it in System Settings instead.")
+            NoteText("If macOS doesn’t accept a change made here, it is undone and you’ll be told to make it in System Settings instead.")
             SystemSettingsLink(title: "Color filters, text size and more", paneID: accessibilityPaneID, anchor: "Display")
                 .searchTarget("accessibility.color-filters")
         }

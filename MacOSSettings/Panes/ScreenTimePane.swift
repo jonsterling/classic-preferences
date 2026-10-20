@@ -22,6 +22,8 @@ struct ScreenTimePane: View {
                     .searchTarget("screentime.content-privacy")
             }
             .padding(.horizontal, 6)
+
+            NoteText("Each “Open…” button opens the Screen Time pane in System Settings.")
         }
     }
 

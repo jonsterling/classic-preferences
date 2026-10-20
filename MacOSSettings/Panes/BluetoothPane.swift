@@ -107,7 +107,7 @@ struct BluetoothPane: View {
                     .searchTarget("bluetooth.power")
             }
             if isOn, !computerName.isEmpty {
-                NoteText("Now discoverable as “\(computerName)”.").multilineTextAlignment(.center)
+                NoteText("This Mac is named “\(computerName)”.").multilineTextAlignment(.center)
                     .searchTarget("bluetooth.discoverable-name")
             }
             Spacer()
@@ -126,6 +126,8 @@ struct BluetoothPane: View {
                     ProgressView().controlSize(.small)
                 } else if power == false {
                     Text("Bluetooth is turned off.").foregroundStyle(.secondary)
+                } else if power == nil {
+                    Text("Bluetooth is unavailable.").foregroundStyle(.secondary)
                 } else if devices.isEmpty {
                     Text("No paired devices").foregroundStyle(.secondary)
                 } else {
@@ -184,6 +186,10 @@ struct BluetoothPane: View {
     }
 
     private func setPower(_ on: Bool) {
+        guard PrivateAPI.bluetoothPower != nil else {
+            AppModel.shared.showError("Bluetooth can't be switched on or off from this app on this Mac. Use System Settings instead.")
+            return
+        }
         PrivateAPI.setBluetoothPower(on)
         power = on
         Task {
@@ -201,8 +207,10 @@ struct BluetoothPane: View {
             DispatchQueue.main.async {
                 busy.remove(device.id)
                 refresh()
-                if connect && status != kIOReturnSuccess {
-                    AppModel.shared.showError("Could not connect to “\(device.name)”. Make sure the device is turned on and in range.")
+                if status != kIOReturnSuccess {
+                    AppModel.shared.showError(connect
+                        ? "Could not connect to “\(device.name)”. Make sure the device is turned on and in range."
+                        : "Could not disconnect from “\(device.name)”.")
                 }
             }
         }

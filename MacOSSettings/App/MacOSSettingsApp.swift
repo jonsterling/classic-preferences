@@ -6,7 +6,7 @@ struct MacOSSettingsApp: App {
     private let model = AppModel.shared
 
     var body: some Scene {
-        Window("System Preferences", id: "main") {
+        Window("Preferences (Classic)", id: "main") {
             MainView(model: model)
         }
         .windowResizability(.contentSize)
@@ -30,14 +30,27 @@ struct MacOSSettingsApp: App {
                 }
                 Divider()
             }
+            CommandGroup(replacing: .help) {
+                Button("Welcome Guide…") { model.showWelcome = true }
+            }
+        }
+
+        Settings {
+            AppSettingsView()
         }
     }
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+    /// With a global shortcut on, closing the window leaves the app running so the shortcut keeps working.
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        !AppSettings.shared.keepsRunningInBackground
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        if UserDefaults.standard.string(forKey: "snapshot") == nil {
+            AppSettings.shared.activate()
+        }
         Snapshotter.runIfRequested()
     }
 }

@@ -203,7 +203,7 @@ struct PrintersPane: View {
                     .fixedSize()
                     .searchTarget("printers.default-printer")
                     if !paperChoices.isEmpty, let printer = selected(snapshot) {
-                        Picker("Default paper size:", selection: Binding(
+                        Picker("Paper size for “\(printer.title)”:", selection: Binding(
                             get: { paperCurrent ?? "" }, set: { setPaper(printer, $0) })) {
                             ForEach(paperChoices, id: \.self) { Text(Self.paperNames[$0] ?? $0).tag($0) }
                         }
@@ -227,7 +227,7 @@ struct PrintersPane: View {
             Image(systemName: "printer").font(.system(size: 28)).foregroundStyle(.tertiary)
             Text(snapshot.cupsMissing ? "Printing service unavailable" : "No printers")
                 .font(.system(size: 12, weight: .medium))
-            Text(snapshot.cupsMissing ? "CUPS could not be found on this Mac." : "Click + to add a printer or scanner.")
+            Text(snapshot.cupsMissing ? "CUPS could not be found on this Mac." : "Click + to add a printer.")
                 .font(.system(size: 11)).foregroundStyle(.secondary).multilineTextAlignment(.center)
         }
         .padding(12)
@@ -253,14 +253,14 @@ struct PrintersPane: View {
             }
             .searchTarget("printers.printer-info")
 
-            Button("Open Print Queue…") { openQueue() }
+            Button("Open Print Center…") { openQueue() }
                 .searchTarget("printers.open-print-queue")
 
             Toggle("Share this printer on the network", isOn: Binding(
                 get: { printer.isShared }, set: { setShared(printer, $0) }))
                 .disabled(busy)
                 .searchTarget("printers.share-printer")
-            NoteText("Changing sharing requires an administrator password.")
+            NoteText("Changing sharing requires an administrator password. Printer Sharing must also be turned on in Sharing settings for other computers to see this printer.")
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

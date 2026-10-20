@@ -152,7 +152,7 @@ struct ExtensionsPane: View {
                         if shown.isEmpty {
                             VStack(spacing: 6) {
                                 Text("No extensions").font(.system(size: 12, weight: .medium))
-                                if !showApple && group == .all || group == .other && !showApple {
+                                if !showApple {
                                     NoteText("Turn on “Show Apple extensions” to list built-in ones.")
                                 }
                             }
@@ -184,12 +184,9 @@ struct ExtensionsPane: View {
 
     private func visible(_ items: [ExtensionItem]) -> [ExtensionItem] {
         let filtered = items.filter { item in
+            guard showApple || !item.isApple else { return false }
             let itemGroup = ExtensionGroup.group(for: item.sdk)
-            switch group {
-            case .all: return showApple || !item.isApple
-            case .other: return itemGroup == .other && (showApple || !item.isApple)
-            default: return itemGroup == group
-            }
+            return group == .all || itemGroup == group
         }
         return filtered.sorted {
             $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending

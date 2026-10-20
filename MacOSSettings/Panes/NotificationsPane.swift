@@ -11,7 +11,7 @@ private struct NotifyApp: Identifiable {
 struct NotificationsPane: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            UnsupportedBanner("These apps can send notifications. macOS only lets you change alert styles, badges, sounds and previews in System Settings.")
+            UnsupportedBanner("macOS only lets you change notification settings, such as alert styles, badges, sounds and previews, in System Settings.")
 
             SystemSettingsLink(title: "Notification settings",
                                paneID: "com.apple.Notifications-Settings.extension",
@@ -25,7 +25,7 @@ struct NotificationsPane: View {
             }
             .searchTarget("notifications.focus")
 
-            PrefBox("Application notifications") {
+            PrefBox("Applications with notification settings") {
                 AsyncContent(load: { await Self.loadApps() }) { apps, _ in
                     if apps.isEmpty {
                         Text("No applications found.").foregroundStyle(.secondary)

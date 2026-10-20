@@ -1,11 +1,11 @@
 import AppKit
 import SwiftUI
 
-/// Development aid: `"System Preferences Classic" -snapshot <dir> [-panes grid,general,dock]`
+/// Development aid: `"Preferences" -snapshot <dir> [-panes grid,general,dock]`
 /// renders the icon grid and each pane (or only the listed ones) of our own window to PNG files,
 /// then quits. Items can also be `search:<query>` (types into the search field), `setting:<catalog id>`
-/// (opens a search result), `ask:<query>` (searches, then lets Apple Intelligence pick) or `bookmarks` (the
-/// bookmarks popover). `-Bookmarks '(id, id)'` presets bookmarks without changing the saved ones. Uses `cacheDisplay`, so no Screen Recording permission is needed.
+/// (opens a search result), `ask:<query>` (searches, then lets Apple Intelligence pick), `bookmarks` (the
+/// bookmarks popover), `settings` (the Settings window) or `welcome1`…`welcome3` (welcome guide pages). `-Bookmarks '(id, id)'` presets bookmarks without changing the saved ones. Uses `cacheDisplay`, so no Screen Recording permission is needed.
 /// (User-defaults style arguments are used because bare path arguments make AppKit treat the
 /// launch as "open these documents" and skip creating the main window.)
 @MainActor
@@ -40,6 +40,20 @@ enum Snapshotter {
                     if let index = SettingsSearch.shared.catalog?.index(of: setting) { model.open(setting: index) }
                     // While the control is spotlighted; `-settingWait` for panes that load slowly.
                     wait = UserDefaults.standard.object(forKey: "settingWait") as? Double ?? 1.2
+                } else if let id, let page = id.dropPrefix("welcome").flatMap(Int.init),
+                          let welcomePage = WelcomeView.Page(rawValue: page - 1) {
+                    renderOffscreen(WelcomeView(page: welcomePage), to: directory.appendingPathComponent("\(id).png"))
+                    continue
+                } else if id == "settings" {
+                    renderOffscreen(AppSettingsView(), to: directory.appendingPathComponent("settings.png"))
+                    continue
+                } else if id == "close" {
+                    // Closes the main window, then reopens it the way the global shortcut does.
+                    AppActivation.mainWindow?.performClose(nil)
+                    try? await Task.sleep(for: .seconds(1))
+                    NSLog("snapshot: after close, main window visible: \(AppActivation.mainWindow != nil)")
+                    AppActivation.show(pane: "sound", tab: "Output")
+                    wait = 1.5
                 } else if id == "bookmarks" {
                     // The popover is its own window; render its content offscreen instead.
                     renderOffscreen(BookmarksView(), to: directory.appendingPathComponent("bookmarks.png"))

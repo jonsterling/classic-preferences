@@ -369,25 +369,27 @@ private struct ArrangementTab: View {
     var onChange: () -> Void
     @State private var ids = DisplayHelper.onlineDisplays()
     @State private var mirrored = false
+    @State private var revision = 0
+
+    private var canArrange: Bool { ids.count > 1 && !mirrored }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("To rearrange the displays, drag them to the desired position. To relocate the menu bar, drag it to a different display.")
+            Text(instructions)
                 .font(.system(size: 12))
                 .fixedSize(horizontal: false, vertical: true)
 
-            ArrangementDiagram(ids: ids)
+            ArrangementDiagram(ids: ids, editable: canArrange, revision: revision, onArrange: arrange)
                 .frame(maxWidth: .infinity)
                 .frame(height: 170)
                 .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.05)))
+                .searchTarget("displays.rearrange-displays")
 
             HStack {
                 Toggle("Mirror Displays", isOn: Binding(get: { mirrored }, set: setMirror))
+                    .disabled(ids.count < 2)
                     .searchTarget("displays.mirror-displays")
                 Spacer()
-                Button("Arrange in System Settings…") { DeepLink.open("com.apple.Displays-Settings.extension") }
-                    .controlSize(.small)
-                    .searchTarget("displays.rearrange-displays")
             }
         }
         .padding(.top, 8)
@@ -395,9 +397,35 @@ private struct ArrangementTab: View {
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)) { _ in load() }
     }
 
+    private var instructions: String {
+        if ids.count < 2 { return "Only one display is connected, so there is nothing to arrange." }
+        if mirrored { return "The displays are mirrored. Turn off mirroring to arrange them." }
+        return "To rearrange the displays, drag them to the desired position. To relocate the menu bar, drag it to a different display."
+    }
+
     private func load() {
         ids = DisplayHelper.onlineDisplays()
         mirrored = ids.contains { CGDisplayIsInMirrorSet($0) != 0 }
+        revision += 1
+    }
+
+    /// Moves displays to new global origins (the main display is the one at 0,0).
+    private func arrange(_ origins: [CGDirectDisplayID: CGPoint]) {
+        var config: CGDisplayConfigRef?
+        guard CGBeginDisplayConfiguration(&config) == .success, let config else {
+            AppModel.shared.showError("Could not begin the display configuration.")
+            load()
+            return
+        }
+        for (id, origin) in origins {
+            CGConfigureDisplayOrigin(config, id, Int32(origin.x.rounded()), Int32(origin.y.rounded()))
+        }
+        let result = CGCompleteDisplayConfiguration(config, .permanently)
+        if result != .success {
+            CGCancelDisplayConfiguration(config)
+            AppModel.shared.showError("The display arrangement could not be changed (error \(result.rawValue)).")
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { load(); onChange() }
     }
 
     private func setMirror(_ on: Bool) {
@@ -419,39 +447,183 @@ private struct ArrangementTab: View {
     }
 }
 
+/// Geometry for the arrangement diagram, in global display coordinates (points, y down, main display at 0,0).
+enum DisplayArrangement {
+    /// Displays must share at least this much edge to count as touching.
+    static let minimumSharedEdge: CGFloat = 64
+
+    /// The closest position for `rect` that touches one of `others` edge to edge without overlapping any of them.
+    /// Edges within `alignThreshold` of a neighbour's top/bottom/left/right or centre snap to it.
+    static func snap(_ rect: CGRect, against others: [CGRect], alignThreshold: CGFloat) -> CGRect {
+        var candidates: [CGRect] = []
+        for other in others {
+            let minY = other.minY - rect.height + minimumSharedEdge, maxY = other.maxY - minimumSharedEdge
+            let minX = other.minX - rect.width + minimumSharedEdge, maxX = other.maxX - minimumSharedEdge
+            for x in [other.minX - rect.width, other.maxX] {
+                let y = align(clamp(rect.minY, minY, maxY), size: rect.height,
+                              to: [other.minY, other.maxY - rect.height, other.midY - rect.height / 2],
+                              threshold: alignThreshold)
+                candidates.append(CGRect(x: x, y: y, width: rect.width, height: rect.height))
+            }
+            for y in [other.minY - rect.height, other.maxY] {
+                let x = align(clamp(rect.minX, minX, maxX), size: rect.width,
+                              to: [other.minX, other.maxX - rect.width, other.midX - rect.width / 2],
+                              threshold: alignThreshold)
+                candidates.append(CGRect(x: x, y: y, width: rect.width, height: rect.height))
+            }
+        }
+        let valid = candidates.filter { candidate in
+            !others.contains { other in
+                let overlap = candidate.intersection(other)
+                return !overlap.isNull && overlap.width > 0.5 && overlap.height > 0.5
+            }
+        }
+        func distance(_ r: CGRect) -> CGFloat { hypot(r.minX - rect.minX, r.minY - rect.minY) }
+        return valid.min { distance($0) < distance($1) } ?? rect
+    }
+
+    /// Origins for every display such that `main` sits at 0,0 (which also makes it the menu bar display).
+    static func origins<ID: Hashable>(_ frames: [ID: CGRect], main: ID) -> [ID: CGPoint] {
+        guard let mainOrigin = frames[main]?.origin else { return [:] }
+        return frames.mapValues { CGPoint(x: $0.minX - mainOrigin.x, y: $0.minY - mainOrigin.y) }
+    }
+
+    private static func clamp(_ value: CGFloat, _ low: CGFloat, _ high: CGFloat) -> CGFloat {
+        low > high ? (low + high) / 2 : min(max(value, low), high)
+    }
+
+    private static func align(_ value: CGFloat, size: CGFloat, to targets: [CGFloat], threshold: CGFloat) -> CGFloat {
+        let nearest = targets.min { abs($0 - value) < abs($1 - value) }
+        if let nearest, abs(nearest - value) <= threshold { return nearest }
+        return value
+    }
+}
+
+/// Scaled drawing of the displays; drag a display to move it, drag the white menu bar to another display.
 private struct ArrangementDiagram: View {
     let ids: [CGDirectDisplayID]
+    let editable: Bool
+    let revision: Int
+    let onArrange: ([CGDirectDisplayID: CGPoint]) -> Void
+
+    @State private var dragging: CGDirectDisplayID?
+    @State private var dragOffset: CGSize = .zero
+    @State private var menuBarDrag: CGPoint?
+    /// The arrangement just dropped, shown until macOS reports the new layout.
+    @State private var pending: [CGDirectDisplayID: CGRect]?
+
+    private struct Layout {
+        let union: CGRect
+        let scale: CGFloat
+        let origin: CGPoint
+
+        init(frames: [CGRect], size: CGSize) {
+            union = frames.reduce(CGRect.null) { $0.union($1) }
+            let inset: CGFloat = 16
+            scale = union.isNull ? 1 : min((size.width - 2 * inset) / union.width, (size.height - 2 * inset) / union.height)
+            origin = CGPoint(x: (size.width - union.width * scale) / 2, y: (size.height - union.height * scale) / 2)
+        }
+
+        func rect(_ global: CGRect) -> CGRect {
+            CGRect(x: origin.x + (global.minX - union.minX) * scale, y: origin.y + (global.minY - union.minY) * scale,
+                   width: global.width * scale, height: global.height * scale)
+        }
+    }
+
+    private var frames: [CGDirectDisplayID: CGRect] {
+        pending ?? Dictionary(uniqueKeysWithValues: ids.map { ($0, CGDisplayBounds($0)) })
+    }
+
+    private var mainID: CGDirectDisplayID {
+        frames.first { $0.value.origin == .zero }?.key ?? CGMainDisplayID()
+    }
 
     var body: some View {
         GeometryReader { geo in
-            let frames = ids.map { ($0, CGDisplayBounds($0)) }
-            let union = frames.reduce(CGRect.null) { $0.union($1.1) }
-            let inset: CGFloat = 16
-            let scale = union.isNull ? 1 : min((geo.size.width - 2 * inset) / union.width, (geo.size.height - 2 * inset) / union.height)
-            let size = CGSize(width: union.width * scale, height: union.height * scale)
-            let origin = CGPoint(x: (geo.size.width - size.width) / 2, y: (geo.size.height - size.height) / 2)
+            let frames = frames
+            let layout = Layout(frames: Array(frames.values), size: geo.size)
             ZStack(alignment: .topLeading) {
-                ForEach(frames, id: \.0) { id, rect in
-                    let r = CGRect(x: origin.x + (rect.minX - union.minX) * scale, y: origin.y + (rect.minY - union.minY) * scale,
-                                   width: rect.width * scale, height: rect.height * scale)
-                    ZStack(alignment: .top) {
-                        RoundedRectangle(cornerRadius: 3)
-                            .fill(Color.accentColor.opacity(0.35))
-                            .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Color.primary.opacity(0.5), lineWidth: 1))
-                        if CGDisplayIsMain(id) != 0 {
-                            Rectangle().fill(.white).frame(height: 5)
-                        }
-                        Text(DisplayHelper.name(of: id))
-                            .font(.system(size: 10))
-                            .lineLimit(2)
-                            .multilineTextAlignment(.center)
-                            .padding(4)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                ForEach(ids, id: \.self) { id in
+                    if let global = frames[id] {
+                        let r = layout.rect(global)
+                        tile(id, size: r.size, isMain: id == mainID, layout: layout)
+                            .offset(x: r.minX + (dragging == id ? dragOffset.width : 0),
+                                    y: r.minY + (dragging == id ? dragOffset.height : 0))
+                            .zIndex(dragging == id ? 1 : 0)
+                            .gesture(editable ? displayDrag(id, layout: layout) : nil)
                     }
-                    .frame(width: r.width, height: r.height)
-                    .offset(x: r.minX, y: r.minY)
+                }
+                if let location = menuBarDrag {
+                    Rectangle().fill(.white).frame(width: 44, height: 5)
+                        .shadow(radius: 2)
+                        .position(location)
+                        .allowsHitTesting(false)
                 }
             }
+            .coordinateSpace(name: "arrangement")
+            .onChange(of: revision) { pending = nil }
         }
     }
+
+    private func tile(_ id: CGDirectDisplayID, size: CGSize, isMain: Bool, layout: Layout) -> some View {
+        ZStack(alignment: .top) {
+            RoundedRectangle(cornerRadius: 3)
+                .fill(Color.accentColor.opacity(dragging == id ? 0.5 : 0.35))
+                .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Color.primary.opacity(0.5), lineWidth: 1))
+            if isMain {
+                Rectangle().fill(.white).frame(height: 5)
+                    .opacity(menuBarDrag == nil ? 1 : 0.3)
+                    .contentShape(Rectangle().inset(by: -4))
+                    .highPriorityGesture(editable ? menuBarDragGesture(layout: layout) : nil)
+                    .help(editable ? "Drag the menu bar to another display to make it the main display" : "")
+            }
+            Text(DisplayHelper.name(of: id))
+                .font(.system(size: 10))
+                .lineLimit(2)
+                .multilineTextAlignment(.center)
+                .padding(4)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .allowsHitTesting(false)
+        }
+        .frame(width: size.width, height: size.height)
+        .contentShape(Rectangle())
+        .pointerStyle(editable ? .grabIdle : nil)
+    }
+
+    private func displayDrag(_ id: CGDirectDisplayID, layout: Layout) -> some Gesture {
+        DragGesture(minimumDistance: 2)
+            .onChanged { value in
+                dragging = id
+                dragOffset = value.translation
+            }
+            .onEnded { value in
+                defer { dragging = nil; dragOffset = .zero }
+                var frames = frames
+                guard let current = frames[id] else { return }
+                let moved = current.offsetBy(dx: value.translation.width / layout.scale,
+                                             dy: value.translation.height / layout.scale)
+                let others = frames.filter { $0.key != id }.map(\.value)
+                let snapped = DisplayArrangement.snap(moved, against: others, alignThreshold: 8 / layout.scale)
+                guard hypot(snapped.minX - current.minX, snapped.minY - current.minY) >= 1 else { return }
+                frames[id] = snapped
+                let main = mainID
+                pending = frames.mapValues { $0.offsetBy(dx: -(frames[main]?.minX ?? 0), dy: -(frames[main]?.minY ?? 0)) }
+                onArrange(DisplayArrangement.origins(frames, main: main))
+            }
+    }
+
+    /// Dragging the menu bar: the drop location (in the diagram) picks the new main display.
+    private func menuBarDragGesture(layout: Layout) -> some Gesture {
+        DragGesture(minimumDistance: 2, coordinateSpace: .named("arrangement"))
+            .onChanged { menuBarDrag = $0.location }
+            .onEnded { value in
+                menuBarDrag = nil
+                let frames = frames
+                guard let target = frames.first(where: { layout.rect($0.value).contains(value.location) })?.key,
+                      target != mainID else { return }
+                pending = frames.mapValues { $0.offsetBy(dx: -(frames[target]?.minX ?? 0), dy: -(frames[target]?.minY ?? 0)) }
+                onArrange(DisplayArrangement.origins(frames, main: target))
+            }
+    }
+
 }

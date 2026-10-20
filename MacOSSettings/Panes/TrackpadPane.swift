@@ -294,9 +294,17 @@ private struct MoreGesturesTab: View {
             DomainToggle(title: "App Exposé", caption: "Swipe down with three or four fingers",
                          domain: "com.apple.dock", key: "showAppExposeGestureEnabled", kicks: [.dock])
                 .searchTarget("trackpad.app-expose")
-            DomainToggle(title: "Launchpad", caption: "Pinch with thumb and three fingers",
-                         domain: "com.apple.dock", key: "showLaunchpadGestureEnabled", kicks: [.dock])
-                .searchTarget("trackpad.launchpad-gesture")
+            Group {
+                if #available(macOS 26, *) {
+                    SystemSettingsLink(title: "Apps (Launchpad)",
+                                       paneID: "com.apple.Trackpad-Settings.extension",
+                                       detail: "Pinch with thumb and three fingers. Set this gesture in System Settings.")
+                } else {
+                    DomainToggle(title: "Launchpad", caption: "Pinch with thumb and three fingers",
+                                 domain: "com.apple.dock", key: "showLaunchpadGestureEnabled", kicks: [.dock])
+                }
+            }
+            .searchTarget("trackpad.launchpad-gesture")
             DomainToggle(title: "Show Desktop", caption: "Spread with thumb and three fingers",
                          domain: "com.apple.dock", key: "showDesktopGestureEnabled", kicks: [.dock])
                 .searchTarget("trackpad.show-desktop")

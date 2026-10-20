@@ -27,6 +27,8 @@ struct InternetAccountsPane: View {
                     Text("Your accounts can't be listed here").font(.system(size: 12, weight: .medium))
                     NoteText("The list of accounts is stored in a location macOS protects from other apps. Open System Settings to see and edit your accounts.")
                         .multilineTextAlignment(.center)
+                    Button("Open Internet Accounts…") { DeepLink.open(paneID) }
+                        .controlSize(.small)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(10)
@@ -36,7 +38,7 @@ struct InternetAccountsPane: View {
             .frame(width: 210)
 
             VStack(alignment: .leading, spacing: 12) {
-                Text("Select an account provider to get started with Mail, Contacts, Calendar, Messages and other apps.")
+                Text("Add an account for Mail, Contacts, Calendar, Messages and other apps in System Settings. Every provider below opens Internet Accounts there, where you pick the provider.")
                     .fixedSize(horizontal: false, vertical: true)
                 VStack(spacing: 0) {
                     ForEach(providers) { provider in
@@ -59,7 +61,7 @@ struct InternetAccountsPane: View {
                 }
                 .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.04)))
                 Spacer(minLength: 0)
-                UnsupportedBanner("Internet accounts can only be added, edited or removed in System Settings. Choosing a provider opens it there.")
+                UnsupportedBanner("Internet accounts can only be added, edited or removed in System Settings. Choosing a provider opens Internet Accounts there.")
             }
         }
         .padding(20)

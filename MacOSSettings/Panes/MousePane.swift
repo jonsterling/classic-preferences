@@ -59,12 +59,12 @@ struct MousePane: View {
             }
             .fixedSize()
             .searchTarget("mouse.secondary-click")
-            PrefRow("") { NoteText("Applies to Apple Magic Mouse and compatible mice.") }
+            PrefRow("") { NoteText("Applies to Apple Magic Mouse.") }
         }
         .onAppear {
             guard !loaded else { return }
-            let stored = Prefs.value("MouseButtonMode", domain: Self.mouseDomains[0]) as? String
-            secondaryClick = stored == "TwoButton" ? "TwoButton" : "OneButton"
+            let twoButton = Self.mouseDomains.contains { Prefs.value("MouseButtonMode", domain: $0) as? String == "TwoButton" }
+            secondaryClick = twoButton ? "TwoButton" : "OneButton"
             loaded = true
         }
     }

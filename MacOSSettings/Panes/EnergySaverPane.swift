@@ -53,7 +53,8 @@ fileprivate struct PowerSnapshot {
         if fields.count > 1 { parts.append(fields[1].replacingOccurrences(of: "AC attached", with: "power adapter connected")) }
         if fields.count > 2 {
             let status = fields[2].replacingOccurrences(of: " present: true", with: "").replacingOccurrences(of: " present: false", with: "")
-            parts.append(status)
+            // pmset reports "0:00 remaining" when fully charged and "(no estimate)" while calculating; neither helps.
+            if !status.hasPrefix("0:00"), !status.contains("no estimate") { parts.append(status) }
         }
         return parts.joined(separator: " — ")
     }
@@ -129,8 +130,19 @@ private struct PowerPage: View {
     let reload: () -> Void
 
     @State private var stopIndex: Double = 0
+    @State private var dragging = false
+
+    /// Slider positions (indexes into `displaySleepStops`) that get a caption.
+    private static let tickStops: [(Int, String)] = [(0, "1 min"), (6, "15 min"), (10, "1 hr"), (15, "Never")]
 
     private var values: [String: Int] { snap.values(for: scope) }
+
+    /// The slider's value; when the system's real value isn't one of the stops, shows that value instead of the nearest stop.
+    private var currentSleepLabel: String {
+        let actual = values["displaysleep"] ?? 0
+        if !dragging, Int(stopIndex) == indexForDisplaySleep(actual) { return sleepLabel(actual) }
+        return sleepLabel(displaySleepStops[Int(stopIndex)])
+    }
     private func has(_ key: String) -> Bool { snap.caps.contains(key) || values[key] != nil }
 
     var body: some View {
@@ -139,21 +151,24 @@ private struct PowerPage: View {
                 PrefRow("Turn display off after:") {
                     VStack(alignment: .leading, spacing: 2) {
                         Slider(value: $stopIndex, in: 0...Double(displaySleepStops.count - 1), step: 1) { editing in
+                            dragging = editing
                             if !editing { commitDisplaySleep() }
                         }
                         .frame(width: 300)
-                        HStack {
-                            ForEach(["1 min", "15 min", "1 hr", "3 hrs", "Never"], id: \.self) { label in
+                        // Captions sit at the slider positions of their stops (the thumb is inset by about 8 pt).
+                        ZStack(alignment: .leading) {
+                            ForEach(Self.tickStops, id: \.1) { index, label in
                                 Text(label)
-                                if label != "Never" { Spacer() }
+                                    .fixedSize()
+                                    .position(x: 8 + 284 * CGFloat(index) / CGFloat(displaySleepStops.count - 1), y: 6)
                             }
                         }
                         .font(.system(size: 10))
                         .foregroundStyle(.secondary)
-                        .frame(width: 300)
+                        .frame(width: 300, height: 12)
                         // Only show the value when it isn't already one of the tick labels.
-                        let current = sleepLabel(displaySleepStops[Int(stopIndex)])
-                        if !["1 min", "15 min", "1 hr", "3 hrs", "Never"].contains(current) {
+                        let current = currentSleepLabel
+                        if !Self.tickStops.map(\.1).contains(current) {
                             Text(current).font(.system(size: 11, weight: .medium))
                         }
                     }
@@ -191,7 +206,7 @@ private struct PowerPage: View {
                 }
                 if has("lowpowermode") {
                     Toggle("Low Power Mode",
-                           isOn: Binding(get: { values["lowpowermode"] == 1 }, set: { set("lowpowermode", $0 ? 1 : 0) }))
+                           isOn: Binding(get: { lowPowerOn }, set: setLowPower))
                     .searchTarget("energy.low-power-mode")
                 }
             }
@@ -207,9 +222,28 @@ private struct PowerPage: View {
         return candidates.min(by: { abs($0.element - minutes) < abs($1.element - minutes) })?.offset ?? 0
     }
 
-    private func pmset(_ args: String) {
-        _ = Shell.runAdminReporting("/usr/bin/pmset \(scope.flag) \(args)")
+    /// Newer Macs report Low Power Mode as `powermode` (1 = low, 2 = high power); older ones as `lowpowermode`.
+    private var usesPowerMode: Bool { values["powermode"] != nil }
+
+    private var lowPowerOn: Bool {
+        usesPowerMode ? values["powermode"] == 1 : values["lowpowermode"] == 1
+    }
+
+    private func setLowPower(_ on: Bool) {
+        if usesPowerMode {
+            // Don't touch High Power Mode when turning Low Power Mode "off".
+            guard on || values["powermode"] == 1 else { return }
+            set("powermode", on ? 1 : 0)
+        } else {
+            set("lowpowermode", on ? 1 : 0)
+        }
+    }
+
+    @discardableResult
+    private func pmset(_ args: String) -> Bool {
+        let ok = Shell.runAdminReporting("/usr/bin/pmset \(scope.flag) \(args)")
         reload()
+        return ok
     }
 
     private func set(_ key: String, _ value: Int) {
@@ -221,11 +255,14 @@ private struct PowerPage: View {
         guard minutes != (values["displaysleep"] ?? -1) else { return }
         let sleep = values["sleep"] ?? 0
         // The system can't sleep before the display does; keep "sleep" at or after "displaysleep".
+        let ok: Bool
         if minutes != 0, sleep != 0, sleep < minutes {
-            pmset("displaysleep \(minutes) sleep \(minutes)")
+            ok = pmset("displaysleep \(minutes) sleep \(minutes)")
         } else {
-            pmset("displaysleep \(minutes)")
+            ok = pmset("displaysleep \(minutes)")
         }
+        // Cancelled or failed: put the slider back to what the system really has.
+        if !ok { stopIndex = Double(indexForDisplaySleep(values["displaysleep"] ?? 0)) }
     }
 
     private static let previousSleepKey = "EnergySaver.previousSleep"
@@ -256,6 +293,7 @@ private struct ScheduleSheet: View {
     ]
 
     @State private var text = ""
+    @State private var loaded = false
     @State private var wakeOn = false
     @State private var wakeDays = "MTWRF"
     @State private var wakeTime = Self.time(7, 0)
@@ -270,7 +308,7 @@ private struct ScheduleSheet: View {
 
             GroupBox("Current schedule") {
                 ScrollView {
-                    Text(text.isEmpty ? "Reading…" : Self.readable(text))
+                    Text(loaded ? Self.readable(text) : "Reading…")
                         .font(.system(size: 11, design: .monospaced))
                         .textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -304,12 +342,14 @@ private struct ScheduleSheet: View {
                 Spacer()
                 Button("Cancel") { dismiss() }
                 Button("OK") { apply() }.keyboardShortcut(.defaultAction).disabled(!wakeOn && !sleepOn)
+                    .help("Turn on an event to schedule it, or use Cancel Repeating Events to remove the schedule.")
             }
         }
         .padding(20)
         .frame(width: 500)
         .onAppear {
             text = initialText
+            loaded = true
             prefill(from: initialText)
         }
     }
@@ -339,17 +379,30 @@ private struct ScheduleSheet: View {
     /// Best-effort parse of the "Repeating power events:" block of `pmset -g sched`.
     private func prefill(from text: String) {
         guard let range = text.range(of: "Repeating power events:") else { return }
-        let block = text[range.upperBound...].split(separator: "\n")
+        let block = text[range.upperBound...].split(separator: "\n", omittingEmptySubsequences: true)
         for line in block {
+            // The repeating events are indented; the next header ("Scheduled power events:") ends the block.
+            guard line.first == " " || line.first == "\t", !line.hasSuffix(":") else { break }
             let l = line.lowercased()
+            if l.contains("user-invisible") || l.trimmingCharacters(in: .whitespaces).hasPrefix("[") { continue }
             let isWake = l.contains("wake") || l.contains("poweron") || l.contains("power on")
             let isDown = l.contains("sleep") || l.contains("shutdown") || l.contains("shut down")
             guard isWake || isDown else { continue }
-            let days = l.contains("weekdays") ? "MTWRF" : l.contains("weekends") ? "SU" : "MTWRFSU"
+            let days = Self.parseDays(l)
             let date = Self.parseTime(l) ?? Self.time(isWake ? 7 : 22, 0)
             if isWake { wakeOn = true; wakeDays = days; wakeTime = date }
             else { sleepOn = true; sleepDays = days; sleepTime = date; sleepKind = l.contains("shut") ? "shutdown" : "sleep" }
         }
+    }
+
+    /// Day letters for a lowercased `pmset -g sched` line; falls back to every day when it isn't one of the choices.
+    private static func parseDays(_ line: String) -> String {
+        if line.contains("weekdays") { return "MTWRF" }
+        if line.contains("weekends") { return "SU" }
+        let names = [("monday", "M"), ("tuesday", "T"), ("wednesday", "W"), ("thursday", "R"),
+                     ("friday", "F"), ("saturday", "S"), ("sunday", "U")]
+        let found = names.filter { line.contains($0.0) }.map(\.1).joined()
+        return dayOptions.contains { $0.0 == found } ? found : "MTWRFSU"
     }
 
     private static func parseTime(_ line: String) -> Date? {

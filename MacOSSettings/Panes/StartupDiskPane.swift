@@ -22,6 +22,27 @@ private enum StartupDisk {
         return v
     }
 
+    /// BSD device the volume is mounted from, e.g. "/dev/disk3s1s1".
+    static func device(of url: URL) -> String? {
+        var st = statfs()
+        guard statfs(url.path, &st) == 0 else { return nil }
+        return withUnsafePointer(to: &st.f_mntfromname) {
+            $0.withMemoryRebound(to: CChar.self, capacity: Int(MAXPATHLEN)) { String(cString: $0) }
+        }
+    }
+
+    /// The volume macOS is configured to start up from (read-only; needs no password), if it can be determined.
+    static func configuredVolume(among volumes: [StartupVolume]) async -> URL? {
+        let result = await Shell.runAsync("/usr/sbin/bless", ["--info", "--getBoot"])
+        guard result.ok, let boot = result.lines.first?.trimmingCharacters(in: .whitespaces), boot.hasPrefix("/dev/") else { return nil }
+        for volume in volumes {
+            guard let dev = device(of: volume.url) else { continue }
+            // The running system volume is a sealed snapshot ("disk3s1s1") of the boot volume ("disk3s1").
+            if dev == boot || dev.hasPrefix(boot + "s") { return volume.url }
+        }
+        return nil
+    }
+
     static func load() -> [StartupVolume] {
         let keys: [URLResourceKey] = [.volumeNameKey, .volumeIsBrowsableKey]
         let urls = FileManager.default.mountedVolumeURLs(includingResourceValuesForKeys: keys, options: [.skipHiddenVolumes]) ?? []
@@ -63,6 +84,11 @@ struct StartupDiskPane: View {
             .frame(height: 140)
             .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.05)))
             .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Color.primary.opacity(0.12)))
+            .overlay {
+                if volumes.isEmpty {
+                    Text("No startup volumes found.").font(.system(size: 12)).foregroundStyle(.secondary)
+                }
+            }
             .searchTarget("startupdisk.volume-list")
 
             if let v = selectedVolume {
@@ -78,6 +104,10 @@ struct StartupDiskPane: View {
 
             if appleSilicon {
                 UnsupportedBanner("On Macs with Apple silicon, macOS only lets you change the startup disk from System Settings after you authenticate there, or from Startup Options by holding the power button while the Mac starts up.")
+                SystemSettingsLink(title: "Change the startup disk",
+                                   paneID: "com.apple.Startup-Disk-Settings.extension")
+            } else {
+                NoteText("Changing the startup disk asks for an administrator password.")
             }
 
             HStack {
@@ -90,6 +120,14 @@ struct StartupDiskPane: View {
         .onAppear {
             volumes = StartupDisk.load()
             selected = volumes.first(where: \.isStartup)?.url
+        }
+        .task {
+            // Prefer the configured startup disk over the volume that happens to be running now.
+            let loaded = StartupDisk.load()
+            if let configured = await StartupDisk.configuredVolume(among: loaded), !changed {
+                volumes = loaded
+                selected = configured
+            }
         }
         .alert("Are you sure you want to restart your computer now?", isPresented: $confirmRestart) {
             Button("Restart", role: .destructive) { Shell.appleScript("tell application \"System Events\" to restart") }

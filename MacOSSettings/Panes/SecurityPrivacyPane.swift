@@ -70,8 +70,13 @@ private struct SecurityGeneralTab: View {
         let lock = await Shell.runAsync("/usr/sbin/sysadminctl", ["-screenLock", "status"])
         let text = lock.out + " " + lock.err
         if let range = text.range(of: #"delay is (-?\d+) seconds"#, options: .regularExpression),
-           let seconds = Int(text[range].filter(\.isNumber)) {
-            lockDelay = seconds <= 0 ? "Immediately" : Self.describe(seconds).capitalized
+           let seconds = text[range].split(separator: " ").dropFirst(2).first.flatMap({ Int($0) }) {
+            if seconds <= 0 {
+                lockDelay = "Immediately"
+            } else {
+                let phrase = Self.describe(seconds)
+                lockDelay = phrase.prefix(1).uppercased() + phrase.dropFirst()
+            }
         } else if text.localizedCaseInsensitiveContains("is off") {
             lockDelay = "Not required"
         } else if text.localizedCaseInsensitiveContains("immediate") {
@@ -80,7 +85,7 @@ private struct SecurityGeneralTab: View {
     }
 
     private static func describe(_ seconds: Int) -> String {
-        if seconds < 60 { return "after \(seconds) seconds" }
+        if seconds < 60 { return "after \(seconds) second\(seconds == 1 ? "" : "s")" }
         let minutes = seconds / 60
         if minutes < 60 { return "after \(minutes) minute\(minutes == 1 ? "" : "s")" }
         let hours = minutes / 60
@@ -106,7 +111,12 @@ private struct RadioRow: View {
 
 private struct FileVaultTab: View {
     @State private var status: String?
-    private var isOn: Bool? { status.map { $0.contains("FileVault is On") } }
+    private var isOn: Bool? {
+        guard let status else { return nil }
+        if status.contains("FileVault is On") { return true }
+        if status.contains("FileVault is Off") { return false }
+        return nil
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -119,7 +129,7 @@ private struct FileVaultTab: View {
                     Text(headline).font(.system(size: 13, weight: .semibold))
                     Text("FileVault secures the data on your disk by encrypting its content automatically.")
                         .fixedSize(horizontal: false, vertical: true)
-                    NoteText("WARNING: You will need your login password or a recovery key to access your data. A recovery key is automatically generated as part of this setup. If you forget both your password and recovery key, the data will be lost.")
+                    NoteText("WARNING: You will need your login password or a recovery key to access your data. If you forget both your password and recovery key, the data will be lost.")
                 }
             }
             if let status, status.contains("Encryption in progress") || status.contains("Decryption in progress") {
@@ -128,7 +138,7 @@ private struct FileVaultTab: View {
             HStack {
                 StatusDot(isOn == true, status.map { $0.components(separatedBy: "\n").first ?? $0 } ?? "Checking…")
                 Spacer()
-                Button(isOn == true ? "Turn Off FileVault…" : "Turn On FileVault…") {
+                Button(isOn == nil ? "Open in System Settings…" : (isOn == true ? "Turn Off FileVault…" : "Turn On FileVault…")) {
                     DeepLink.open(securityPaneID, anchor: "FileVault")
                 }
                 .searchTarget("security.filevault-toggle")
@@ -150,7 +160,7 @@ private struct FileVaultTab: View {
         switch isOn {
         case true: return "FileVault is turned on for the disk “\(diskName)”."
         case false: return "FileVault is turned off for the disk “\(diskName)”."
-        default: return "Checking FileVault status…"
+        default: return status == nil ? "Checking FileVault status…" : "The FileVault status could not be read."
         }
     }
 }
@@ -158,6 +168,7 @@ private struct FileVaultTab: View {
 // MARK: - Firewall
 
 private struct FirewallState {
+    var readable = true
     var enabled = false
     var blockAll = false
     var stealth = false
@@ -172,7 +183,11 @@ private enum FirewallTool {
     static func read() async -> FirewallState {
         var state = FirewallState()
         let global = await Shell.runAsync(path, ["--getglobalstate"]).out
-        state.enabled = !global.contains("State = 0") && !global.localizedCaseInsensitiveContains("disabled")
+        if global.contains("State = 1") || global.contains("State = 2") || global.localizedCaseInsensitiveContains("is enabled") {
+            state.enabled = true
+        } else if !(global.contains("State = 0") || global.localizedCaseInsensitiveContains("is disabled")) {
+            state.readable = false
+        }
         state.blockAll = (await Shell.runAsync(path, ["--getblockall"]).out).localizedCaseInsensitiveContains("enabled")
         state.stealth = (await Shell.runAsync(path, ["--getstealthmode"]).out).localizedCaseInsensitiveContains("mode is on")
         let signed = await Shell.runAsync(path, ["--getallowsigned"]).lines
@@ -208,19 +223,21 @@ private struct FirewallTab: View {
                     .foregroundStyle(state?.enabled == true ? Color.orange : Color.secondary)
                     .frame(width: 60)
                 VStack(alignment: .leading, spacing: 4) {
-                    StatusDot(state?.enabled == true, state == nil ? "Checking…" : (state!.enabled ? "Firewall: On" : "Firewall: Off"))
+                    StatusDot(state?.enabled == true, firewallHeadline)
                         .font(.system(size: 13, weight: .semibold))
-                    Text(state?.enabled == true
-                         ? "The firewall is turned on and set up to prevent unauthorized applications, programs and services from accepting incoming connections."
-                         : "The firewall is turned off. All incoming connections are allowed.")
-                        .fixedSize(horizontal: false, vertical: true)
+                    if let state, state.readable {
+                        Text(state.enabled
+                             ? "The firewall is turned on and set up to prevent unauthorized applications, programs and services from accepting incoming connections."
+                             : "The firewall is turned off. All incoming connections are allowed.")
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
             }
             HStack {
                 Button(state?.enabled == true ? "Turn Off Firewall" : "Turn On Firewall") {
                     setState("--setglobalstate", on: !(state?.enabled ?? false))
                 }
-                .disabled(state == nil)
+                .disabled(state?.readable != true)
                 .searchTarget("security.firewall-toggle")
                 Button("Firewall Options…") { showOptions = true }
                     .disabled(state?.enabled != true)
@@ -239,6 +256,12 @@ private struct FirewallTab: View {
         .sheet(isPresented: $showOptions) {
             FirewallOptionsSheet(state: $state, set: setState, done: { showOptions = false })
         }
+    }
+
+    private var firewallHeadline: String {
+        guard let state else { return "Checking…" }
+        if !state.readable { return "Firewall status unavailable" }
+        return state.enabled ? "Firewall: On" : "Firewall: Off"
     }
 
     private func setState(_ flag: String, on: Bool) {

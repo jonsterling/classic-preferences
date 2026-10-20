@@ -159,6 +159,7 @@ private struct TimeZoneTab: View {
                     ForEach(Self.areas, id: \.self) { Text($0).tag($0) }
                 }
                 .fixedSize()
+                .disabled(automatic == true)
                 .onChange(of: area) { _, new in
                     if let first = Self.grouped[new]?.first, !(Self.grouped[new]?.contains(zoneID) ?? false) { zoneID = first }
                 }
@@ -175,11 +176,13 @@ private struct TimeZoneTab: View {
                             .controlSize(.small)
                             .disabled(zoneID == current.identifier)
                     }
+                    .disabled(automatic == true)
                 }
                 .searchTarget("datetime.closest-city")
             }
 
-            NoteText("Changing the time zone requires an administrator password. Automatic time zones also need Location Services to be enabled for System Services in Privacy & Security.")
+            NoteText("Changing the time zone requires an administrator password. Automatic time zones also need Location Services to be enabled for System Services in Privacy & Security."
+                     + (automatic == true ? " Turn off the automatic time zone to choose one yourself." : ""))
             Spacer(minLength: 0)
         }
         .padding(12)
@@ -228,13 +231,14 @@ private struct TimeZoneTab: View {
 private struct ClockTab: View {
     private let clock = "com.apple.menuextra.clock"
     private let kicks: [Kick] = [.controlCenter]
+    @State private var analog = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             PrefForm {
                 DefaultsPicker(title: "Clock options:", domain: clock, key: "IsAnalog", defaultValue: false,
                                options: [(false, "Digital"), (true, "Analog")],
-                               style: .radioHorizontal, kicks: kicks)
+                               style: .radioHorizontal, kicks: kicks, onChange: { analog = $0 == true })
                     .searchTarget("datetime.clock-style")
                 Section {
                     DefaultsToggle(title: "Display the time with seconds", domain: clock, key: "ShowSeconds", kicks: kicks)
@@ -246,11 +250,12 @@ private struct ClockTab: View {
                     DefaultsToggle(title: "Flash the time separators", domain: clock, key: "FlashDateSeparators", kicks: kicks)
                         .searchTarget("datetime.flash-time-separators")
                 }
+                .disabled(analog)
                 DefaultsPicker(title: "Show the date:", domain: clock, key: "ShowDate", defaultValue: 0,
                                options: [(0, "When space allows"), (1, "Always"), (2, "Never")], kicks: kicks)
                     .searchTarget("datetime.show-date")
             }
-            NoteText("These settings apply to the clock in the menu bar. Control Center restarts when you change one.")
+            NoteText("These settings apply to the clock in the menu bar. The time options are for the digital clock only. Control Center restarts when you change one.")
             Spacer(minLength: 0)
         }
         .padding(12)

@@ -3,8 +3,7 @@ import SwiftUI
 struct DockPane: View {
     private let dock = "com.apple.dock"
     @State private var magnification = Prefs.bool("magnification", domain: "com.apple.dock")
-    @State private var menuBarAutohide = PrivateAPI.menuBarAutohide
-        ?? Prefs.bool("_HIHideMenuBar", domain: Prefs.global)
+    @State private var menuBarHiding = PrivateAPI.menuBarHiding
 
     var body: some View {
         PrefForm {
@@ -54,10 +53,13 @@ struct DockPane: View {
 
             Divider()
 
-            Toggle("Automatically hide and show the menu bar", isOn: Binding(
-                get: { menuBarAutohide },
-                set: { menuBarAutohide = $0; PrivateAPI.setMenuBarAutohide($0) }
-            ))
+            Picker("Automatically hide and show the menu bar:", selection: Binding(
+                get: { menuBarHiding },
+                set: { menuBarHiding = $0; PrivateAPI.setMenuBarHiding($0) }
+            )) {
+                ForEach(PrivateAPI.MenuBarHiding.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+            }
+            .fixedSize()
             .searchTarget("dock.menu-bar-autohide")
         }
     }

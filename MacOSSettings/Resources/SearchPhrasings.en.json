@@ -918,7 +918,12 @@
     "menu bar in full screen",
     "_hihidemenubar",
     "menu bar always visible",
-    "hide menubar on desktop"
+    "hide menubar on desktop",
+    "hide menu bar in full screen only",
+    "menu bar on desktop only",
+    "always hide menu bar",
+    "never hide menu bar",
+    "show menu bar in full screen"
    ]
   },
   "missioncontrol": {
@@ -4682,8 +4687,9 @@
    ]
   },
   "trackpad.launchpad-gesture": {
-   "title": "Launchpad gesture",
+   "title": "Apps (Launchpad) gesture",
    "phrasings": [
+    "launchpad gesture",
     "pinch with thumb and three fingers",
     "pinch with four fingers",
     "open launchpad",
@@ -4898,8 +4904,9 @@
    ]
   },
   "printers.default-paper-size": {
-   "title": "Default paper size",
+   "title": "Paper size",
    "phrasings": [
+    "default paper size",
     "paper size",
     "a4",
     "us letter",
@@ -4927,8 +4934,9 @@
    ]
   },
   "printers.open-print-queue": {
-   "title": "Open Print Queue",
+   "title": "Open Print Center",
    "phrasings": [
+    "open print queue",
     "print queue",
     "print jobs",
     "pending print jobs",
@@ -6261,8 +6269,9 @@
    ]
   },
   "softwareupdate.automatic-updates": {
-   "title": "Automatically keep my Mac up to date",
+   "title": "Automatically check for updates",
    "phrasings": [
+    "automatically keep my mac up to date",
     "automatic updates",
     "auto update",
     "auto-update macos",
@@ -6984,8 +6993,9 @@
    ]
   },
   "bluetooth.discoverable-name": {
-   "title": "Discoverable as (computer name)",
+   "title": "This Mac's Bluetooth name",
    "phrasings": [
+    "discoverable as (computer name)",
     "bluetooth name",
     "discoverable",
     "make mac discoverable",

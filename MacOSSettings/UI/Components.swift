@@ -200,6 +200,8 @@ struct DefaultsPicker<Value: Hashable>: View {
     let options: [(Value?, String)]
     var style: Style = .menu
     var kicks: [Kick] = []
+    /// Called with the value shown, on load and after each change.
+    var onChange: ((Value?) -> Void)? = nil
 
     enum Style { case menu, radio, radioHorizontal, segmented }
 
@@ -213,6 +215,7 @@ struct DefaultsPicker<Value: Hashable>: View {
                 selection = newValue
                 Prefs.set(key, newValue, domain: domain, host: host)
                 Kick.apply(kicks)
+                onChange?(newValue)
             }
         )) {
             ForEach(options.indices, id: \.self) { index in
@@ -223,6 +226,7 @@ struct DefaultsPicker<Value: Hashable>: View {
             guard !loaded else { return }
             selection = (Prefs.value(key, domain: domain, host: host) as? Value) ?? defaultValue
             loaded = true
+            onChange?(selection)
         }
 
         switch style {
