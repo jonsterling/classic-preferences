@@ -1,13 +1,14 @@
-# System Preferences Classic
+# Preferences Classic
 
 A recreation of the classic (Mojave-era) System Preferences window for current macOS, written in Swift/SwiftUI.
+The app itself is called **Preferences** (Dock, menu bar, Spotlight); its main window is titled "Preferences (Classic)".
 The icon grid uses macOS's own settings icons (`com.apple.graphic-icon.*`). Each pane changes settings directly where
 macOS allows it, and offers "Open in System Settings…" for everything else.
 
 ```sh
 xcodegen generate
 xcodebuild -project MacOSSettings.xcodeproj -scheme MacOSSettings -derivedDataPath build/main build
-open "build/main/Build/Products/Debug/System Preferences Classic.app"
+open "build/main/Build/Products/Debug/Preferences.app"
 ```
 
 Requires macOS 15+. The app isn't sandboxed. Settings that need root ask
@@ -32,6 +33,21 @@ Other languages can be added as `SearchPhrasings.<lang>.json` (see `DEVELOPING.m
 Opening a result spotlights the control. **Bookmarks**: right-click (or Control-click) a setting and choose "Add to
 Bookmarks". Bookmarked settings get a small orange dot, are listed under the bookmark button in the toolbar, and rank
 first in search.
+
+## Welcome guide
+
+On first launch a short guide explains the app and offers the optional permissions (Bluetooth, Location for the Wi-Fi
+name, Automation of System Events) and the app's shortcuts. Nothing is requested until you click "Allow…". Reopen it
+from Help › Welcome Guide.
+
+## App settings (⌘,)
+
+- **Open this app**: a global shortcut that brings the app to the front from anywhere (no permission needed).
+- **⌥ + media keys**: ⌥ + brightness / volume / keyboard-light keys open Displays, Sound and Keyboard here instead
+  of in System Settings. Needs Accessibility access (asked for when you turn it on).
+- **Open at login**.
+
+While a shortcut is on, closing the window leaves the app running in the background.
 
 ## What each pane can do
 
