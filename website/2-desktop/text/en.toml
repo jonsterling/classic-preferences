@@ -1,0 +1,394 @@
+# All text on the page. Edit it here, then run `python3 build.py` to update index.html.
+#
+# - Text may contain a little HTML (<a>, <strong>, <br>). Write & as is; it's escaped for you.
+# - {{site.version}}, {{site.github}}, {{site.download}} and {{site.donate}} come from site.toml.
+# - Line breaks inside """…""" don't matter; they become spaces.
+# - Keys named alt or *_alt describe a screenshot for screen readers and search engines.
+# - To add a language, copy this file to e.g. de.toml and translate the values (keep the keys).
+
+[meta]
+# Shown in the language switcher, once there is more than one language
+language_name = "English"
+title = "Preferences Classic — the System Preferences window you remember, for today’s macOS"
+description = """
+Preferences Classic is a free, open-source re-creation of the Mojave-era System Preferences window
+for macOS 15 and later. The familiar icon grid, settings that change right away, and a search that
+understands what you mean.
+"""
+og_description = "The Mojave-era System Preferences window, back on today’s macOS. Free and open source."
+
+# ----------------------------------------------------------------------
+# Used in several places on the page
+
+[common]
+app_name = "Preferences Classic"
+download_button = "Download for Mac"
+source_on_github = "Source on GitHub"
+
+# ----------------------------------------------------------------------
+# The menu bar across the top (the bold app name opens a small menu)
+
+[nav]
+skip = "Skip to content"
+label = "Site"
+about = "About Preferences Classic"
+download_version = "Download Version {{site.version}}…"
+view_source = "View Source on GitHub"
+pay = "Pay What You Like…"
+questions = "Questions & Answers"
+features = "Features"
+search = "Search"
+download = "Download"
+source = "Source"
+support = "Support"
+spotlight_label = "Jump to the section about search"
+
+# ----------------------------------------------------------------------
+# The desktop at the top of the page
+
+[hero]
+title = "The settings window you remember."
+lede = """
+The Mojave-era System Preferences, rebuilt for today’s macOS: the familiar grid of icons, settings
+that change right away, and a search that knows what “screen too yellow” means.
+"""
+version = "Version {{site.version}}"
+license = "Free and open source"
+requires = "macOS 15 Sequoia or later"
+window_alt = """
+The app’s main window: 29 pane icons in four rows, from General, Desktop & Screen Saver and Dock &
+Menu Bar down to Date & Time, Time Machine and Accessibility, with a search field in the toolbar.
+"""
+
+# ----------------------------------------------------------------------
+# “Why I made this”
+
+[about]
+title = "Why I made this"
+p1 = """
+When macOS Ventura replaced System Preferences with System Settings — an iPhone-style sidebar
+instead of a window of icons — I gave it an honest try and kept getting lost. Things I used to reach
+in one click became scavenger hunts, and I lived in the search field.
+"""
+p2 = """
+I know I’m not the only one. So I rebuilt the old window on top of today’s macOS: the icon grid, the
+four rows, the tabs right where they used to be. Most settings change right there in the window, and
+where macOS won’t let another app touch something, the pane says so and opens the exact spot in
+System Settings — no switch that quietly does nothing.
+"""
+signature = "Ben Terhechte, indie developer"
+
+# ----------------------------------------------------------------------
+# “Every pane where you left it”: one block per pane button. caption is shown under the buttons,
+# alt describes the screenshot for screen readers
+
+[tour]
+title = "Every pane where you left it"
+intro = """
+Twenty-nine panes in the familiar four rows: personal, hardware, internet & wireless, and system.
+Most settings change right away, from this window. Pick a pane to have a look.
+"""
+tabs_label = "Panes"
+note = "Some example panes"
+
+[tour.general]
+name = "General"
+caption = """
+Light, Dark or Auto, accent and highlight colors, scroll bars, default browser and window restore.
+"""
+alt = """
+The General pane: appearance (Light, Dark, Auto), accent and highlight color, sidebar icon size,
+scroll bar options and default web browser.
+"""
+
+[tour.dock]
+name = "Dock & Menu Bar"
+caption = "Every Dock option, what a double-click on a title bar does, and hiding the menu bar."
+alt = """
+The Dock & Menu Bar pane: Dock size and magnification, position on screen, minimize effect, title
+bar double-click, and auto-hide options for the Dock and menu bar.
+"""
+
+[tour.desktop]
+name = "Desktop & Screen Saver"
+caption = """
+A wallpaper per display, your own picture folders, and the screen saver with its timer and clock.
+"""
+alt = """
+The Desktop & Screen Saver pane with a preview of the current wallpaper and a chooser of colorful
+wallpapers.
+"""
+
+[tour.displays]
+name = "Displays"
+caption = "Resolution and scaled modes, refresh rate, brightness, Night Shift and mirroring."
+alt = """
+The Displays pane with Display, Night Shift and Arrangement tabs: display picker, resolution
+(default or scaled) and refresh rate.
+"""
+
+[tour.sound]
+name = "Sound"
+caption = "Alert sounds, output and input devices, balance, volume feedback and the startup chime."
+alt = """
+The Sound pane with Sound Effects, Output and Input tabs, a list of alert sounds and the alert
+volume slider.
+"""
+
+[tour.keyboard]
+name = "Keyboard"
+caption = """
+Key repeat and delay, the fn and Globe keys, text substitutions, shortcuts and input sources.
+"""
+alt = """
+The Keyboard pane with Keyboard, Text, Shortcuts and Input Sources tabs: key repeat and delay
+sliders and function key options.
+"""
+
+[tour.trackpad]
+name = "Trackpad"
+caption = """
+Tap to click, click pressure, Force Click, secondary click, and scroll and zoom gestures.
+"""
+alt = "The Trackpad pane with Point & Click, Scroll & Zoom and More Gestures tabs."
+
+[tour.mouse]
+name = "Mouse"
+caption = "Tracking and scrolling speed, double-click speed, natural scrolling and secondary click."
+alt = """
+The Mouse pane: tracking speed, scrolling speed, double-click speed, natural scrolling and secondary
+click.
+"""
+
+[tour.energy]
+name = "Energy Saver"
+caption = """
+Display sleep, keeping your Mac awake, Power Nap, Low Power Mode and a startup and sleep schedule.
+"""
+alt = "The Energy Saver pane with display sleep, sleep prevention and Power Nap options."
+
+[tour.missioncontrol]
+name = "Mission Control"
+caption = "Spaces, grouping windows by app, Stage Manager and Hot Corners."
+alt = """
+The Mission Control pane: Spaces options, grouping windows by application, Stage Manager and a Hot
+Corners button.
+"""
+
+[tour.datetime]
+name = "Date & Time"
+caption = "A live clock, network time, time zone and the menu bar clock format."
+alt = """
+The Date & Time pane with Date & Time, Time Zone and Clock tabs: a live clock, the date, and the
+network time server.
+"""
+
+# ----------------------------------------------------------------------
+# “Search that knows what you mean”: one block per example search
+
+[search]
+title = "Search that knows what you mean"
+lede = """
+Type it the way you’d say it. Search finds the individual setting, not just the pane, opens it at
+the right tab and points at the control.
+"""
+examples_label = "Example searches"
+point1_title = "Many ways to say it"
+point1_text = """
+377 settings, each with around twenty other phrasings, plus on-device language embeddings for the
+wordings nobody wrote down. Half-typed words and typos are fine.
+"""
+point2_title = "Ask, on macOS 26"
+point2_text = """
+With Apple Intelligence turned on, an “Ask” row hands full questions like “how do I stop my Mac from
+sleeping when I close the lid” to the on-device model, which picks the right setting.
+"""
+point3_title = "Stays on your Mac"
+point3_text = "All of it runs on-device: the phrasings, the embeddings and the model."
+
+[search.yellow]
+query = "screen too yellow"
+result = "Night Shift, in Displays"
+caption = "“screen too yellow” finds Night Shift, with an “Ask” row at the end."
+alt = """
+Searching for “screen too yellow”: the results list Night Shift color temperature, Night Shift,
+Night Shift schedule and Turn on Night Shift until tomorrow, all in Displays, followed by an “Ask”
+row that lets Apple Intelligence find the setting.
+"""
+
+[search.monitor]
+query = "monitor"
+result = "Displays"
+caption = "“monitor” finds Displays, and the settings that have to do with your screen."
+alt = """
+Searching for “monitor”: the results list Displays first, then Output device in Sound, Turn display
+off after in Energy Saver, and resolution, refresh rate and arrangement settings in Displays.
+"""
+
+[search.taskbar]
+query = "taskbar"
+result = "Dock & Menu Bar"
+caption = "“taskbar” is what Windows calls it. Search finds Dock & Menu Bar."
+alt = """
+The Dock & Menu Bar pane, which a search for “taskbar” opens: Dock size, magnification, position on
+screen and auto-hide options.
+"""
+
+# ----------------------------------------------------------------------
+# “Bookmark what you use most”
+
+[bookmarks]
+alt = """
+The General pane with the Bookmarks popover open under the bookmark button in the toolbar. It lists
+Night Shift, Default Web Browser, Output, Automatically Hide and Show the Dock, and Close Windows
+When Quitting an App, each with its pane icon. In the pane behind it, Default web browser and Close
+windows when quitting an app have a small orange dot.
+"""
+caption = "The bookmark button in the toolbar. In the pane, bookmarked settings have an orange dot."
+title = "Bookmark what you use most"
+lede = """
+Some settings you change every week: Night Shift, the sound output, hiding the Dock. Right-click (or
+Control-click) any of them and choose “Add to Bookmarks”.
+"""
+point1_title = "One click from the toolbar"
+point1_text = """
+The bookmark button lists them all. Pick one and its pane opens at the right tab, with the setting
+highlighted.
+"""
+point2_title = "Easy to spot"
+point2_text = """
+A small orange dot<span class="dot" aria-hidden="true"></span> marks a bookmarked setting in its
+pane.
+"""
+point3_title = "First in search"
+point3_text = "Bookmarks come before everything else in the search results."
+point4_title = "In your order"
+point4_text = "Drag to rearrange them. Right-click one, or hover and click its ×, to remove it."
+
+# ----------------------------------------------------------------------
+# “A few more things”
+
+[more]
+title = "A few more things"
+intro = """
+Some of these the old System Preferences never had. The rest is about being straight with you.
+"""
+shortcut_title = "A shortcut to get here"
+shortcut_text = """
+Set a global keyboard shortcut and the window comes to the front from any app. If you like, ⌥ + the
+brightness, volume or keyboard-light keys open Displays, Sound and Keyboard here instead of in
+System Settings. That one needs Accessibility permission, asked for only when you turn it on. It can
+open at login, too.
+"""
+settings_alt = """
+The app’s settings window: a Record Shortcut button for opening the app, a checkbox to open panes
+with ⌥ + media keys instead of System Settings, and an Open at login checkbox.
+"""
+settings_caption = "The app’s own settings, under ⌘ ,"
+opensource_title = "Open source"
+opensource_text = """
+Every line is on GitHub, so you can read exactly what the app changes on your Mac, and how. Issues
+and pull requests are welcome.
+"""
+password_title = "Your password, only when needed"
+password_text = """
+System-wide settings like the firewall, sharing, the energy schedule or Time Machine ask for an
+administrator password, and macOS remembers it for a few minutes. Just opening a pane never asks for
+it.
+"""
+honest_title = "Honest about the rest"
+honest_text = """
+macOS doesn’t let other apps change some things: privacy permissions for other apps, iCloud, Screen
+Time, Internet Accounts, Siri. There, a button opens the exact spot in System Settings. No switches
+that quietly do nothing.
+"""
+welcome_title = "Nothing asked up front"
+welcome_text = """
+On first launch, a short welcome guide explains the app. Bluetooth, Location (for the Wi-Fi name)
+and Automation are all optional, and nothing is requested until you click “Allow…”.
+"""
+
+# ----------------------------------------------------------------------
+# The dusk-colored download band
+
+[download]
+title = "Get Preferences Classic"
+lede = "Version {{site.version}} for macOS 15 Sequoia or later. Free, no account, no trial."
+note = """
+It comes straight from GitHub rather than the Mac App Store: an app that changes system settings
+can’t be sandboxed, and App Store apps must be. The <a href="{{site.github}}">source code</a> is
+right there too, so you can read exactly what it does. Once installed, it’s simply called
+Preferences, so typing “pref” in Spotlight opens it.
+"""
+
+# ----------------------------------------------------------------------
+# “Pay what you like”
+
+[support]
+title = "Pay what you like"
+text = """
+Preferences Classic is free, and it stays free. I built it with a lot of help from AI models, and
+those tokens cost real money. If the app saves you some hunting around in System Settings and you’d
+like to say thanks, $5 (or whatever you like) helps cover them. If not, that’s completely fine.
+Enjoy the app.
+"""
+amount1 = "$3"
+amount2 = "$5"
+amount3 = "$10"
+other_amount = "Another amount…"
+fine_print = "Through GitHub Sponsors. Entirely optional; the app is the same either way."
+
+# ----------------------------------------------------------------------
+# Questions
+
+[faq]
+title = "Questions"
+q1 = "Is it safe?"
+a1 = """
+It changes the same settings you’d change in System Settings. It isn’t sandboxed, because it
+couldn’t change system settings otherwise, so the whole source is on <a
+href="{{site.github}}">GitHub</a> for anyone to read.
+"""
+q2 = "Why does it ask for my password?"
+a2 = """
+Only for system-wide settings: the firewall, sharing, the energy schedule, Time Machine and a few
+others. macOS asks for an administrator password, as it would in System Settings, and remembers it
+for a few minutes. Just opening a pane never asks.
+"""
+q3 = "Why isn’t it on the Mac App Store?"
+a3 = """
+App Store apps have to be sandboxed, and a sandboxed app can’t change system settings. So it’s a
+direct download from GitHub instead.
+"""
+q4 = "Which macOS versions does it run on?"
+a4 = """
+macOS 15 Sequoia or later. The “Ask” row in search needs macOS 26 with Apple Intelligence turned on;
+everything else works without it.
+"""
+q5 = "Can it change everything?"
+a5 = """
+Most things, right from its own window. Where macOS doesn’t let a third-party app make a change
+(privacy permissions for other apps, iCloud, Screen Time, Internet Accounts, Siri…), a button opens
+the exact spot in System Settings instead.
+"""
+q6 = "Does search send what I type anywhere?"
+a6 = """
+No. The phrasings, the language embeddings and the Apple Intelligence model all run on your Mac.
+"""
+q7 = "Is it really free?"
+a7 = """
+Yes. No trial, no Pro version, no account. If you’d like to say thanks, there’s a <a
+href="#support">pay-what-you-like</a> link above, and it’s entirely optional.
+"""
+
+# ----------------------------------------------------------------------
+# Footer
+
+[footer]
+made_by = "Made by Ben Terhechte. © 2026"
+download = "Download"
+donate = "Donate"
+legal = """
+Preferences Classic is an independent project and is not affiliated with or endorsed by Apple Inc.
+macOS and System Settings are trademarks of Apple Inc.
+"""

@@ -1,0 +1,13 @@
+# Settings that are the same in every language. Use them in the text as {{site.version}}, {{site.github}}, …
+
+version = "1.0"
+github = "https://github.com/terhechte/classic-preferences"
+download = "https://github.com/terhechte/classic-preferences/releases/latest"
+donate = "https://github.com/sponsors/terhechte"
+
+# This language becomes index.html (from text/en.toml). Every other text/<lang>.toml becomes <lang>/index.html.
+default_language = "en"
+
+# Where the site will live, e.g. "https://example.com". Once set, link previews and the language links for
+# search engines use full URLs, which they prefer. Leave it empty until you know the address.
+base_url = ""
