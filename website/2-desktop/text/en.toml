@@ -9,13 +9,13 @@
 [meta]
 # Shown in the language switcher, once there is more than one language
 language_name = "English"
-title = "Preferences Classic — the System Preferences window you remember, for today’s macOS"
+title = "Preferences Classic — the System Preferences window you remember, on today’s macOS"
 description = """
-Preferences Classic is a free, open-source re-creation of the Mojave-era System Preferences window
-for macOS 15 and later. The familiar icon grid, settings that change right away, and a search that
-understands what you mean.
+Preferences Classic is a free, open-source re-creation of the System Preferences window from macOS
+Mojave, for macOS 15 and later. The icon grid is back and settings change right in the window;
+search understands things like “screen too yellow”.
 """
-og_description = "The Mojave-era System Preferences window, back on today’s macOS. Free and open source."
+og_description = "The System Preferences window from macOS Mojave, rebuilt for today’s macOS. Free and open source."
 
 # ----------------------------------------------------------------------
 # Used in several places on the page
@@ -49,8 +49,8 @@ spotlight_label = "Jump to the section about search"
 [hero]
 title = "The settings window you remember."
 lede = """
-The Mojave-era System Preferences, rebuilt for today’s macOS: the familiar grid of icons, settings
-that change right away, and a search that knows what “screen too yellow” means.
+The old System Preferences, rebuilt for today’s macOS. Click an icon, change the setting, and
+you’re done. Search even knows what “screen too yellow” means.
 """
 version = "Version {{site.version}}"
 license = "Free and open source"
@@ -66,17 +66,17 @@ Menu Bar down to Date & Time, Time Machine and Accessibility, with a search fiel
 [about]
 title = "Why I made this"
 p1 = """
-When macOS Ventura replaced System Preferences with System Settings — an iPhone-style sidebar
-instead of a window of icons — I gave it an honest try and kept getting lost. Things I used to reach
-in one click became scavenger hunts, and I lived in the search field.
+When Ventura replaced System Preferences with System Settings, I figured I’d get used to it
+eventually. A few years in, I still haven’t. Things that used to be one click away now take a
+couple of guesses, and I end up typing into the search field more than I’d like.
 """
 p2 = """
-I know I’m not the only one. So I rebuilt the old window on top of today’s macOS: the icon grid, the
-four rows, the tabs right where they used to be. Most settings change right there in the window, and
-where macOS won’t let another app touch something, the pane says so and opens the exact spot in
-System Settings — no switch that quietly does nothing.
+Turns out I wasn’t the only one, so I rebuilt the old window on top of today’s macOS. 
+Most settings change right there in the
+window. Where macOS won’t let another app touch something, the pane says so and opens the exact
+spot in System Settings for you.
 """
-signature = "Ben Terhechte, indie developer"
+signature = ""
 
 # ----------------------------------------------------------------------
 # “Every pane where you left it”: one block per pane button. caption is shown under the buttons,
@@ -85,8 +85,8 @@ signature = "Ben Terhechte, indie developer"
 [tour]
 title = "Every pane where you left it"
 intro = """
-Twenty-nine panes in the familiar four rows: personal, hardware, internet & wireless, and system.
-Most settings change right away, from this window. Pick a pane to have a look.
+All twenty-nine panes, in the same four rows as before: personal, hardware, internet & wireless,
+system. Pick one and have a look.
 """
 tabs_label = "Panes"
 note = "Some example panes"
@@ -94,7 +94,7 @@ note = "Some example panes"
 [tour.general]
 name = "General"
 caption = """
-Light, Dark or Auto, accent and highlight colors, scroll bars, default browser and window restore.
+Light, Dark or Auto; accent colors; scroll bars; your default browser; and the usual odds and ends.
 """
 alt = """
 The General pane: appearance (Light, Dark, Auto), accent and highlight color, sidebar icon size,
@@ -103,7 +103,10 @@ scroll bar options and default web browser.
 
 [tour.dock]
 name = "Dock & Menu Bar"
-caption = "Every Dock option, what a double-click on a title bar does, and hiding the menu bar."
+caption = """
+The Dock itself (size, magnification, position, minimize effect), plus what a double-click on a
+window’s title bar should do, and auto-hiding the Dock or the menu bar.
+"""
 alt = """
 The Dock & Menu Bar pane: Dock size and magnification, position on screen, minimize effect, title
 bar double-click, and auto-hide options for the Dock and menu bar.
@@ -112,7 +115,8 @@ bar double-click, and auto-hide options for the Dock and menu bar.
 [tour.desktop]
 name = "Desktop & Screen Saver"
 caption = """
-A wallpaper per display, your own picture folders, and the screen saver with its timer and clock.
+A different wallpaper per display if you want it, your own picture folders, and the screen saver
+with its timer and clock.
 """
 alt = """
 The Desktop & Screen Saver pane with a preview of the current wallpaper and a chooser of colorful
@@ -121,7 +125,7 @@ wallpapers.
 
 [tour.displays]
 name = "Displays"
-caption = "Resolution and scaled modes, refresh rate, brightness, Night Shift and mirroring."
+caption = "Resolution, refresh rate, brightness, Night Shift, mirroring."
 alt = """
 The Displays pane with Display, Night Shift and Arrangement tabs: display picker, resolution
 (default or scaled) and refresh rate.
@@ -129,7 +133,7 @@ The Displays pane with Display, Night Shift and Arrangement tabs: display picker
 
 [tour.sound]
 name = "Sound"
-caption = "Alert sounds, output and input devices, balance, volume feedback and the startup chime."
+caption = "Alert sounds and their volume, input and output devices, balance. And the startup chime."
 alt = """
 The Sound pane with Sound Effects, Output and Input tabs, a list of alert sounds and the alert
 volume slider.
@@ -137,9 +141,7 @@ volume slider.
 
 [tour.keyboard]
 name = "Keyboard"
-caption = """
-Key repeat and delay, the fn and Globe keys, text substitutions, shortcuts and input sources.
-"""
+caption = "Key repeat, the fn and Globe keys, text replacements, app shortcuts, input sources."
 alt = """
 The Keyboard pane with Keyboard, Text, Shortcuts and Input Sources tabs: key repeat and delay
 sliders and function key options.
@@ -147,14 +149,12 @@ sliders and function key options.
 
 [tour.trackpad]
 name = "Trackpad"
-caption = """
-Tap to click, click pressure, Force Click, secondary click, and scroll and zoom gestures.
-"""
+caption = "Tap to click, click pressure, Force Click, and the scroll and zoom gestures."
 alt = "The Trackpad pane with Point & Click, Scroll & Zoom and More Gestures tabs."
 
 [tour.mouse]
 name = "Mouse"
-caption = "Tracking and scrolling speed, double-click speed, natural scrolling and secondary click."
+caption = "Tracking and scrolling speed, double-click speed, natural scrolling, secondary click."
 alt = """
 The Mouse pane: tracking speed, scrolling speed, double-click speed, natural scrolling and secondary
 click.
@@ -163,13 +163,14 @@ click.
 [tour.energy]
 name = "Energy Saver"
 caption = """
-Display sleep, keeping your Mac awake, Power Nap, Low Power Mode and a startup and sleep schedule.
+Display sleep, Power Nap, Low Power Mode, a sleep schedule. And a way to keep the Mac awake when
+you need it to stay awake.
 """
 alt = "The Energy Saver pane with display sleep, sleep prevention and Power Nap options."
 
 [tour.missioncontrol]
 name = "Mission Control"
-caption = "Spaces, grouping windows by app, Stage Manager and Hot Corners."
+caption = "Spaces, Hot Corners, Stage Manager, and whether windows group by app."
 alt = """
 The Mission Control pane: Spaces options, grouping windows by application, Stage Manager and a Hot
 Corners button.
@@ -177,7 +178,7 @@ Corners button.
 
 [tour.datetime]
 name = "Date & Time"
-caption = "A live clock, network time, time zone and the menu bar clock format."
+caption = "A live clock, network time, the time zone, and how the menu bar clock is formatted."
 alt = """
 The Date & Time pane with Date & Time, Time Zone and Clock tabs: a live clock, the date, and the
 network time server.
@@ -189,19 +190,20 @@ network time server.
 [search]
 title = "Search that knows what you mean"
 lede = """
-Type it the way you’d say it. Search finds the individual setting, not just the pane, opens it at
-the right tab and points at the control.
+Type it the way you’d say it. Search finds the individual setting, not just its pane, opens the
+right tab and points at the control.
 """
 examples_label = "Example searches"
 point1_title = "Many ways to say it"
 point1_text = """
-377 settings, each with around twenty other phrasings, plus on-device language embeddings for the
-wordings nobody wrote down. Half-typed words and typos are fine.
+377 settings, each with around twenty phrasings, plus on-device language embeddings for the wordings
+nobody wrote down. Typos and half-typed words are fine too.
 """
 point2_title = "Ask, on macOS 26"
 point2_text = """
-With Apple Intelligence turned on, an “Ask” row hands full questions like “how do I stop my Mac from
-sleeping when I close the lid” to the on-device model, which picks the right setting.
+With Apple Intelligence on, an “Ask” row at the end of the results takes whole questions, like “how
+do I stop my Mac from sleeping when I close the lid”, and hands them to the on-device model, which
+picks the setting.
 """
 point3_title = "Stays on your Mac"
 point3_text = "All of it runs on-device: the phrasings, the embeddings and the model."
@@ -219,7 +221,7 @@ row that lets Apple Intelligence find the setting.
 [search.monitor]
 query = "monitor"
 result = "Displays"
-caption = "“monitor” finds Displays, and the settings that have to do with your screen."
+caption = "“monitor” finds Displays, plus the screen-related settings scattered across other panes."
 alt = """
 Searching for “monitor”: the results list Displays first, then Output device in Sound, Turn display
 off after in Energy Saver, and resolution, refresh rate and arrangement settings in Displays.
@@ -244,16 +246,16 @@ Night Shift, Default Web Browser, Output, Automatically Hide and Show the Dock, 
 When Quitting an App, each with its pane icon. In the pane behind it, Default web browser and Close
 windows when quitting an app have a small orange dot.
 """
-caption = "The bookmark button in the toolbar. In the pane, bookmarked settings have an orange dot."
+caption = "The bookmark button in the toolbar. Bookmarked settings get an orange dot in the pane."
 title = "Bookmark what you use most"
 lede = """
-Some settings you change every week: Night Shift, the sound output, hiding the Dock. Right-click (or
-Control-click) any of them and choose “Add to Bookmarks”.
+There are a few settings you end up touching every week: Night Shift, the sound output, hiding the
+Dock. Right-click (or Control-click) one and choose “Add to Bookmarks”.
 """
 point1_title = "One click from the toolbar"
 point1_text = """
-The bookmark button lists them all. Pick one and its pane opens at the right tab, with the setting
-highlighted.
+They all live under the bookmark button in the toolbar. Pick one and its pane opens at the right
+tab, with the setting highlighted.
 """
 point2_title = "Easy to spot"
 point2_text = """
@@ -271,14 +273,15 @@ point4_text = "Drag to rearrange them. Right-click one, or hover and click its �
 [more]
 title = "A few more things"
 intro = """
-Some of these the old System Preferences never had. The rest is about being straight with you.
+Some of this the old System Preferences never had. The rest is me being upfront about what the app
+can and can’t do.
 """
 shortcut_title = "A shortcut to get here"
 shortcut_text = """
-Set a global keyboard shortcut and the window comes to the front from any app. If you like, ⌥ + the
-brightness, volume or keyboard-light keys open Displays, Sound and Keyboard here instead of in
-System Settings. That one needs Accessibility permission, asked for only when you turn it on. It can
-open at login, too.
+Set a global keyboard shortcut and the window jumps to the front from anywhere. If you like, ⌥ plus
+the brightness, volume or keyboard-backlight keys open Displays, Sound and Keyboard here instead of
+in System Settings. That one needs Accessibility permission, and only asks when you turn it on. It
+can open at login too.
 """
 settings_alt = """
 The app’s settings window: a Record Shortcut button for opening the app, a checkbox to open panes
@@ -287,25 +290,25 @@ with ⌥ + media keys instead of System Settings, and an Open at login checkbox.
 settings_caption = "The app’s own settings, under ⌘ ,"
 opensource_title = "Open source"
 opensource_text = """
-Every line is on GitHub, so you can read exactly what the app changes on your Mac, and how. Issues
-and pull requests are welcome.
+The whole source is on GitHub, so you can read exactly what the app changes on your Mac and how.
+It’s a one-person project, so issues and pull requests are very welcome.
 """
 password_title = "Your password, only when needed"
 password_text = """
-System-wide settings like the firewall, sharing, the energy schedule or Time Machine ask for an
-administrator password, and macOS remembers it for a few minutes. Just opening a pane never asks for
-it.
+Only system-wide things ask for an administrator password: the firewall, sharing, the energy
+schedule, Time Machine, a few others. That’s macOS doing the asking, same as in System Settings, and
+it remembers the password for a few minutes. Just opening a pane never asks.
 """
-honest_title = "Honest about the rest"
+honest_title = "What it can’t do"
 honest_text = """
-macOS doesn’t let other apps change some things: privacy permissions for other apps, iCloud, Screen
-Time, Internet Accounts, Siri. There, a button opens the exact spot in System Settings. No switches
-that quietly do nothing.
+macOS doesn’t let third-party apps touch some things: privacy permissions for other apps, iCloud,
+Screen Time, Internet Accounts, Siri. For those, a button opens the exact spot in System Settings.
+You won’t find a switch in here that flips and does nothing.
 """
 welcome_title = "Nothing asked up front"
 welcome_text = """
-On first launch, a short welcome guide explains the app. Bluetooth, Location (for the Wi-Fi name)
-and Automation are all optional, and nothing is requested until you click “Allow…”.
+The first launch opens a short welcome guide, and that’s it. Bluetooth, Location (used for the Wi-Fi
+name) and Automation are all optional, and nothing is requested until you click “Allow…”.
 """
 
 # ----------------------------------------------------------------------
@@ -316,9 +319,9 @@ title = "Get Preferences Classic"
 lede = "Version {{site.version}} for macOS 15 Sequoia or later. Free, no account, no trial."
 note = """
 It comes straight from GitHub rather than the Mac App Store: an app that changes system settings
-can’t be sandboxed, and App Store apps must be. The <a href="{{site.github}}">source code</a> is
-right there too, so you can read exactly what it does. Once installed, it’s simply called
-Preferences, so typing “pref” in Spotlight opens it.
+can’t be sandboxed, and App Store apps have to be. The <a href="{{site.github}}">source</a> is right
+there too, if you want to read exactly what it does. Once installed it’s simply called Preferences,
+so typing “pref” in Spotlight opens it.
 """
 
 # ----------------------------------------------------------------------
@@ -327,10 +330,10 @@ Preferences, so typing “pref” in Spotlight opens it.
 [support]
 title = "Pay what you like"
 text = """
-Preferences Classic is free, and it stays free. I built it with a lot of help from AI models, and
-those tokens cost real money. If the app saves you some hunting around in System Settings and you’d
-like to say thanks, $5 (or whatever you like) helps cover them. If not, that’s completely fine.
-Enjoy the app.
+Preferences Classic is free and stays free. I built it with a lot of help from AI models, and those
+tokens cost real money. If the app saves you some wandering around in System Settings and you feel
+like saying thanks, $5 (or whatever you like) helps pay for the next batch. If not, no hard
+feelings. Enjoy the app.
 """
 amount1 = "$3"
 amount2 = "$5"
@@ -345,20 +348,20 @@ fine_print = "Through GitHub Sponsors. Entirely optional; the app is the same ei
 title = "Questions"
 q1 = "Is it safe?"
 a1 = """
-It changes the same settings you’d change in System Settings. It isn’t sandboxed, because it
-couldn’t change system settings otherwise, so the whole source is on <a
+It changes the same settings you’d change by hand in System Settings. It isn’t sandboxed, because a
+sandboxed app couldn’t change system settings at all, so the full source is on <a
 href="{{site.github}}">GitHub</a> for anyone to read.
 """
 q2 = "Why does it ask for my password?"
 a2 = """
 Only for system-wide settings: the firewall, sharing, the energy schedule, Time Machine and a few
-others. macOS asks for an administrator password, as it would in System Settings, and remembers it
-for a few minutes. Just opening a pane never asks.
+others. It’s macOS doing the asking, just like in System Settings, and it remembers the password for
+a few minutes. Just opening a pane never asks.
 """
 q3 = "Why isn’t it on the Mac App Store?"
 a3 = """
-App Store apps have to be sandboxed, and a sandboxed app can’t change system settings. So it’s a
-direct download from GitHub instead.
+App Store apps have to be sandboxed, and a sandboxed app can’t change system settings. So: direct
+download from GitHub.
 """
 q4 = "Which macOS versions does it run on?"
 a4 = """
@@ -367,18 +370,18 @@ everything else works without it.
 """
 q5 = "Can it change everything?"
 a5 = """
-Most things, right from its own window. Where macOS doesn’t let a third-party app make a change
-(privacy permissions for other apps, iCloud, Screen Time, Internet Accounts, Siri…), a button opens
-the exact spot in System Settings instead.
+Most things, right from its own window. Where macOS doesn’t allow it (privacy permissions for other
+apps, iCloud, Screen Time, Internet Accounts, Siri…), a button takes you to the right spot in System
+Settings instead.
 """
 q6 = "Does search send what I type anywhere?"
 a6 = """
-No. The phrasings, the language embeddings and the Apple Intelligence model all run on your Mac.
+No. The phrasings, the embeddings and the Apple Intelligence model all run on your Mac.
 """
 q7 = "Is it really free?"
 a7 = """
-Yes. No trial, no Pro version, no account. If you’d like to say thanks, there’s a <a
-href="#support">pay-what-you-like</a> link above, and it’s entirely optional.
+Yes. No trial, no Pro version, no account. If you’d like to say thanks there’s a <a
+href="#support">pay-what-you-like</a> link above, but it’s entirely optional.
 """
 
 # ----------------------------------------------------------------------
@@ -392,3 +395,4 @@ legal = """
 Preferences Classic is an independent project and is not affiliated with or endorsed by Apple Inc.
 macOS and System Settings are trademarks of Apple Inc.
 """
+

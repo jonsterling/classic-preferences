@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Preferences Classic — the System Preferences window you remember, for today’s macOS</title>
-<meta name="description" content="Preferences Classic is a free, open-source re-creation of the Mojave-era System Preferences window for macOS 15 and later. The familiar icon grid, settings that change right away, and a search that understands what you mean.">
+<title>Preferences Classic — the System Preferences window you remember, on today’s macOS</title>
+<meta name="description" content="Preferences Classic is a free, open-source re-creation of the System Preferences window from macOS Mojave, for macOS 15 and later. The icon grid is back and settings change right in the window; search understands things like “screen too yellow”.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#a9b3cf" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1428" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Preferences Classic">
-<meta property="og:description" content="The Mojave-era System Preferences window, back on today’s macOS. Free and open source.">
+<meta property="og:description" content="The System Preferences window from macOS Mojave, rebuilt for today’s macOS. Free and open source.">
 <meta property="og:image" content="images/grid.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/icon-64.png">
@@ -107,7 +107,7 @@
           <p class="hero__name">Preferences Classic</p>
         </div>
         <h1 id="hero-title" class="hero__title">The settings window you remember.</h1>
-        <p class="hero__lede">The Mojave-era System Preferences, rebuilt for today’s macOS: the familiar grid of icons, settings that change right away, and a search that knows what “screen too yellow” means.</p>
+        <p class="hero__lede">The old System Preferences, rebuilt for today’s macOS. Click an icon, change the setting, and you’re done. Search even knows what “screen too yellow” means.</p>
         <div class="hero__actions">
           <a class="button" href="https://github.com/terhechte/classic-preferences/releases/latest">
             <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.75v8.5M4.25 6.75 8 10.5l3.75-3.75M2.75 13.75h10.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -130,9 +130,9 @@
     <div class="wrap about__inner">
       <h2 id="about-title" class="about__title">Why I made this</h2>
       <div class="about__text">
-        <p>When macOS Ventura replaced System Preferences with System Settings — an iPhone-style sidebar instead of a window of icons — I gave it an honest try and kept getting lost. Things I used to reach in one click became scavenger hunts, and I lived in the search field.</p>
-        <p>I know I’m not the only one. So I rebuilt the old window on top of today’s macOS: the icon grid, the four rows, the tabs right where they used to be. Most settings change right there in the window, and where macOS won’t let another app touch something, the pane says so and opens the exact spot in System Settings — no switch that quietly does nothing.</p>
-        <p class="signature">Ben Terhechte, indie developer</p>
+        <p>When Ventura replaced System Preferences with System Settings, I figured I’d get used to it eventually. A few years in, I still haven’t. Things that used to be one click away now take a couple of guesses, and I end up typing into the search field more than I’d like.</p>
+        <p>Turns out I wasn’t the only one, so I rebuilt the old window on top of today’s macOS. Most settings change right there in the window. Where macOS won’t let another app touch something, the pane says so and opens the exact spot in System Settings for you.</p>
+        <p class="signature"></p>
       </div>
     </div>
   </section>
@@ -141,7 +141,7 @@
     <div class="wrap">
       <header class="section-head section-head--center">
         <h2 id="tour-title">Every pane where you left it</h2>
-        <p>Twenty-nine panes in the familiar four rows: personal, hardware, internet &amp; wireless, and system. Most settings change right away, from this window. Pick a pane to have a look.</p>
+        <p>All twenty-nine panes, in the same four rows as before: personal, hardware, internet &amp; wireless, system. Pick one and have a look.</p>
       </header>
     </div>
 
@@ -150,67 +150,67 @@
         <button class="pane-tab" type="button" role="tab" id="tab-general" aria-controls="tour-panel" aria-selected="true"
           data-src="images/general.png" data-dark="images/general-dark.png" data-w="1336" data-h="1044"
           data-alt="The General pane: appearance (Light, Dark, Auto), accent and highlight color, sidebar icon size, scroll bar options and default web browser."
-          data-caption="Light, Dark or Auto, accent and highlight colors, scroll bars, default browser and window restore.">
+          data-caption="Light, Dark or Auto; accent colors; scroll bars; your default browser; and the usual odds and ends.">
           <img src="images/pane-icons/general.png" width="48" height="48" alt=""><span>General</span>
         </button>
         <button class="pane-tab" type="button" role="tab" id="tab-dock" aria-controls="tour-panel" aria-selected="false" tabindex="-1"
           data-src="images/dock.png" data-dark="images/dock-dark.png" data-w="1336" data-h="906"
           data-alt="The Dock &amp; Menu Bar pane: Dock size and magnification, position on screen, minimize effect, title bar double-click, and auto-hide options for the Dock and menu bar."
-          data-caption="Every Dock option, what a double-click on a title bar does, and hiding the menu bar.">
+          data-caption="The Dock itself (size, magnification, position, minimize effect), plus what a double-click on a window’s title bar should do, and auto-hiding the Dock or the menu bar.">
           <img src="images/pane-icons/dock.png" width="48" height="48" alt=""><span>Dock &amp; Menu Bar</span>
         </button>
         <button class="pane-tab" type="button" role="tab" id="tab-desktop" aria-controls="tour-panel" aria-selected="false" tabindex="-1"
           data-src="images/desktop.png" data-w="1336" data-h="1156"
           data-alt="The Desktop &amp; Screen Saver pane with a preview of the current wallpaper and a chooser of colorful wallpapers."
-          data-caption="A wallpaper per display, your own picture folders, and the screen saver with its timer and clock.">
+          data-caption="A different wallpaper per display if you want it, your own picture folders, and the screen saver with its timer and clock.">
           <img src="images/pane-icons/desktop.png" width="48" height="48" alt=""><span>Desktop &amp; Screen Saver</span>
         </button>
         <button class="pane-tab" type="button" role="tab" id="tab-displays" aria-controls="tour-panel" aria-selected="false" tabindex="-1"
           data-src="images/displays.png" data-w="1336" data-h="610"
           data-alt="The Displays pane with Display, Night Shift and Arrangement tabs: display picker, resolution (default or scaled) and refresh rate."
-          data-caption="Resolution and scaled modes, refresh rate, brightness, Night Shift and mirroring.">
+          data-caption="Resolution, refresh rate, brightness, Night Shift, mirroring.">
           <img src="images/pane-icons/displays.png" width="48" height="48" alt=""><span>Displays</span>
         </button>
         <button class="pane-tab" type="button" role="tab" id="tab-sound" aria-controls="tour-panel" aria-selected="false" tabindex="-1"
           data-src="images/sound.png" data-w="1336" data-h="1034"
           data-alt="The Sound pane with Sound Effects, Output and Input tabs, a list of alert sounds and the alert volume slider."
-          data-caption="Alert sounds, output and input devices, balance, volume feedback and the startup chime.">
+          data-caption="Alert sounds and their volume, input and output devices, balance. And the startup chime.">
           <img src="images/pane-icons/sound.png" width="48" height="48" alt=""><span>Sound</span>
         </button>
         <button class="pane-tab" type="button" role="tab" id="tab-keyboard" aria-controls="tour-panel" aria-selected="false" tabindex="-1"
           data-src="images/keyboard.png" data-w="1336" data-h="886"
           data-alt="The Keyboard pane with Keyboard, Text, Shortcuts and Input Sources tabs: key repeat and delay sliders and function key options."
-          data-caption="Key repeat and delay, the fn and Globe keys, text substitutions, shortcuts and input sources.">
+          data-caption="Key repeat, the fn and Globe keys, text replacements, app shortcuts, input sources.">
           <img src="images/pane-icons/keyboard.png" width="48" height="48" alt=""><span>Keyboard</span>
         </button>
         <button class="pane-tab" type="button" role="tab" id="tab-trackpad" aria-controls="tour-panel" aria-selected="false" tabindex="-1"
           data-src="images/trackpad.png" data-w="1336" data-h="862"
           data-alt="The Trackpad pane with Point &amp; Click, Scroll &amp; Zoom and More Gestures tabs."
-          data-caption="Tap to click, click pressure, Force Click, secondary click, and scroll and zoom gestures.">
+          data-caption="Tap to click, click pressure, Force Click, and the scroll and zoom gestures.">
           <img src="images/pane-icons/trackpad.png" width="48" height="48" alt=""><span>Trackpad</span>
         </button>
         <button class="pane-tab" type="button" role="tab" id="tab-mouse" aria-controls="tour-panel" aria-selected="false" tabindex="-1"
           data-src="images/mouse.png" data-w="1336" data-h="676"
           data-alt="The Mouse pane: tracking speed, scrolling speed, double-click speed, natural scrolling and secondary click."
-          data-caption="Tracking and scrolling speed, double-click speed, natural scrolling and secondary click.">
+          data-caption="Tracking and scrolling speed, double-click speed, natural scrolling, secondary click.">
           <img src="images/pane-icons/mouse.png" width="48" height="48" alt=""><span>Mouse</span>
         </button>
         <button class="pane-tab" type="button" role="tab" id="tab-energy" aria-controls="tour-panel" aria-selected="false" tabindex="-1"
           data-src="images/energy.png" data-w="1336" data-h="834"
           data-alt="The Energy Saver pane with display sleep, sleep prevention and Power Nap options."
-          data-caption="Display sleep, keeping your Mac awake, Power Nap, Low Power Mode and a startup and sleep schedule.">
+          data-caption="Display sleep, Power Nap, Low Power Mode, a sleep schedule. And a way to keep the Mac awake when you need it to stay awake.">
           <img src="images/pane-icons/energy.png" width="48" height="48" alt=""><span>Energy Saver</span>
         </button>
         <button class="pane-tab" type="button" role="tab" id="tab-missioncontrol" aria-controls="tour-panel" aria-selected="false" tabindex="-1"
           data-src="images/missioncontrol.png" data-w="1336" data-h="720"
           data-alt="The Mission Control pane: Spaces options, grouping windows by application, Stage Manager and a Hot Corners button."
-          data-caption="Spaces, grouping windows by app, Stage Manager and Hot Corners.">
+          data-caption="Spaces, Hot Corners, Stage Manager, and whether windows group by app.">
           <img src="images/pane-icons/missioncontrol.png" width="48" height="48" alt=""><span>Mission Control</span>
         </button>
         <button class="pane-tab" type="button" role="tab" id="tab-datetime" aria-controls="tour-panel" aria-selected="false" tabindex="-1"
           data-src="images/datetime.png" data-w="1336" data-h="1028"
           data-alt="The Date &amp; Time pane with Date &amp; Time, Time Zone and Clock tabs: a live clock, the date, and the network time server."
-          data-caption="A live clock, network time, time zone and the menu bar clock format.">
+          data-caption="A live clock, network time, the time zone, and how the menu bar clock is formatted.">
           <img src="images/pane-icons/datetime.png" width="48" height="48" alt=""><span>Date &amp; Time</span>
         </button>
       </div>
@@ -219,7 +219,7 @@
 
     <div class="wrap">
       <div class="tour__panel" id="tour-panel" role="tabpanel" aria-labelledby="tab-general" tabindex="0">
-        <p class="tour__caption" aria-live="polite"><strong class="tour__pane">General</strong> <span class="tour__text">Light, Dark or Auto, accent and highlight colors, scroll bars, default browser and window restore.</span></p>
+        <p class="tour__caption" aria-live="polite"><strong class="tour__pane">General</strong> <span class="tour__text">Light, Dark or Auto; accent colors; scroll bars; your default browser; and the usual odds and ends.</span></p>
         <div class="tour__stage">
           <picture>
             <source class="tour__source" media="(prefers-color-scheme: dark)" srcset="images/general-dark.png">
@@ -234,7 +234,7 @@
     <div class="wrap search__inner">
       <div class="search__copy">
         <h2 id="search-title">Search that knows what you mean</h2>
-        <p class="search__lede">Type it the way you’d say it. Search finds the individual setting, not just the pane, opens it at the right tab and points at the control.</p>
+        <p class="search__lede">Type it the way you’d say it. Search finds the individual setting, not just its pane, opens the right tab and points at the control.</p>
 
         <ul class="queries" aria-label="Example searches">
           <li>
@@ -250,7 +250,7 @@
             <button class="query" type="button" aria-pressed="false" aria-controls="search-shot"
               data-src="images/search_monitor.png" data-w="1336" data-h="942"
               data-alt="Searching for “monitor”: the results list Displays first, then Output device in Sound, Turn display off after in Energy Saver, and resolution, refresh rate and arrangement settings in Displays."
-              data-caption="“monitor” finds Displays, and the settings that have to do with your screen.">
+              data-caption="“monitor” finds Displays, plus the screen-related settings scattered across other panes.">
               <span class="query__field"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="6.6" cy="6.6" r="4.9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2 14.2 14.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>monitor</span>
               <span class="query__result">Displays</span>
             </button>
@@ -279,11 +279,11 @@
       <dl class="search__how">
         <div>
           <dt>Many ways to say it</dt>
-          <dd>377 settings, each with around twenty other phrasings, plus on-device language embeddings for the wordings nobody wrote down. Half-typed words and typos are fine.</dd>
+          <dd>377 settings, each with around twenty phrasings, plus on-device language embeddings for the wordings nobody wrote down. Typos and half-typed words are fine too.</dd>
         </div>
         <div>
           <dt>Ask, on macOS 26</dt>
-          <dd>With Apple Intelligence turned on, an “Ask” row hands full questions like “how do I stop my Mac from sleeping when I close the lid” to the on-device model, which picks the right setting.</dd>
+          <dd>With Apple Intelligence on, an “Ask” row at the end of the results takes whole questions, like “how do I stop my Mac from sleeping when I close the lid”, and hands them to the on-device model, which picks the setting.</dd>
         </div>
         <div>
           <dt>Stays on your Mac</dt>
@@ -300,16 +300,16 @@
           <source media="(prefers-color-scheme: dark)" srcset="images/bookmarks-dark.png">
           <img class="window" src="images/bookmarks.png" width="668" height="522" loading="lazy" alt="The General pane with the Bookmarks popover open under the bookmark button in the toolbar. It lists Night Shift, Default Web Browser, Output, Automatically Hide and Show the Dock, and Close Windows When Quitting an App, each with its pane icon. In the pane behind it, Default web browser and Close windows when quitting an app have a small orange dot.">
         </picture>
-        <figcaption class="bookmarks__caption">The bookmark button in the toolbar. In the pane, bookmarked settings have an orange dot.</figcaption>
+        <figcaption class="bookmarks__caption">The bookmark button in the toolbar. Bookmarked settings get an orange dot in the pane.</figcaption>
       </figure>
 
       <div class="bookmarks__copy">
         <h2 id="bookmarks-title">Bookmark what you use most</h2>
-        <p class="bookmarks__lede">Some settings you change every week: Night Shift, the sound output, hiding the Dock. Right-click (or Control-click) any of them and choose “Add to Bookmarks”.</p>
+        <p class="bookmarks__lede">There are a few settings you end up touching every week: Night Shift, the sound output, hiding the Dock. Right-click (or Control-click) one and choose “Add to Bookmarks”.</p>
         <dl class="bookmarks__list">
           <div>
             <dt>One click from the toolbar</dt>
-            <dd>The bookmark button lists them all. Pick one and its pane opens at the right tab, with the setting highlighted.</dd>
+            <dd>They all live under the bookmark button in the toolbar. Pick one and its pane opens at the right tab, with the setting highlighted.</dd>
           </div>
           <div>
             <dt>Easy to spot</dt>
@@ -332,14 +332,14 @@
     <div class="wrap">
       <header class="section-head section-head--split">
         <h2 id="more-title">A few more things</h2>
-        <p>Some of these the old System Preferences never had. The rest is about being straight with you.</p>
+        <p>Some of this the old System Preferences never had. The rest is me being upfront about what the app can and can’t do.</p>
       </header>
 
       <div class="shortcuts">
         <div class="feature">
           <img class="feature__icon" src="images/pane-icons/keyboard.png" width="40" height="40" alt="" loading="lazy">
           <h3>A shortcut to get here</h3>
-          <p>Set a global keyboard shortcut and the window comes to the front from any app. If you like, ⌥ + the brightness, volume or keyboard-light keys open Displays, Sound and Keyboard here instead of in System Settings. That one needs Accessibility permission, asked for only when you turn it on. It can open at login, too.</p>
+          <p>Set a global keyboard shortcut and the window jumps to the front from anywhere. If you like, ⌥ plus the brightness, volume or keyboard-backlight keys open Displays, Sound and Keyboard here instead of in System Settings. That one needs Accessibility permission, and only asks when you turn it on. It can open at login too.</p>
         </div>
         <figure class="shortcuts__figure">
           <img class="window window--flat" src="images/settings.png" width="522" height="178" loading="lazy" alt="The app’s settings window: a Record Shortcut button for opening the app, a checkbox to open panes with ⌥ + media keys instead of System Settings, and an Open at login checkbox.">
@@ -351,22 +351,22 @@
         <div class="feature">
           <img class="feature__icon" src="images/pane-icons/opensource.png" width="40" height="40" alt="" loading="lazy">
           <h3>Open source</h3>
-          <p>Every line is on GitHub, so you can read exactly what the app changes on your Mac, and how. Issues and pull requests are welcome.</p>
+          <p>The whole source is on GitHub, so you can read exactly what the app changes on your Mac and how. It’s a one-person project, so issues and pull requests are very welcome.</p>
         </div>
         <div class="feature">
           <img class="feature__icon" src="images/pane-icons/security.png" width="40" height="40" alt="" loading="lazy">
           <h3>Your password, only when needed</h3>
-          <p>System-wide settings like the firewall, sharing, the energy schedule or Time Machine ask for an administrator password, and macOS remembers it for a few minutes. Just opening a pane never asks for it.</p>
+          <p>Only system-wide things ask for an administrator password: the firewall, sharing, the energy schedule, Time Machine, a few others. That’s macOS doing the asking, same as in System Settings, and it remembers the password for a few minutes. Just opening a pane never asks.</p>
         </div>
         <div class="feature">
           <img class="feature__icon" src="images/pane-icons/screentime.png" width="40" height="40" alt="" loading="lazy">
-          <h3>Honest about the rest</h3>
-          <p>macOS doesn’t let other apps change some things: privacy permissions for other apps, iCloud, Screen Time, Internet Accounts, Siri. There, a button opens the exact spot in System Settings. No switches that quietly do nothing.</p>
+          <h3>What it can’t do</h3>
+          <p>macOS doesn’t let third-party apps touch some things: privacy permissions for other apps, iCloud, Screen Time, Internet Accounts, Siri. For those, a button opens the exact spot in System Settings. You won’t find a switch in here that flips and does nothing.</p>
         </div>
         <div class="feature">
           <img class="feature__icon" src="images/icon-128.png" width="40" height="40" alt="" loading="lazy">
           <h3>Nothing asked up front</h3>
-          <p>On first launch, a short welcome guide explains the app. Bluetooth, Location (for the Wi-Fi name) and Automation are all optional, and nothing is requested until you click “Allow…”.</p>
+          <p>The first launch opens a short welcome guide, and that’s it. Bluetooth, Location (used for the Wi-Fi name) and Automation are all optional, and nothing is requested until you click “Allow…”.</p>
         </div>
       </div>
     </div>
@@ -420,7 +420,7 @@
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.75v8.5M4.25 6.75 8 10.5l3.75-3.75M2.75 13.75h10.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Download for Mac
       </a>
-      <p class="download__note">It comes straight from GitHub rather than the Mac App Store: an app that changes system settings can’t be sandboxed, and App Store apps must be. The <a href="https://github.com/terhechte/classic-preferences">source code</a> is right there too, so you can read exactly what it does. Once installed, it’s simply called Preferences, so typing “pref” in Spotlight opens it.</p>
+      <p class="download__note">It comes straight from GitHub rather than the Mac App Store: an app that changes system settings can’t be sandboxed, and App Store apps have to be. The <a href="https://github.com/terhechte/classic-preferences">source</a> is right there too, if you want to read exactly what it does. Once installed it’s simply called Preferences, so typing “pref” in Spotlight opens it.</p>
     </div>
   </section>
 
@@ -428,7 +428,7 @@
     <div class="wrap support__inner">
       <h2 id="support-title">Pay what you like</h2>
       <div class="support__text">
-        <p>Preferences Classic is free, and it stays free. I built it with a lot of help from AI models, and those tokens cost real money. If the app saves you some hunting around in System Settings and you’d like to say thanks, $5 (or whatever you like) helps cover them. If not, that’s completely fine. Enjoy the app.</p>
+        <p>Preferences Classic is free and stays free. I built it with a lot of help from AI models, and those tokens cost real money. If the app saves you some wandering around in System Settings and you feel like saying thanks, $5 (or whatever you like) helps pay for the next batch. If not, no hard feelings. Enjoy the app.</p>
         <p class="amounts">
           <a href="https://github.com/sponsors/terhechte">$3</a>
           <a href="https://github.com/sponsors/terhechte">$5</a>
@@ -446,15 +446,15 @@
       <div class="faq__list">
         <details>
           <summary>Is it safe?</summary>
-          <p>It changes the same settings you’d change in System Settings. It isn’t sandboxed, because it couldn’t change system settings otherwise, so the whole source is on <a href="https://github.com/terhechte/classic-preferences">GitHub</a> for anyone to read.</p>
+          <p>It changes the same settings you’d change by hand in System Settings. It isn’t sandboxed, because a sandboxed app couldn’t change system settings at all, so the full source is on <a href="https://github.com/terhechte/classic-preferences">GitHub</a> for anyone to read.</p>
         </details>
         <details>
           <summary>Why does it ask for my password?</summary>
-          <p>Only for system-wide settings: the firewall, sharing, the energy schedule, Time Machine and a few others. macOS asks for an administrator password, as it would in System Settings, and remembers it for a few minutes. Just opening a pane never asks.</p>
+          <p>Only for system-wide settings: the firewall, sharing, the energy schedule, Time Machine and a few others. It’s macOS doing the asking, just like in System Settings, and it remembers the password for a few minutes. Just opening a pane never asks.</p>
         </details>
         <details>
           <summary>Why isn’t it on the Mac App Store?</summary>
-          <p>App Store apps have to be sandboxed, and a sandboxed app can’t change system settings. So it’s a direct download from GitHub instead.</p>
+          <p>App Store apps have to be sandboxed, and a sandboxed app can’t change system settings. So: direct download from GitHub.</p>
         </details>
         <details>
           <summary>Which macOS versions does it run on?</summary>
@@ -462,15 +462,15 @@
         </details>
         <details>
           <summary>Can it change everything?</summary>
-          <p>Most things, right from its own window. Where macOS doesn’t let a third-party app make a change (privacy permissions for other apps, iCloud, Screen Time, Internet Accounts, Siri…), a button opens the exact spot in System Settings instead.</p>
+          <p>Most things, right from its own window. Where macOS doesn’t allow it (privacy permissions for other apps, iCloud, Screen Time, Internet Accounts, Siri…), a button takes you to the right spot in System Settings instead.</p>
         </details>
         <details>
           <summary>Does search send what I type anywhere?</summary>
-          <p>No. The phrasings, the language embeddings and the Apple Intelligence model all run on your Mac.</p>
+          <p>No. The phrasings, the embeddings and the Apple Intelligence model all run on your Mac.</p>
         </details>
         <details>
           <summary>Is it really free?</summary>
-          <p>Yes. No trial, no Pro version, no account. If you’d like to say thanks, there’s a <a href="#support">pay-what-you-like</a> link above, and it’s entirely optional.</p>
+          <p>Yes. No trial, no Pro version, no account. If you’d like to say thanks there’s a <a href="#support">pay-what-you-like</a> link above, but it’s entirely optional.</p>
         </details>
       </div>
     </div>
