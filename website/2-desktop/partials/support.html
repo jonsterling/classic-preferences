@@ -1,0 +1,35 @@
+<section class="support" id="support" aria-labelledby="support-title">
+    <div class="wrap support__inner">
+      <h2 id="support-title">{{support.title}}</h2>
+      <div class="support__text">
+        <p>{{support.text}}</p>
+        <ul class="ways" aria-label="{{support.options_label|attr}}">
+          <li><a class="way" href="{{site.kofi}}">
+            <img class="way__icon" src="{{page.root}}images/support/ko-fi.png" width="32" height="32" alt="">
+            <strong class="way__name">{{support.kofi_name}}</strong>
+            <span class="way__note">{{support.kofi_note}}</span>
+            <span class="way__action">{{support.kofi_label}}</span>
+          </a></li>
+          <li><a class="way" href="{{site.paypal}}">
+            <img class="way__icon" src="{{page.root}}images/support/paypal.png" width="32" height="32" alt="">
+            <strong class="way__name">{{support.paypal_name}}</strong>
+            <span class="way__note">{{support.paypal_note}}</span>
+            <span class="way__action">{{support.paypal_label}}</span>
+          </a></li>
+          <li><a class="way" href="{{site.gumroad}}">
+            <img class="way__icon" src="{{page.root}}images/support/gumroad.png" width="32" height="32" alt="">
+            <strong class="way__name">{{support.gumroad_name}}</strong>
+            <span class="way__note">{{support.gumroad_note}}</span>
+            <span class="way__action">{{support.gumroad_label}}</span>
+          </a></li>
+          <li><a class="way" href="{{site.github_sponsors}}">
+            <img class="way__icon way__icon--github" src="{{page.root}}images/support/github.png" width="32" height="32" alt="">
+            <strong class="way__name">{{support.github_name}}</strong>
+            <span class="way__note">{{support.github_note}}</span>
+            <span class="way__action">{{support.github_label}}</span>
+          </a></li>
+        </ul>
+        <p class="support__fine">{{support.fine_print}}</p>
+      </div>
+    </div>
+  </section>

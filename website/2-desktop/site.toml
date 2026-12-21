@@ -2,12 +2,22 @@
 
 version = "1.0"
 github = "https://github.com/terhechte/classic-preferences"
+# The releases page ("All versions and release notes" on the download page)
 download = "https://github.com/terhechte/classic-preferences/releases/latest"
-donate = "https://github.com/sponsors/terhechte"
+# The file the download page starts. GitHub always serves the newest release's file with this name,
+# so upload the disk image under exactly this name with every release.
+download_file = "https://github.com/terhechte/classic-preferences/releases/latest/download/Preferences.dmg"
+
+# Where "Pay what you like" sends people. Put your own pages in place of REPLACE-ME;
+# build.py reminds you while any are left.
+kofi = "https://ko-fi.com/REPLACE-ME"
+paypal = "https://paypal.me/REPLACE-ME"
+gumroad = "https://REPLACE-ME.gumroad.com/l/REPLACE-ME"
+github_sponsors = "https://github.com/sponsors/terhechte"
 
 # This language becomes index.html (from text/en.toml). Every other text/<lang>.toml becomes <lang>/index.html.
 default_language = "en"
 
 # Where the site will live, e.g. "https://example.com". Once set, link previews and the language links for
 # search engines use full URLs, which they prefer. Leave it empty until you know the address.
-base_url = ""
+base_url = "https://ben.terhech.de/classic"

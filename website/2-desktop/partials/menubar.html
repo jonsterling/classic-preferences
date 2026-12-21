@@ -1,0 +1,32 @@
+<header class="menubar">
+  <nav class="menubar__inner" aria-label="{{nav.label|attr}}">
+    <details class="appmenu">
+      <summary class="menubar__item appmenu__title">
+        <img src="{{page.root}}images/icon-32.png" width="16" height="16" alt="">
+        <span class="appmenu__name">{{common.app_name}}</span>
+      </summary>
+      <ul class="appmenu__menu">
+        <li><a href="{{page.home}}#about">{{nav.about}}</a></li>
+        <li class="appmenu__sep" role="separator"></li>
+        <li><a href="{{page.home}}download/">{{nav.download_version}}</a></li>
+        <li><a href="{{site.github}}">{{nav.view_source}}</a></li>
+        <li class="appmenu__sep" role="separator"></li>
+        <li><a href="{{page.home}}#support">{{nav.pay}}</a></li>
+        <li><a href="{{page.home}}#faq">{{nav.questions}}</a></li>
+      </ul>
+    </details>
+    <ul class="menubar__menus">
+      <li><a class="menubar__item" href="{{page.home}}#features">{{nav.features}}</a></li>
+      <li><a class="menubar__item" href="{{page.home}}#search">{{nav.search}}</a></li>
+      <li><a class="menubar__item" href="{{page.home}}#download">{{nav.download}}</a></li>
+      <li><a class="menubar__item" href="{{site.github}}">{{nav.source}}</a></li>
+      <li><a class="menubar__item" href="{{page.home}}#support">{{nav.support}}</a></li>
+    </ul>
+    <div class="menubar__status">
+      <a class="menubar__item menubar__spotlight" href="{{page.home}}#search" aria-label="{{nav.spotlight_label|attr}}">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="6.6" cy="6.6" r="4.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.2 10.2 14.2 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </a>{{page.menubar_languages}}
+      <span class="menubar__clock" aria-hidden="true"></span>
+    </div>
+  </nav>
+</header>

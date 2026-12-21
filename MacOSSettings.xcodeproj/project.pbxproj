@@ -129,6 +129,7 @@
 		AEDCA7E91E154977734691AB /* DisplayArrangementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayArrangementTests.swift; sourceTree = "<group>"; };
 		B9F9611436336AA7133C7778 /* SearchCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchCatalog.swift; sourceTree = "<group>"; };
 		BA196D72599A3F56E035084E /* InternetAccountsPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InternetAccountsPane.swift; sourceTree = "<group>"; };
+		BA9DBED6B57AA91DCBC8E61A /* MacOSSettings.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MacOSSettings.entitlements; sourceTree = "<group>"; };
 		BFD62094739DFAF1F0DF333B /* StartupDiskPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartupDiskPane.swift; sourceTree = "<group>"; };
 		C40FE8C92335CCF57CFAD6D5 /* Shell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shell.swift; sourceTree = "<group>"; };
 		D30DB1ACB648164DEFE4B0FA /* SoundPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPane.swift; sourceTree = "<group>"; };
@@ -204,6 +205,7 @@
 			isa = PBXGroup;
 			children = (
 				7B1ED405477FD64F171BC423 /* Info.plist */,
+				BA9DBED6B57AA91DCBC8E61A /* MacOSSettings.entitlements */,
 				F287924779B32DB058D25187 /* App */,
 				A167269818F01948042C2644 /* Core */,
 				C51EB8E5645BDEC2CECB087D /* Panes */,
@@ -534,9 +536,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = icon;
+				CODE_SIGN_ENTITLEMENTS = MacOSSettings/MacOSSettings.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -545,6 +549,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MARKETING_VERSION = 1.0;
 				OTHER_LDFLAGS = "-weak_framework FoundationModels";
 				PRODUCT_BUNDLE_IDENTIFIER = com.terhechte.MacOSSettings;
 				PRODUCT_MODULE_NAME = MacOSSettings;
@@ -651,17 +656,20 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = icon;
+				CODE_SIGN_ENTITLEMENTS = MacOSSettings/MacOSSettings.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = NO;
-				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MacOSSettings/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MARKETING_VERSION = 1.0;
 				OTHER_LDFLAGS = "-weak_framework FoundationModels";
 				PRODUCT_BUNDLE_IDENTIFIER = com.terhechte.MacOSSettings;
 				PRODUCT_MODULE_NAME = MacOSSettings;

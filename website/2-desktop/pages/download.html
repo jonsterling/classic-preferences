@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{page.lang}}" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{download_page.title}}</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#5b5a8e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1428" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="{{page.root}}images/icon-64.png">
+<link rel="apple-touch-icon" href="{{page.root}}images/icon-256.png">
+<link rel="stylesheet" href="{{page.root}}style.css">{{page.alternates}}
+<noscript><meta http-equiv="refresh" content="3;url={{site.download_file|attr}}"></noscript>
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+<a class="skip" href="#main">{{nav.skip}}</a>
+
+{{> menubar}}
+
+<main id="main">
+
+  <section class="download download--page" aria-labelledby="download-title">
+    <div class="wrap download__inner">
+      <img class="download__icon" src="{{page.root}}images/icon-256.png" width="80" height="80" alt="">
+      <h1 id="download-title" class="download__title">{{download_page.heading}}</h1>
+      <p class="download__lede" data-download="{{site.download_file|attr}}" data-started="{{download_page.started|attr}}" aria-live="polite">{{download_page.starting}}</p>
+      <p class="download__fallback">{{download_page.fallback}}</p>
+      <p class="download__note">{{download_page.details}} <a href="{{site.download}}">{{download_page.all_versions}}</a></p>
+    </div>
+  </section>
+
+  {{> support}}
+
+</main>
+
+{{> footer}}
+
+<script src="{{page.root}}script.js" defer></script>
+</body>
+</html>

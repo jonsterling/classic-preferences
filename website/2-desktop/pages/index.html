@@ -21,38 +21,7 @@
 <body>
 <a class="skip" href="#main">{{nav.skip}}</a>
 
-<header class="menubar">
-  <nav class="menubar__inner" aria-label="{{nav.label|attr}}">
-    <details class="appmenu">
-      <summary class="menubar__item appmenu__title">
-        <img src="{{page.root}}images/icon-32.png" width="16" height="16" alt="">
-        <span class="appmenu__name">{{common.app_name}}</span>
-      </summary>
-      <ul class="appmenu__menu">
-        <li><a href="#about">{{nav.about}}</a></li>
-        <li class="appmenu__sep" role="separator"></li>
-        <li><a href="{{site.download}}">{{nav.download_version}}</a></li>
-        <li><a href="{{site.github}}">{{nav.view_source}}</a></li>
-        <li class="appmenu__sep" role="separator"></li>
-        <li><a href="#support">{{nav.pay}}</a></li>
-        <li><a href="#faq">{{nav.questions}}</a></li>
-      </ul>
-    </details>
-    <ul class="menubar__menus">
-      <li><a class="menubar__item" href="#features">{{nav.features}}</a></li>
-      <li><a class="menubar__item" href="#search">{{nav.search}}</a></li>
-      <li><a class="menubar__item" href="#download">{{nav.download}}</a></li>
-      <li><a class="menubar__item" href="{{site.github}}">{{nav.source}}</a></li>
-      <li><a class="menubar__item" href="#support">{{nav.support}}</a></li>
-    </ul>
-    <div class="menubar__status">
-      <a class="menubar__item menubar__spotlight" href="#search" aria-label="{{nav.spotlight_label|attr}}">
-        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="6.6" cy="6.6" r="4.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.2 10.2 14.2 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </a>{{page.menubar_languages}}
-      <span class="menubar__clock" aria-hidden="true"></span>
-    </div>
-  </nav>
-</header>
+{{> menubar}}
 
 <main id="main">
 
@@ -108,7 +77,7 @@
         <h1 id="hero-title" class="hero__title">{{hero.title}}</h1>
         <p class="hero__lede">{{hero.lede}}</p>
         <div class="hero__actions">
-          <a class="button" href="{{site.download}}">
+          <a class="button" href="{{page.home}}download/">
             <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.75v8.5M4.25 6.75 8 10.5l3.75-3.75M2.75 13.75h10.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
             {{common.download_button}}
           </a>
@@ -372,50 +341,12 @@
   </section>
 
   <section class="download" id="download" aria-labelledby="download-title">
-<!--LAND2-->
-<svg class="land land--dusk" viewBox="0 90 1440 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-<defs>
-<linearGradient id="d-g-mtn-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--mtn-far-1)"/><stop offset="1" style="stop-color:var(--mtn-far-2)"/></linearGradient>
-<linearGradient id="d-g-mtn-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--mtn-near-1)"/><stop offset="1" style="stop-color:var(--mtn-near-2)"/></linearGradient>
-<linearGradient id="d-g-haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--haze);stop-opacity:0"/><stop offset=".55" style="stop-color:var(--haze);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--haze);stop-opacity:0"/></linearGradient>
-<linearGradient id="d-g-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--far-lit-1)"/><stop offset="1" style="stop-color:var(--far-lit-2)"/></linearGradient>
-<linearGradient id="d-g-far-sh" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" style="stop-color:var(--far-sh-1)"/><stop offset="1" style="stop-color:var(--far-sh-2)"/></linearGradient>
-<linearGradient id="d-g-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--mid-lit-1)"/><stop offset="1" style="stop-color:var(--mid-lit-2)"/></linearGradient>
-<linearGradient id="d-g-mid-sh" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" style="stop-color:var(--mid-sh-1)"/><stop offset="1" style="stop-color:var(--mid-sh-2)"/></linearGradient>
-<linearGradient id="d-g-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--near-lit-1)"/><stop offset="0.55" style="stop-color:var(--near-lit-2)"/><stop offset="1" style="stop-color:var(--near-lit-3)"/></linearGradient>
-<linearGradient id="d-g-near-sh" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" style="stop-color:var(--near-sh-1)"/><stop offset="1" style="stop-color:var(--near-sh-2)"/></linearGradient>
-<radialGradient id="d-g-glow"><stop offset="0" style="stop-color:var(--glow);stop-opacity:var(--glow-opacity)"/><stop offset="1" style="stop-color:var(--glow);stop-opacity:0"/></radialGradient>
-<clipPath id="d-c-near"><path d="M0,452 C90,432 190,394 290,372 C330,363 358,358 380,358 C420,359 462,374 512,394 C584,422 640,436 704,432 C800,424 884,376 984,348 C1012,340 1034,336 1052,337 C1092,340 1132,360 1182,388 C1230,412 1262,428 1300,430 C1350,432 1400,416 1440,404 L1440,560 L0,560 Z"/></clipPath>
-<clipPath id="d-c-mid"><path d="M0,318 C60,312 130,302 200,300 C240,299 280,306 330,318 C410,338 470,346 530,338 C600,328 660,292 720,282 C760,276 800,286 850,302 C930,326 990,334 1060,326 C1130,318 1190,298 1240,296 C1290,294 1340,306 1390,316 C1410,320 1430,322 1440,322 L1440,560 L0,560 Z"/></clipPath>
-</defs>
-<g transform="matrix(-1 0 0 1 1440 0)">
-<path d="M0,190 C30,186 52,176 80,172 C104,169 118,160 140,156 C160,152 172,158 190,155 C214,151 232,136 262,131 C284,127 298,138 318,140 C344,143 360,150 392,150 C420,150 440,140 470,141 C500,142 520,156 556,160 C600,165 640,150 690,146 C730,143 760,128 800,120 C830,115 850,124 880,130 C920,138 950,132 990,128 C1030,124 1060,108 1100,104 C1130,101 1150,112 1180,118 C1220,126 1250,140 1300,142 C1350,144 1400,150 1440,152 L1440,300 L0,300 Z" fill="url(#d-g-mtn-far)"/>
-<path d="M0,222 C60,214 110,206 160,204 C200,203 222,192 250,190 L300,189 C318,189 330,198 352,204 C400,214 470,212 520,206 C560,201 600,196 640,198 C700,201 740,214 800,216 C860,218 900,206 960,200 C990,197 1012,186 1040,184 L1110,183 C1130,184 1142,196 1170,202 C1230,212 1320,216 1440,212 L1440,300 L0,300 Z" fill="url(#d-g-mtn-near)"/>
-<rect x="0" y="150" width="1440" height="120" fill="url(#d-g-haze)"/>
-<path d="M0,252 C30,249 60,246 90,246 C130,246 170,254 220,262 C300,272 380,244 470,236 C510,233 550,240 600,250 C680,264 780,246 860,240 C900,237 940,244 990,254 C1080,270 1200,238 1290,232 C1340,229 1390,236 1440,244 L1440,560 L0,560 Z" fill="url(#d-g-far)"/>
-<path d="M90,246 C130,246 170,254 220,262 C200,280 190,300 186,330 L140,330 C128,296 112,266 90,246 Z" fill="url(#d-g-far-sh)"/>
-<path d="M470,236 C510,233 550,240 600,250 C640,258 662,262 690,262 C676,286 668,306 664,330 L560,330 C538,292 506,258 470,236 Z" fill="url(#d-g-far-sh)"/>
-<path d="M860,240 C900,237 940,244 990,254 C1020,260 1040,264 1060,264 C1048,290 1040,310 1036,330 L944,330 C924,292 894,260 860,240 Z" fill="url(#d-g-far-sh)"/>
-<path d="M1290,232 C1340,229 1390,236 1440,244 L1440,330 L1380,330 C1356,290 1326,254 1290,232 Z" fill="url(#d-g-far-sh)"/>
-<path d="M0,318 C60,312 130,302 200,300 C240,299 280,306 330,318 C410,338 470,346 530,338 C600,328 660,292 720,282 C760,276 800,286 850,302 C930,326 990,334 1060,326 C1130,318 1190,298 1240,296 C1290,294 1340,306 1390,316 C1410,320 1430,322 1440,322 L1440,560 L0,560 Z" fill="url(#d-g-mid)"/>
-<g clip-path="url(#d-c-mid)"><ellipse cx="80" cy="330" rx="170" ry="46" fill="url(#d-g-glow)"/><ellipse cx="540" cy="318" rx="150" ry="44" fill="url(#d-g-glow)"/><ellipse cx="1170" cy="318" rx="190" ry="46" fill="url(#d-g-glow)"/></g>
-<path d="M200,300 C240,299 280,306 330,318 C410,338 470,346 530,338 C518,372 510,410 506,460 L344,460 C320,420 300,388 268,356 C244,334 222,314 200,300 Z" fill="url(#d-g-mid-sh)"/>
-<path d="M720,282 C760,276 800,286 850,302 C930,326 990,334 1060,326 C1050,360 1044,400 1042,460 L878,460 C856,416 834,380 800,348 C770,320 744,298 720,282 Z" fill="url(#d-g-mid-sh)"/>
-<path d="M1240,296 C1290,294 1340,306 1390,316 C1410,320 1430,322 1440,322 L1440,460 L1384,460 C1364,420 1340,382 1306,350 C1282,328 1262,308 1240,296 Z" fill="url(#d-g-mid-sh)"/>
-<g class="rim rim-mid"><path d="M200,300 C222,314 244,334 268,356 C300,388 320,420 344,460"/><path d="M720,282 C744,298 770,320 800,348 C834,380 856,416 878,460"/><path d="M1240,296 C1262,308 1282,328 1306,350 C1340,382 1364,420 1384,460"/></g>
-<path d="M0,452 C90,432 190,394 290,372 C330,363 358,358 380,358 C420,359 462,374 512,394 C584,422 640,436 704,432 C800,424 884,376 984,348 C1012,340 1034,336 1052,337 C1092,340 1132,360 1182,388 C1230,412 1262,428 1300,430 C1350,432 1400,416 1440,404 L1440,560 L0,560 Z" fill="url(#d-g-near)"/>
-<g clip-path="url(#d-c-near)"><ellipse cx="270" cy="410" rx="260" ry="80" fill="url(#d-g-glow)"/><ellipse cx="930" cy="392" rx="250" ry="78" fill="url(#d-g-glow)"/><ellipse cx="1420" cy="440" rx="150" ry="60" fill="url(#d-g-glow)"/></g>
-<path d="M380,358 C420,359 462,374 512,394 C584,422 640,436 704,432 C684,470 668,516 662,560 L536,560 C530,520 512,484 480,452 C444,418 404,392 380,358 Z" fill="url(#d-g-near-sh)"/>
-<path d="M1052,337 C1092,340 1132,360 1182,388 C1230,412 1262,428 1300,430 C1296,470 1300,520 1310,560 L1196,560 C1180,514 1160,474 1132,440 C1100,402 1072,368 1052,337 Z" fill="url(#d-g-near-sh)"/>
-<g class="rim rim-near"><path d="M380,358 C404,392 444,418 480,452 C512,484 530,520 536,560"/><path d="M1052,337 C1072,368 1100,402 1132,440 C1160,474 1180,514 1196,560"/><path d="M0,452 C90,432 190,394 290,372 C330,363 358,358 380,358"/><path d="M704,432 C800,424 884,376 984,348 C1012,340 1034,336 1052,337"/><path d="M1300,430 C1350,432 1400,416 1440,404"/></g>
-</g>
-</svg>
-<!--/LAND2-->
+{{> land-dusk}}
     <div class="wrap download__inner">
       <img class="download__icon" src="{{page.root}}images/icon-256.png" width="112" height="112" alt="" loading="lazy">
       <h2 id="download-title">{{download.title}}</h2>
       <p class="download__lede">{{download.lede}}</p>
-      <a class="button button--large" href="{{site.download}}">
+      <a class="button button--large" href="{{page.home}}download/">
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.75v8.5M4.25 6.75 8 10.5l3.75-3.75M2.75 13.75h10.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         {{common.download_button}}
       </a>
@@ -423,21 +354,7 @@
     </div>
   </section>
 
-  <section class="support" id="support" aria-labelledby="support-title">
-    <div class="wrap support__inner">
-      <h2 id="support-title">{{support.title}}</h2>
-      <div class="support__text">
-        <p>{{support.text}}</p>
-        <p class="amounts">
-          <a href="{{site.donate}}">{{support.amount1}}</a>
-          <a href="{{site.donate}}">{{support.amount2}}</a>
-          <a href="{{site.donate}}">{{support.amount3}}</a>
-          <a href="{{site.donate}}">{{support.other_amount}}</a>
-        </p>
-        <p class="support__fine">{{support.fine_print}}</p>
-      </div>
-    </div>
-  </section>
+  {{> support}}
 
   <section class="faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq__inner">
@@ -477,20 +394,7 @@
 
 </main>
 
-<footer class="footer">
-  <div class="wrap footer__inner">
-    <div class="footer__id">
-      <img src="{{page.root}}images/icon-64.png" width="32" height="32" alt="">
-      <p><strong>{{common.app_name}}</strong><br>{{footer.made_by}}</p>
-    </div>
-    <ul class="footer__links">
-      <li><a href="{{site.download}}">{{footer.download}}</a></li>
-      <li><a href="{{site.github}}">{{common.source_on_github}}</a></li>
-      <li><a href="{{site.donate}}">{{footer.donate}}</a></li>{{page.footer_languages}}
-    </ul>
-    <p class="footer__legal">{{footer.legal}}</p>
-  </div>
-</footer>
+{{> footer}}
 
 <script src="{{page.root}}script.js" defer></script>
 </body>

@@ -93,3 +93,9 @@ While a shortcut is on, closing the window leaves the app running in the backgro
 - Many `defaults` keys are undocumented, and some aren't set on this Mac (e.g. key repeat, several trackpad and clock
   keys), so whether macOS 27 picks them up still needs confirming.
 - The Bluetooth pane triggers the Bluetooth permission prompt the first time it opens. It hasn't been snapshotted.
+
+## License
+
+MIT, see `LICENSE`. Preferences Classic is an independent project and is not affiliated with or endorsed by Apple Inc.
+The app reads the pane icons from macOS at runtime. Apple's icons in the website's images (`website/2-desktop/images/`)
+remain Apple's and aren't covered by this license.

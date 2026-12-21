@@ -1,7 +1,7 @@
 # All text on the page. Edit it here, then run `python3 build.py` to update index.html.
 #
 # - Text may contain a little HTML (<a>, <strong>, <br>). Write & as is; it's escaped for you.
-# - {{site.version}}, {{site.github}}, {{site.download}} and {{site.donate}} come from site.toml.
+# - {{site.version}}, {{site.github}}, {{site.download}} and the support links come from site.toml.
 # - Line breaks inside """…""" don't matter; they become spaces.
 # - Keys named alt or *_alt describe a screenshot for screen readers and search engines.
 # - To add a language, copy this file to e.g. de.toml and translate the values (keep the keys).
@@ -335,11 +335,20 @@ tokens cost real money. If the app saves you some wandering around in System Set
 like saying thanks, $5 (or whatever you like) helps pay for the next batch. If not, no hard
 feelings. Enjoy the app.
 """
-amount1 = "$3"
-amount2 = "$5"
-amount3 = "$10"
-other_amount = "Another amount…"
-fine_print = "Through GitHub Sponsors. Entirely optional; the app is the same either way."
+options_label = "Ways to support the app"
+kofi_name = "Ko-fi"
+paypal_name = "PayPal"
+gumroad_name = "Gumroad"
+github_name = "GitHub Sponsors"
+kofi_label = "Support on Ko-fi"
+kofi_note = "Card or PayPal, no account needed."
+paypal_label = "Donate with PayPal"
+paypal_note = "Any amount, if you already use PayPal."
+gumroad_label = "Pay what you like on Gumroad"
+gumroad_note = "With an emailed receipt, handy if you’re paying through a business."
+github_label = "Sponsor on GitHub"
+github_note = "One-time or monthly, if you have a GitHub account."
+fine_print = "Entirely optional; the app is the same either way."
 
 # ----------------------------------------------------------------------
 # Questions
@@ -396,3 +405,16 @@ Preferences Classic is an independent project and is not affiliated with or endo
 macOS and System Settings are trademarks of Apple Inc.
 """
 
+# ----------------------------------------------------------------------
+# The download page (download/), which starts the download after three seconds
+
+[download_page]
+title = "Downloading Preferences Classic"
+heading = "Thanks for downloading"
+starting = "Your download will start in a few seconds."
+started = "Your download should be on its way."
+fallback = """
+If it doesn’t start, <a href="{{site.download_file}}">click here</a>.
+"""
+details = "Version {{site.version}} for macOS 15 Sequoia or later."
+all_versions = "All versions and release notes"

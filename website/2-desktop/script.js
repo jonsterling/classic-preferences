@@ -147,4 +147,13 @@
       });
     });
   }
+
+  /* Download page: start the download after three seconds ----------------- */
+  var pending = document.querySelector('[data-download]');
+  if (pending) {
+    setTimeout(function () {
+      window.location.href = pending.dataset.download;  // the file downloads; the page stays
+      pending.textContent = pending.dataset.started;
+    }, 3000);
+  }
 })();

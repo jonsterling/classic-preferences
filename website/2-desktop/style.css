@@ -844,20 +844,69 @@ a.menubar__item { cursor: pointer; }
   line-height: 1.55;
   letter-spacing: -.01em;
 }
-.amounts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 30px;
-  margin: 28px 0 0;
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -.015em;
+.ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
 }
-.amounts a { text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
-.amounts a:hover { text-decoration-thickness: 2.5px; }
-.amounts a:last-child { font-size: 17px; font-weight: 500; letter-spacing: 0; }
-.support__fine { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+.ways li { display: flex; }
+.way {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: 8px 12px;
+  width: 100%;
+  padding: 18px 20px 17px;
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--rule), 0 1px 2px rgba(0, 0, 0, .04);
+  color: var(--text);
+  text-decoration: none;
+  transition: box-shadow .15s ease, transform .15s ease;
+}
+.way:hover {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent), 0 8px 22px -10px rgba(0, 0, 0, .22);
+  transform: translateY(-1px);
+}
+.way__icon { width: 32px; height: 32px; }
+.way__name { align-self: center; color: var(--ink); font-size: 16.5px; font-weight: 600; letter-spacing: -.01em; }
+.way__note { grid-column: 1 / -1; font-size: 15px; line-height: 1.5; }
+.way__action { grid-column: 1 / -1; color: var(--link); font-size: 15px; font-weight: 600; }
+.way__action::after { content: " →"; }
+.way:hover .way__action { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
+@media (prefers-color-scheme: dark) {
+  .way { background: var(--paper-2); }
+  .way__icon--github { filter: invert(1); }  /* GitHub's mark is black; white is its dark-mode version */
+}
+.support__fine { margin: 18px 0 0; color: var(--muted); font-size: 14px; }
+
+/* The download page's band: a page heading, and a fallback link */
+.download__title {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: clamp(32px, 3.9vw, 50px);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+.download__fallback { margin: 0; font-size: 16px; }
+.download__fallback a { color: #fff; font-weight: 600; }
+/* The download page: a compact dusk-colored band without the desert, so the support options show up early */
+.download--page {
+  padding: 62px 0 44px;
+  --sky: linear-gradient(180deg, #25305c 0%, #3a4176 55%, #574f84 100%);
+  --sun: none;
+}
+@media (prefers-color-scheme: dark) {
+  .download--page { --sky: linear-gradient(180deg, #0b1229 0%, #18203f 55%, #272a54 100%); }
+}
+.download--page .download__icon { width: 80px; height: 80px; margin-bottom: 12px; }
+.download--page .download__lede { margin-bottom: 6px; }
+.download--page .download__note { margin-top: 16px; }
+.download--page + .support { padding-top: 64px; }
 
 /* ------------------------------------------------------------------ faq */
 
@@ -1032,10 +1081,11 @@ a.menubar__item { cursor: pointer; }
   .shortcuts { padding: 28px 0 32px; }
 
   .download { padding: 72px 0 292px; }
+  .download--page { padding: 52px 0 36px; }
   .download__icon { width: 96px; height: 96px; }
   .download__lede { font-size: 17px; }
   .support, .faq { padding: 80px 0; }
-  .amounts { gap: 8px 24px; font-size: 21px; }
+  .ways { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .faq summary { font-size: 17px; }
   .faq details p { font-size: 16px; }
 

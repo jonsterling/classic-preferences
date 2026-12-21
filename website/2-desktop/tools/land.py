@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Generates the inline dune SVGs for template.html (between the <!--LAND--> and <!--LAND2--> markers).
+"""Generates the inline dune SVGs: the hero desert (between <!--LAND--> markers, in pages/index.html) and the
+dusk desert (between <!--LAND2--> markers, in partials/land-dusk.html).
 
-    python3 tools/land.py template.html && python3 build.py
+    python3 tools/land.py pages/index.html && python3 tools/land.py partials/land-dusk.html && python3 build.py
 """
 import math, re, sys
 
