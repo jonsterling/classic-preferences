@@ -827,61 +827,7 @@ a.menubar__item { cursor: pointer; }
 .download__note a { color: #fff; }
 .download :focus-visible { outline-color: rgba(255, 255, 255, .85); }
 
-/* ------------------------------------------------------------------ support */
-
-.support { padding: 112px 0; }
-.support__inner {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 40px;
-}
-.support h2 { font-size: clamp(28px, 2.6vw, 34px); letter-spacing: -.028em; margin-top: 2px; }
-.support__text { max-width: 40em; }
-.support__text > p:first-child {
-  margin: 0;
-  color: var(--ink);
-  font-size: clamp(19px, 1.6vw, 21px);
-  line-height: 1.55;
-  letter-spacing: -.01em;
-}
-.ways {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 30px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.ways li { display: flex; }
-.way {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
-  gap: 8px 12px;
-  width: 100%;
-  padding: 18px 20px 17px;
-  border-radius: 14px;
-  background: var(--paper);
-  box-shadow: 0 0 0 1px var(--rule), 0 1px 2px rgba(0, 0, 0, .04);
-  color: var(--text);
-  text-decoration: none;
-  transition: box-shadow .15s ease, transform .15s ease;
-}
-.way:hover {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent), 0 8px 22px -10px rgba(0, 0, 0, .22);
-  transform: translateY(-1px);
-}
-.way__icon { width: 32px; height: 32px; }
-.way__name { align-self: center; color: var(--ink); font-size: 16.5px; font-weight: 600; letter-spacing: -.01em; }
-.way__note { grid-column: 1 / -1; font-size: 15px; line-height: 1.5; }
-.way__action { grid-column: 1 / -1; color: var(--link); font-size: 15px; font-weight: 600; }
-.way__action::after { content: " →"; }
-.way:hover .way__action { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
-@media (prefers-color-scheme: dark) {
-  .way { background: var(--paper-2); }
-  .way__icon--github { filter: invert(1); }  /* GitHub's mark is black; white is its dark-mode version */
-}
-.support__fine { margin: 18px 0 0; color: var(--muted); font-size: 14px; }
+/* ------------------------------------------------------------------ download page */
 
 /* The download page's band: a page heading, and a fallback link */
 .download__title {
@@ -894,7 +840,7 @@ a.menubar__item { cursor: pointer; }
 }
 .download__fallback { margin: 0; font-size: 16px; }
 .download__fallback a { color: #fff; font-weight: 600; }
-/* The download page: a compact dusk-colored band without the desert, so the support options show up early */
+/* The download page: a compact dusk-colored band without the desert */
 .download--page {
   padding: 62px 0 44px;
   --sky: linear-gradient(180deg, #25305c 0%, #3a4176 55%, #574f84 100%);
@@ -906,7 +852,6 @@ a.menubar__item { cursor: pointer; }
 .download--page .download__icon { width: 80px; height: 80px; margin-bottom: 12px; }
 .download--page .download__lede { margin-bottom: 6px; }
 .download--page .download__note { margin-top: 16px; }
-.download--page + .support { padding-top: 64px; }
 
 /* ------------------------------------------------------------------ faq */
 
@@ -1000,7 +945,6 @@ a.menubar__item { cursor: pointer; }
   .hero__window { justify-self: center; max-width: 640px; }
 
   .about__inner,
-  .support__inner,
   .faq__inner { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .about__title { margin: 0; }
   .faq h2 { margin-top: 0; margin-bottom: 20px; }
@@ -1084,8 +1028,7 @@ a.menubar__item { cursor: pointer; }
   .download--page { padding: 52px 0 36px; }
   .download__icon { width: 96px; height: 96px; }
   .download__lede { font-size: 17px; }
-  .support, .faq { padding: 80px 0; }
-  .ways { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .faq { padding: 80px 0; }
   .faq summary { font-size: 17px; }
   .faq details p { font-size: 16px; }
 

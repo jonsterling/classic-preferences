@@ -3,9 +3,9 @@
 Two pages, the home page and the download page, built from:
 
 - `text/en.toml` — all the text, one file per language
-- `site.toml` — version number and links (download, Ko-fi, PayPal, Gumroad, GitHub Sponsors), shared by every language
+- `site.toml` — version number and links (GitHub, download), shared by every language
 - `pages/index.html`, `pages/download.html` — the markup of each page, with `{{placeholders}}` where the text goes
-- `partials/` — pieces both pages share: menu bar, footer, “Pay what you like”, the dusk desert
+- `partials/` — pieces both pages share: menu bar, footer, the dusk desert
 - `style.css`, `script.js`, `images/`
 
 `index.html` and `download/index.html` (and `<lang>/…` for translations) are generated. Don't edit them by hand.
@@ -19,8 +19,8 @@ Two pages, the home page and the download page, built from:
 
 ## The download page
 
-Every download button goes to `download/`. It starts the file in `site.toml` → `download_file` after three seconds,
-has a “click here” link in case it doesn't, and shows the support options while people wait. `download_file` points
+Every download button goes to `download/`. It starts the file in `site.toml` → `download_file` right away and
+has a “click here” link in case it doesn't. `download_file` points
 at `…/releases/latest/download/Preferences.dmg`, so each GitHub release needs a disk image with exactly that name.
 
 ## Adding a language

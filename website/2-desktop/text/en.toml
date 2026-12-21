@@ -1,7 +1,7 @@
 # All text on the page. Edit it here, then run `python3 build.py` to update index.html.
 #
 # - Text may contain a little HTML (<a>, <strong>, <br>). Write & as is; it's escaped for you.
-# - {{site.version}}, {{site.github}}, {{site.download}} and the support links come from site.toml.
+# - {{site.version}}, {{site.github}} and {{site.download}} come from site.toml.
 # - Line breaks inside """…""" don't matter; they become spaces.
 # - Keys named alt or *_alt describe a screenshot for screen readers and search engines.
 # - To add a language, copy this file to e.g. de.toml and translate the values (keep the keys).
@@ -34,13 +34,11 @@ label = "Site"
 about = "About Preferences Classic"
 download_version = "Download Version {{site.version}}…"
 view_source = "View Source on GitHub"
-pay = "Pay What You Like…"
 questions = "Questions & Answers"
 features = "Features"
 search = "Search"
 download = "Download"
 source = "Source"
-support = "Support"
 spotlight_label = "Jump to the section about search"
 
 # ----------------------------------------------------------------------
@@ -325,32 +323,6 @@ so typing “pref” in Spotlight opens it.
 """
 
 # ----------------------------------------------------------------------
-# “Pay what you like”
-
-[support]
-title = "Pay what you like"
-text = """
-Preferences Classic is free and stays free. I built it with a lot of help from AI models, and those
-tokens cost real money. If the app saves you some wandering around in System Settings and you feel
-like saying thanks, $5 (or whatever you like) helps pay for the next batch. If not, no hard
-feelings. Enjoy the app.
-"""
-options_label = "Ways to support the app"
-kofi_name = "Ko-fi"
-paypal_name = "PayPal"
-gumroad_name = "Gumroad"
-github_name = "GitHub Sponsors"
-kofi_label = "Support on Ko-fi"
-kofi_note = "Card or PayPal, no account needed."
-paypal_label = "Donate with PayPal"
-paypal_note = "Any amount, if you already use PayPal."
-gumroad_label = "Pay what you like on Gumroad"
-gumroad_note = "With an emailed receipt, handy if you’re paying through a business."
-github_label = "Sponsor on GitHub"
-github_note = "One-time or monthly, if you have a GitHub account."
-fine_print = "Entirely optional; the app is the same either way."
-
-# ----------------------------------------------------------------------
 # Questions
 
 [faq]
@@ -389,8 +361,7 @@ No. The phrasings, the embeddings and the Apple Intelligence model all run on yo
 """
 q7 = "Is it really free?"
 a7 = """
-Yes. No trial, no Pro version, no account. If you’d like to say thanks there’s a <a
-href="#support">pay-what-you-like</a> link above, but it’s entirely optional.
+Yes. No trial, no Pro version, no account, no donation prompts. Download it and that’s it.
 """
 
 # ----------------------------------------------------------------------
@@ -399,7 +370,6 @@ href="#support">pay-what-you-like</a> link above, but it’s entirely optional.
 [footer]
 made_by = "Made by Ben Terhechte. © 2026"
 download = "Download"
-donate = "Donate"
 legal = """
 Preferences Classic is an independent project and is not affiliated with or endorsed by Apple Inc.
 macOS and System Settings are trademarks of Apple Inc.
@@ -411,7 +381,7 @@ macOS and System Settings are trademarks of Apple Inc.
 [download_page]
 title = "Downloading Preferences Classic"
 heading = "Thanks for downloading"
-starting = "Your download will start in a few seconds."
+starting = "Your download is starting…"
 started = "Your download should be on its way."
 fallback = """
 If it doesn’t start, <a href="{{site.download_file}}">click here</a>.
