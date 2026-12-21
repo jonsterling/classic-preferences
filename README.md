@@ -87,12 +87,15 @@ While a shortcut is on, closing the window leaves the app running in the backgro
 
 ## Status / caveats
 
-- Panes were built from the research and checked visually with `./snapshot.sh`. To avoid changing this Mac's settings
-  during development, **no write path has been exercised yet**: every toggle, slider and admin action still needs a
-  manual test.
-- Many `defaults` keys are undocumented, and some aren't set on this Mac (e.g. key repeat, several trackpad and clock
-  keys), so whether macOS 27 picks them up still needs confirming.
-- The Bluetooth pane triggers the Bluetooth permission prompt the first time it opens. It hasn't been snapshotted.
+- Every pane has been tested by hand, but this is a one-person project and macOS has a lot of settings that change
+  between versions, so expect bugs. If a setting doesn't stick or does something unexpected, please
+  [open an issue](https://github.com/terhechte/classic-preferences/issues). "Open in System Settings…" is always there
+  as a way out.
+- Many `defaults` keys are undocumented, so a macOS update can quietly make one stop working.
+- **Permission prompts**: the Bluetooth pane asks for Bluetooth access the first time it opens (macOS won't list paired
+  devices without it). Location (for the Wi-Fi name) and Automation of System Events are asked for only from an
+  "Allow…" button (in the pane or the welcome guide) or when a setting needs them, and Accessibility only when you turn
+  on the ⌥ + media keys option.
 
 ## License
 

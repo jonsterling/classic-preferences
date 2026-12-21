@@ -295,7 +295,8 @@ password_title = "Your password, only when needed"
 password_text = """
 Only system-wide things ask for an administrator password: the firewall, sharing, the energy
 schedule, Time Machine, a few others. That’s macOS doing the asking, same as in System Settings, and
-it remembers the password for a few minutes. Just opening a pane never asks.
+it remembers the password for a few minutes. Opening a pane never asks for it. The Bluetooth pane
+does ask for Bluetooth access the first time, because macOS won’t list your devices without it.
 """
 honest_title = "What it can’t do"
 honest_text = """
@@ -333,34 +334,50 @@ It changes the same settings you’d change by hand in System Settings. It isn�
 sandboxed app couldn’t change system settings at all, so the full source is on <a
 href="{{site.github}}">GitHub</a> for anyone to read.
 """
-q2 = "Why does it ask for my password?"
+q2 = "Does everything work?"
 a2 = """
+I’ve tested every pane by hand, but it’s a one-person project, and macOS has a lot of settings that
+change from version to version, so there will be bugs. If a setting doesn’t stick or does something
+unexpected, please <a href="{{site.github}}/issues">open an issue on GitHub</a>. “Open in System
+Settings…” at the bottom of every pane is always there as a way out.
+"""
+q3 = "Why does it ask for my password?"
+a3 = """
 Only for system-wide settings: the firewall, sharing, the energy schedule, Time Machine and a few
 others. It’s macOS doing the asking, just like in System Settings, and it remembers the password for
-a few minutes. Just opening a pane never asks.
+a few minutes. Just opening a pane never asks for your password.
 """
-q3 = "Why isn’t it on the Mac App Store?"
-a3 = """
+q4 = "Will macOS ask for other permissions?"
+a4 = """
+A few times, and only for what needs it. The Bluetooth pane asks for Bluetooth access the first time
+you open it, so it can list your devices. Showing the Wi-Fi name needs Location access, and a few
+settings go through System Events (Automation); both are asked for only when you click “Allow…” or
+use a setting that needs them. The
+⌥ + media keys option needs Accessibility, asked for when you turn it on. If you say no, only that
+part doesn’t work.
+"""
+q5 = "Why isn’t it on the Mac App Store?"
+a5 = """
 App Store apps have to be sandboxed, and a sandboxed app can’t change system settings. So: direct
 download from GitHub.
 """
-q4 = "Which macOS versions does it run on?"
-a4 = """
+q6 = "Which macOS versions does it run on?"
+a6 = """
 macOS 15 Sequoia or later. The “Ask” row in search needs macOS 26 with Apple Intelligence turned on;
 everything else works without it.
 """
-q5 = "Can it change everything?"
-a5 = """
+q7 = "Can it change everything?"
+a7 = """
 Most things, right from its own window. Where macOS doesn’t allow it (privacy permissions for other
 apps, iCloud, Screen Time, Internet Accounts, Siri…), a button takes you to the right spot in System
 Settings instead.
 """
-q6 = "Does search send what I type anywhere?"
-a6 = """
+q8 = "Does search send what I type anywhere?"
+a8 = """
 No. The phrasings, the embeddings and the Apple Intelligence model all run on your Mac.
 """
-q7 = "Is it really free?"
-a7 = """
+q9 = "Is it really free?"
+a9 = """
 Yes. No trial, no Pro version, no account, no donation prompts. Download it and that’s it.
 """
 
