@@ -10,7 +10,7 @@ struct MacOSSettingsApp: App {
             MainView(model: model)
         }
         .windowResizability(.contentSize)
-        .windowToolbarStyle(.unified(showsTitle: true))
+				.windowToolbarStyle(.expanded)
         .commands {
             CommandGroup(replacing: .newItem) {}
             CommandGroup(before: .toolbar) {
