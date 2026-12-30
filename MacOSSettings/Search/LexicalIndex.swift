@@ -96,11 +96,11 @@ struct LexicalIndex: Sendable {
     }
 
     /// Best lexical score in 0…1 per setting index (only settings with a score above zero).
-    func scores(for query: String) -> [Int: Double] {
+    func scores(for query: String) -> (scores: [Int: Double], fullMatches: Set<Int>, hasStrongMatch: Bool) {
         let allWords = SearchText.words(query)
         var words = allWords.filter { !stopwords.contains($0[0]) }
         if words.isEmpty { words = allWords }
-        guard !words.isEmpty else { return [:] }
+        guard !words.isEmpty else { return ([:], [], false) }
         let normalizedQuery = words.map { $0[0] }.joined(separator: " ")
 
         // Similarity of each query word to every vocabulary word it matches at all.
@@ -126,12 +126,17 @@ struct LexicalIndex: Sendable {
         let totalWeight = weights.reduce(0, +)
 
         var result: [Int: Double] = [:]
+        var fullMatches = Set<Int>()
+        var hasStrongMatch = false
+        let singleLetterPrefix = words.count > 1 && words.last?[0].count == 1
         for phrase in phrases {
             var score: Double
+            var matchesAll = true
             if phrase.normalized == normalizedQuery {
                 score = 1
             } else {
                 var covered = 0.0
+                var onlyLastPrefix = singleLetterPrefix
                 var usedSlots = Set<Int>()
                 for (q, match) in matches.enumerated() {
                     var best = 0.0
@@ -142,17 +147,25 @@ struct LexicalIndex: Sendable {
                         }
                     }
                     covered += weights[q] * best
+                    if best > 0 && q < matches.count - 1 { onlyLastPrefix = false }
+                    if best == 0 { matchesAll = false }
                     if best >= 0.6 { usedSlots.insert(bestSlot) }
                 }
-                guard covered > 0 else { continue }
+                guard covered > 0, !onlyLastPrefix else { continue }
                 let coverage = covered / totalWeight
                 let precision = Double(usedSlots.count) / Double(max(phrase.slots.count, 1))
                 score = coverage * (0.75 + 0.25 * precision) * 0.97
             }
             if phrase.isTitle { score *= 1.02 } // exact title beats an equal phrasing match
+            if matchesAll {
+                fullMatches.insert(phrase.setting)
+                // A one-letter prefix scores only 0.6. Keep filtering partial hits
+                // while typing "input d" without boosting the prefix's ranking.
+                if score >= 0.8 || singleLetterPrefix { hasStrongMatch = true }
+            }
             if score > result[phrase.setting] ?? 0 { result[phrase.setting] = score }
         }
-        return result
+        return (result, fullMatches, hasStrongMatch)
     }
 
     /// How well query word `q` matches index word `d`, 0…1.

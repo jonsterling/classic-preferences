@@ -8,14 +8,20 @@ struct SearchHit: Identifiable, Hashable, Sendable {
     let semantic: Double
 }
 
+protocol SearchSimilarityProvider: Sendable {
+    func similarities(for query: String) -> [Int: Double]
+}
+
+extension SemanticIndex: SearchSimilarityProvider {}
+
 /// Combines lexical matching over the phrasings with sentence-embedding similarity.
 ///
-/// Lexical matching is instant and handles most queries ("monitor", "nigh shift"); embeddings rescue queries that
-/// share no words with any phrasing. The semantic index is attached later, once it has been built in the background.
+/// Embeddings help rank visible text matches. Only the language model can consider
+/// settings that share no words with the query.
 final class SettingsSearchEngine: @unchecked Sendable {
     let catalog: SearchCatalog
     private let lexical: LexicalIndex
-    private var semanticIndex: SemanticIndex?
+    private var semanticIndex: (any SearchSimilarityProvider)?
     private let lock = NSLock()
 
     init(catalog: SearchCatalog) {
@@ -23,16 +29,26 @@ final class SettingsSearchEngine: @unchecked Sendable {
         self.lexical = LexicalIndex(catalog: catalog)
     }
 
-    var semantic: SemanticIndex? {
+    var semantic: (any SearchSimilarityProvider)? {
         get { lock.withLock { semanticIndex } }
         set { lock.withLock { semanticIndex = newValue } }
     }
 
     /// Results worth showing, best first. Settings in `boosted` (bookmarks) rank higher.
     func search(_ query: String, useSemantic: Bool = true, boosted: Set<String> = [], limit: Int = 12) -> [SearchHit] {
-        let hits = rank(query, useSemantic: useSemantic, boosted: boosted)
+        let hits = rank(query, useSemantic: useSemantic, boosted: boosted, visibleResults: true)
         guard let top = hits.first?.score else { return [] }
-        return Array(hits.prefix { $0.score >= Self.minimumScore && $0.score >= top * 0.55 }.prefix(limit))
+        let relevant = hits.prefix { $0.score >= Self.minimumScore && $0.score >= top * 0.55 }
+        // A tab can list a control's title as an alias. Prefer the visible title even
+        // when bookmarks or semantic similarity give the tab a higher score.
+        let words = SearchText.words(query).map { $0[0] }
+        guard let last = words.last else { return [] }
+        func matchesTitle(_ hit: SearchHit) -> Bool {
+            let title = SearchText.words(catalog.title(of: hit.setting)).map { $0[0] }
+            return title.dropLast().elementsEqual(words.dropLast()) && title.last?.hasPrefix(last) == true
+        }
+        let ordered = relevant.sorted { matchesTitle($0) && !matchesTitle($1) }
+        return Array(ordered.prefix(limit))
     }
 
     /// The best `count` settings regardless of thresholds, for the language model to choose from.
@@ -45,12 +61,19 @@ final class SettingsSearchEngine: @unchecked Sendable {
 
     static let minimumScore = 0.4
 
-    private func rank(_ query: String, useSemantic: Bool, boosted: Set<String>) -> [SearchHit] {
-        let lexicalScores = lexical.scores(for: query)
+    private func rank(_ query: String, useSemantic: Bool, boosted: Set<String>,
+                      visibleResults: Bool = false) -> [SearchHit] {
+        let (lexicalScores, fullMatches, hasStrongMatch) = lexical.scores(for: query)
         let similarities = useSemantic ? (semantic?.similarities(for: query) ?? [:]) : [:]
 
         var hits: [SearchHit] = []
-        for setting in Set(lexicalScores.keys).union(similarities.keys) {
+        var eligible = Set(lexicalScores.keys)
+        if !visibleResults {
+            eligible.formUnion(similarities.keys)
+        } else if hasStrongMatch {
+            eligible = fullMatches
+        }
+        for setting in eligible {
             let lex = lexicalScores[setting] ?? 0
             let sem = Self.normalize(similarity: similarities[setting] ?? 0)
             var score = max(lex, 0.85 * sem) + 0.1 * min(lex, sem)

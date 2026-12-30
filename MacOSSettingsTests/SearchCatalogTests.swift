@@ -102,6 +102,44 @@ struct SearchCatalogTests {
         #expect(SearchCatalog.activeLanguages(available: available, preferred: ["fr-FR"]) == ["en"])
     }
 
+    @Test func semanticSimilarityAloneCannotProduceVisibleResults() throws {
+        struct Similarity: SearchSimilarityProvider {
+            let setting: Int
+            func similarities(for query: String) -> [Int: Double] { [setting: 1] }
+        }
+        let engine = SettingsSearchEngine(catalog: Self.catalog)
+        let id = "energy.power-adapter"
+        engine.semantic = Similarity(setting: try #require(Self.catalog.settings.firstIndex { $0.id == id }))
+        for query in ["xyzzyqq", "xyzzyqq d"] {
+            #expect(engine.search(query, boosted: [id]).isEmpty)
+            #expect(engine.candidates(for: query).first?.id == id)
+        }
+    }
+
+    @Test func singleLetterPrefixKeepsResultsOnTopic() {
+        let engine = SettingsSearchEngine(catalog: Self.catalog)
+        let hits = engine.search("input d", boosted: ["energy.power-adapter", "keyboard.input-sources"])
+        #expect(hits.first?.id == "sound.input-device")
+        #expect(!hits.contains { $0.id == "energy.power-adapter" || $0.id == "keyboard.input-sources" })
+    }
+
+    @Test(arguments: ["input", "output"])
+    func deviceTitleRanksAboveBookmarkedTab(direction: String) {
+        let engine = SettingsSearchEngine(catalog: Self.catalog)
+        let tab = "sound.\(direction)"
+        for suffix in ["dev", "device"] {
+            let hits = engine.search("\(direction) \(suffix)", boosted: [tab], limit: 1)
+            #expect(hits.first?.id == "\(tab)-device")
+        }
+    }
+
+    @Test(arguments: ["default web", "web default", "default web br"])
+    func specificSearchExcludesPartialMatches(query: String) {
+        let engine = SettingsSearchEngine(catalog: Self.catalog)
+        let hits = engine.search(query, boosted: ["printers.default-printer"])
+        #expect(hits.map(\.id) == ["general.default-web-browser"])
+    }
+
     @Test(arguments: [
         ("monitor", "displays"),
         ("nigh shift", "displays.night-shift"),
