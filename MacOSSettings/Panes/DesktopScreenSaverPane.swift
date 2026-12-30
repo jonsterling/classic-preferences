@@ -300,6 +300,7 @@ private struct ScreenSaverTab: View {
 
     @State private var modules: [SaverModule] = []
     @State private var selectedPath: String?
+    @State private var selectionError: String?
     @State private var idleTime = 0
     @State private var showClock = false
 
@@ -354,7 +355,7 @@ private struct ScreenSaverTab: View {
             }
 
             HStack {
-                NoteText("Preview runs the screen saver that is currently active. If your choice doesn’t take effect, choose the screen saver in System Settings.")
+                NoteText(selectionError ?? "Choosing a screen saver applies it to all Spaces and displays.")
                 Spacer()
                 Button("Open System Settings…") { DeepLink.open("com.apple.Wallpaper-Settings.extension") }
                     .controlSize(.small)
@@ -369,11 +370,7 @@ private struct ScreenSaverTab: View {
 
     private func load() {
         modules = Self.discoverModules()
-        let dict = Prefs.value("moduleDict", domain: domain, host: .current) as? [String: Any]
-        selectedPath = dict?["path"] as? String
-        if selectedPath == nil, let name = dict?["moduleName"] as? String {
-            selectedPath = modules.first { $0.name == name }?.path
-        }
+        selectedPath = try? ScreenSaverStore.selectedPath()
         idleTime = Prefs.get("idleTime", domain: domain, host: .current, default: 0)
         showClock = Prefs.bool("showClock", domain: domain, host: .current)
     }
@@ -407,9 +404,17 @@ private struct ScreenSaverTab: View {
     }
 
     private func select(_ module: SaverModule) {
-        selectedPath = module.path
-        let dict: [String: Any] = ["moduleName": module.name, "path": module.path, "type": 0]
-        Prefs.set("moduleDict", dict, domain: domain, host: .current)
+        do {
+            try ScreenSaverStore.set(module.path)
+            guard Shell.run("/usr/bin/killall", ["WallpaperAgent"]).ok else {
+                throw CocoaError(.fileWriteUnknown)
+            }
+            selectedPath = try ScreenSaverStore.selectedPath()
+            selectionError = selectedPath == module.path ? nil : "Check the screen saver in System Settings."
+        } catch {
+            selectedPath = try? ScreenSaverStore.selectedPath()
+            selectionError = "Couldn’t apply the screen saver. Try System Settings."
+        }
     }
 
     private func setIdle(_ seconds: Int) {
@@ -424,5 +429,83 @@ private struct ScreenSaverTab: View {
 
     private func startPreview() {
         NSWorkspace.shared.open(URL(fileURLWithPath: "/System/Library/CoreServices/ScreenSaverEngine.app"))
+    }
+}
+
+/// WallpaperAgent uses the idle choice in its store, independently of ByHost moduleDict.
+enum ScreenSaverStore {
+    typealias Record = [String: Any]
+    static let index = URL.applicationSupportDirectory.appending(path: "com.apple.wallpaper/Store/Index.plist")
+    private static let provider = "com.apple.wallpaper.choice.screen-saver"
+
+    private static func decode(_ data: Data) throws -> Record {
+        guard let record = try PropertyListSerialization.propertyList(from: data, format: nil) as? Record
+        else { throw CocoaError(.propertyListReadCorrupt) }
+        return record
+    }
+
+    static func selectedPath(at url: URL = index) throws -> String? {
+        let root = try decode(Data(contentsOf: url))
+        let settings = (root["AllSpacesAndDisplays"] as? Record) ?? (root["SystemDefault"] as? Record)
+        guard let idle = settings?["Idle"] as? Record,
+              let content = idle["Content"] as? Record,
+              let choice = (content["Choices"] as? [Record])?.first,
+              choice["Provider"] as? String == provider,
+              let data = choice["Configuration"] as? Data,
+              let module = try decode(data)["module"] as? Record,
+              let relative = module["relative"] as? String else { return nil }
+        return URL(string: relative)?.path
+    }
+
+    static func set(_ path: String, at url: URL = index) throws {
+        let original = try Data(contentsOf: url)
+        let root = try decode(original)
+        let configuration = try PropertyListSerialization.data(
+            fromPropertyList: ["module": ["relative": URL(fileURLWithPath: path, isDirectory: false).absoluteString]],
+            format: .binary, options: 0)
+        let choice: Record = ["Provider": provider, "Configuration": configuration, "Files": []]
+        let now = Date()
+
+        func update(_ record: Record) throws -> Record {
+            var result = record
+            if let type = record["Type"] as? String {
+                // Split linked desktop/saver pairs before changing only the idle content.
+                guard let desktop = record[type == "linked" ? "Linked" : "Desktop"] as? Record,
+                      let previous = record[type == "linked" ? "Linked" : "Idle"] as? Record,
+                      type == "linked" || type == "individual",
+                      var content = previous["Content"] as? Record else {
+                    throw CocoaError(.propertyListReadCorrupt)
+                }
+                var idle = previous
+                content["Choices"] = [choice]
+                content["Shuffle"] = "$null"
+                idle["Content"] = content
+                idle["LastSet"] = now
+                idle["LastUse"] = now
+                result["Linked"] = nil
+                result["Type"] = "individual"
+                result["Desktop"] = desktop
+                result["Idle"] = idle
+            } else {
+                for key in ["SystemDefault", "AllSpacesAndDisplays", "Default"] {
+                    if let child = record[key] as? Record { result[key] = try update(child) }
+                }
+                for key in ["Spaces", "Displays"] {
+                    if let entries = record[key] as? Record {
+                        result[key] = try entries.mapValues { value -> Any in
+                            guard let child = value as? Record else { return value }
+                            return try update(child)
+                        }
+                    }
+                }
+            }
+            return result
+        }
+
+        let updated = try update(root)
+        guard (updated["SystemDefault"] as? Record)?["Idle"] != nil,
+              try Data(contentsOf: url) == original else { throw CocoaError(.fileWriteUnknown) }
+        let data = try PropertyListSerialization.data(fromPropertyList: updated, format: .binary, options: 0)
+        try data.write(to: url, options: .atomic)
     }
 }
