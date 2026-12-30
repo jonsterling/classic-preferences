@@ -1,8 +1,8 @@
 import Foundation
 import Observation
 
-/// Search state behind the toolbar search field: instant results while typing, refined by embeddings shortly
-/// after, plus an "Ask" row that lets the on-device model pick among the top candidates for sentence-like queries.
+/// Rank once per query using the indexes available when the user types.
+/// Finishing the background index must never reshuffle visible results.
 @Observable
 final class SettingsSearch {
     static let shared = SettingsSearch()
@@ -26,7 +26,6 @@ final class SettingsSearch {
 
     @ObservationIgnored let engine: SettingsSearchEngine?
     @ObservationIgnored private let modelAvailable = SettingPicker.isAvailable
-    @ObservationIgnored private var refineTask: Task<Void, Never>?
     @ObservationIgnored private var askTask: Task<Void, Never>?
     @ObservationIgnored private var prewarmed = false
 
@@ -44,7 +43,6 @@ final class SettingsSearch {
         Task.detached(priority: .utility) {
             let index = SemanticIndex(catalog: engine.catalog, cacheDirectory: cache)
             engine.semantic = index.isEmpty ? nil : index
-            await MainActor.run { SettingsSearch.shared.refine() }
         }
     }
 
@@ -65,37 +63,20 @@ final class SettingsSearch {
     }
 
     func update(_ text: String) {
-        query = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed != query else { return }
+        query = trimmed
         askTask?.cancel()
         askState = .idle
         selection = 0
         guard let engine, !query.isEmpty else {
-            refineTask?.cancel()
             results = []
             return
         }
-        results = Array(engine.search(query, useSemantic: false, boosted: Set(Bookmarks.shared.ids)).prefix(Self.maxResults))
+        results = engine.search(query, boosted: Set(Bookmarks.shared.ids), limit: Self.maxResults)
         if offersAsk, !prewarmed {
             prewarmed = true
             SettingPicker.prewarm()
-        }
-        refine(after: .milliseconds(120))
-    }
-
-    /// Re-ranks the current query with embeddings (once they're built).
-    private func refine(after delay: Duration = .zero) {
-        refineTask?.cancel()
-        guard let engine, engine.semantic != nil, !query.isEmpty else { return }
-        let query = query
-        let boosted = Set(Bookmarks.shared.ids)
-        refineTask = Task { @MainActor in
-            try? await Task.sleep(for: delay)
-            guard !Task.isCancelled else { return }
-            let hits = await Task.detached(priority: .userInitiated) { engine.search(query, boosted: boosted) }.value
-            guard !Task.isCancelled, query == self.query else { return }
-            let selected = rows.indices.contains(selection) ? rows[selection] : nil
-            results = Array(hits.prefix(Self.maxResults))
-            selection = selected.flatMap { rows.firstIndex(of: $0) } ?? 0
         }
     }
 
