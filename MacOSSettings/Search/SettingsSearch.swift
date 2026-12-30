@@ -96,7 +96,8 @@ final class SettingsSearch {
         case .hit(let hit):
             askTask?.cancel()
             askState = .idle
-            AppModel.shared.open(setting: hit.setting)
+            // Let the selection event finish before SwiftUI lays out the tabs, as in PaneTile.
+            DispatchQueue.main.async { AppModel.shared.open(setting: hit.setting) }
         case .ask: ask()
         }
     }
