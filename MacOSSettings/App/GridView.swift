@@ -72,7 +72,10 @@ private struct PaneTile: View {
 
     var body: some View {
         Button {
-            model.open(pane.id)
+            // Finish the button click before laying out the next pane. Otherwise
+            // SwiftUI is truncating the tab item titles for until one is clicked,
+            // for unknown reasons.
+            DispatchQueue.main.async { model.open(pane.id) }
         } label: {
             VStack(spacing: 4) {
                 PaneIconView(icon: pane.icon, size: 40)
