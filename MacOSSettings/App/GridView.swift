@@ -61,6 +61,7 @@ private struct PaneTile: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .focusEffectDisabled()
         .opacity(dimmed ? 0.3 : 1)
         .animation(.easeOut(duration: 0.15), value: model.searchText)
         .help(pane.title)
