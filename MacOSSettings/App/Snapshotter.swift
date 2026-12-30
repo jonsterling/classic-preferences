@@ -37,7 +37,7 @@ enum Snapshotter {
                     SettingsSearch.shared.activate(.ask)
                     wait = 6
                 } else if let id, let setting = id.dropPrefix("setting:") {
-                    if let index = SettingsSearch.shared.catalog?.index(of: setting) { model.open(setting: index) }
+                    if let index = SettingsSearch.shared.catalog.index(of: setting) { model.open(setting: index) }
                     // While the control is spotlighted; `-settingWait` for panes that load slowly.
                     wait = UserDefaults.standard.object(forKey: "settingWait") as? Double ?? 1.2
                 } else if let id, let page = id.dropPrefix("welcome").flatMap(Int.init),

@@ -36,7 +36,8 @@ final class AppModel {
 
     /// Panes containing a current search result, spotlighted in the grid.
     var matchingPaneIDs: Set<String> {
-        guard isSearching, let catalog = SettingsSearch.shared.catalog else { return [] }
+        guard isSearching else { return [] }
+        let catalog = SettingsSearch.shared.catalog
         return Set(SettingsSearch.shared.results.map { catalog.settings[$0.setting].location.pane })
     }
 
@@ -50,7 +51,7 @@ final class AppModel {
 
     /// Opens the pane of a search catalog entry at its tab and sidebar item.
     func open(setting: Int) {
-        guard let entry = SettingsSearch.shared.catalog?.settings[setting] else { return }
+        let entry = SettingsSearch.shared.catalog.settings[setting]
         open(entry.location.pane, tab: entry.location.tab, section: entry.location.section)
         pendingHighlight = entry.id
         highlightRequested = Date()

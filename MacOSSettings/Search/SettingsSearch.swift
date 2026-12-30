@@ -24,29 +24,30 @@ final class SettingsSearch {
     /// Index into `rows` of the highlighted row.
     var selection = 0
 
-    @ObservationIgnored let engine: SettingsSearchEngine?
-    @ObservationIgnored private let modelAvailable = SettingPicker.isAvailable
+    @ObservationIgnored private var indexTask: Task<Void, Never>?
+    @ObservationIgnored private lazy var modelAvailable = SettingPicker.isAvailable
     @ObservationIgnored private var askTask: Task<Void, Never>?
     @ObservationIgnored private var prewarmed = false
 
-    private init() {
-        do {
-            engine = SettingsSearchEngine(catalog: try SearchCatalog.load())
-        } catch {
-            NSLog("Search catalog failed to load: \(error)")
-            engine = nil
-        }
-        guard let engine else { return }
-        let cache = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?
-            .appendingPathComponent(Bundle.main.bundleIdentifier ?? "MacOSSettings")
-            .appendingPathComponent("SearchEmbeddings")
-        Task.detached(priority: .utility) {
+    private init() {}
+
+    // An early query can share the lexical engine without waiting for embeddings.
+    private static let engine = SettingsSearchEngine(catalog: try! SearchCatalog.load())
+
+    @MainActor
+    func prepareIndex() {
+        guard indexTask == nil else { return }
+        indexTask = Task.detached(priority: .utility) {
+            let engine = SettingsSearch.engine
+            let cache = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?
+                .appendingPathComponent(Bundle.main.bundleIdentifier ?? "MacOSSettings")
+                .appendingPathComponent("SearchEmbeddings")
             let index = SemanticIndex(catalog: engine.catalog, cacheDirectory: cache)
             engine.semantic = index.isEmpty ? nil : index
         }
     }
 
-    var catalog: SearchCatalog? { engine?.catalog }
+    var catalog: SearchCatalog { Self.engine.catalog }
 
     /// Longer, sentence-like queries are where the model helps; short keyword queries are handled by search alone.
     var offersAsk: Bool {
@@ -69,11 +70,11 @@ final class SettingsSearch {
         askTask?.cancel()
         askState = .idle
         selection = 0
-        guard let engine, !query.isEmpty else {
+        guard !query.isEmpty else {
             results = []
             return
         }
-        results = engine.search(query, boosted: Set(Bookmarks.shared.ids), limit: Self.maxResults)
+        results = Self.engine.search(query, boosted: Set(Bookmarks.shared.ids), limit: Self.maxResults)
         if offersAsk, !prewarmed {
             prewarmed = true
             SettingPicker.prewarm()
@@ -99,7 +100,6 @@ final class SettingsSearch {
 
     /// "Displays › Night Shift"
     func locationText(for setting: Int) -> String {
-        guard let catalog else { return "" }
         let location = catalog.settings[setting].location
         let pane = PaneRegistry.pane(id: location.pane)?.title ?? location.pane
         return ([pane] + [location.tab, location.section].compactMap { $0 }).joined(separator: " › ")
@@ -112,7 +112,8 @@ final class SettingsSearch {
     }
 
     private func ask() {
-        guard let engine, askState != .thinking else { return }
+        guard askState != .thinking else { return }
+        let engine = Self.engine
         let question = query
         askState = .thinking
         askTask = Task { @MainActor in

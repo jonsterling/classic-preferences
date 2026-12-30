@@ -10,7 +10,7 @@ struct BookmarksView: View {
     private var search: SettingsSearch { .shared }
 
     var body: some View {
-        let settings = search.catalog.map { bookmarks.settings(in: $0) } ?? []
+        let settings = bookmarks.settings(in: search.catalog)
         VStack(alignment: .leading, spacing: 0) {
             Text("Bookmarks")
                 .font(.system(size: 13, weight: .semibold))
@@ -52,38 +52,37 @@ struct BookmarksView: View {
     }
 
     @ViewBuilder private func row(_ setting: Int) -> some View {
-        if let catalog = search.catalog {
-            let entry = catalog.settings[setting]
-            HStack(spacing: 8) {
-                if let pane = PaneRegistry.pane(id: entry.location.pane) {
-                    PaneIconView(icon: pane.icon, size: 22)
-                }
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(catalog.title(of: setting)).lineLimit(1)
-                    Text(search.locationText(for: setting))
-                        .font(.system(size: 10))
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
-                Spacer(minLength: 0)
-                if hovered == entry.id {
-                    Button { bookmarks.remove(entry.id) } label: { Image(systemName: "xmark.circle.fill") }
-                        .buttonStyle(.plain)
-                        .foregroundStyle(.secondary)
-                        .help("Remove from Bookmarks")
-                }
+        let catalog = search.catalog
+        let entry = catalog.settings[setting]
+        HStack(spacing: 8) {
+            if let pane = PaneRegistry.pane(id: entry.location.pane) {
+                PaneIconView(icon: pane.icon, size: 22)
             }
-            .padding(.vertical, 2)
-            .contentShape(Rectangle())
-            .onHover { hovered = $0 ? entry.id : (hovered == entry.id ? nil : hovered) }
-            .onTapGesture {
-                dismiss()
-                AppModel.shared.open(setting: setting)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(catalog.title(of: setting)).lineLimit(1)
+                Text(search.locationText(for: setting))
+                    .font(.system(size: 10))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
-            .contextMenu {
-                Button("Open") { dismiss(); AppModel.shared.open(setting: setting) }
-                Button("Remove from Bookmarks", systemImage: "bookmark.slash") { bookmarks.remove(entry.id) }
+            Spacer(minLength: 0)
+            if hovered == entry.id {
+                Button { bookmarks.remove(entry.id) } label: { Image(systemName: "xmark.circle.fill") }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(.secondary)
+                    .help("Remove from Bookmarks")
             }
+        }
+        .padding(.vertical, 2)
+        .contentShape(Rectangle())
+        .onHover { hovered = $0 ? entry.id : (hovered == entry.id ? nil : hovered) }
+        .onTapGesture {
+            dismiss()
+            AppModel.shared.open(setting: setting)
+        }
+        .contextMenu {
+            Button("Open") { dismiss(); AppModel.shared.open(setting: setting) }
+            Button("Remove from Bookmarks", systemImage: "bookmark.slash") { bookmarks.remove(entry.id) }
         }
     }
 }

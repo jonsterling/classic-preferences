@@ -51,6 +51,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if UserDefaults.standard.string(forKey: "snapshot") == nil {
             AppSettings.shared.activate()
         }
+        SettingsSearch.shared.prepareIndex()
         Snapshotter.runIfRequested()
     }
 }

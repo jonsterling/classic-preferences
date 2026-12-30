@@ -69,27 +69,26 @@ private struct ResultRow: View {
     @ViewBuilder private var content: some View {
         switch row {
         case .hit(let hit):
-            if let catalog = search.catalog {
-                let location = catalog.settings[hit.setting].location
-                if let pane = PaneRegistry.pane(id: location.pane) {
-                    PaneIconView(icon: pane.icon, size: 20)
+            let catalog = search.catalog
+            let location = catalog.settings[hit.setting].location
+            if let pane = PaneRegistry.pane(id: location.pane) {
+                PaneIconView(icon: pane.icon, size: 20)
+            }
+            VStack(alignment: .leading, spacing: 1) {
+                HStack(spacing: 4) {
+                    Text(catalog.title(of: hit.setting)).lineLimit(1)
+                    if Bookmarks.shared.contains(hit.id) {
+                        Image(systemName: "bookmark.fill")
+                            .font(.system(size: 9))
+                            .foregroundStyle(selected ? Color.white : Color.orange)
+                            .help("Bookmarked")
+                    }
                 }
-                VStack(alignment: .leading, spacing: 1) {
-                    HStack(spacing: 4) {
-                        Text(catalog.title(of: hit.setting)).lineLimit(1)
-                        if Bookmarks.shared.contains(hit.id) {
-                            Image(systemName: "bookmark.fill")
-                                .font(.system(size: 9))
-                                .foregroundStyle(selected ? Color.white : Color.orange)
-                                .help("Bookmarked")
-                        }
-                    }
-                    if location.tab != nil || location.section != nil || catalog.settings[hit.setting].id.contains(".") {
-                        Text(search.locationText(for: hit.setting))
-                            .font(.system(size: 10))
-                            .foregroundStyle(selected ? Color.white.opacity(0.8) : Color.secondary)
-                            .lineLimit(1)
-                    }
+                if location.tab != nil || location.section != nil || catalog.settings[hit.setting].id.contains(".") {
+                    Text(search.locationText(for: hit.setting))
+                        .font(.system(size: 10))
+                        .foregroundStyle(selected ? Color.white.opacity(0.8) : Color.secondary)
+                        .lineLimit(1)
                 }
             }
         case .ask:
