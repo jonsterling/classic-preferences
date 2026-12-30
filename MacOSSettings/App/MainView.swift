@@ -6,6 +6,7 @@ let preferencesWindowWidth: CGFloat = 668
 struct MainView: View {
     @Bindable var model: AppModel
     @State private var showBookmarks = false
+    @FocusState private var searchFocused: Bool
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
@@ -15,6 +16,11 @@ struct MainView: View {
                     .id(pane.id)
             } else {
                 GridView()
+                    .contentShape(Rectangle())
+                    .simultaneousGesture(TapGesture().onEnded {
+                        searchFocused = false
+                        if !model.searchText.isEmpty { model.searchText = "" }
+                    })
             }
         }
         .frame(width: preferencesWindowWidth)
@@ -54,6 +60,11 @@ struct MainView: View {
             }
         }
         .searchable(text: $model.searchText, placement: .toolbar, prompt: "Search")
+        .searchFocused($searchFocused)
+        .onChange(of: model.currentID) { _, pane in
+            if pane != nil { searchFocused = false }
+        }
+        .focusedSceneValue(\.focusPreferencesSearch, $searchFocused)
         .onSubmit(of: .search) {
             SettingsSearch.shared.activateSelection()
         }
