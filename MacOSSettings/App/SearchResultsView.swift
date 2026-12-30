@@ -54,12 +54,20 @@ struct SearchResultsView: View {
 }
 
 private struct ResultRow: View {
+    private enum TitleCenter: AlignmentID {
+        static func defaultValue(in dimensions: ViewDimensions) -> CGFloat {
+            dimensions[VerticalAlignment.center]
+        }
+    }
+
+    private static let titleCenter = VerticalAlignment(TitleCenter.self)
+
     let row: SettingsSearch.Row
     let selected: Bool
     private var search: SettingsSearch { .shared }
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(alignment: Self.titleCenter, spacing: 8) {
             content
             Spacer(minLength: 0)
         }
@@ -87,6 +95,7 @@ private struct ResultRow: View {
                             .help("Bookmarked")
                     }
                 }
+                .alignmentGuide(Self.titleCenter) { $0[VerticalAlignment.center] }
                 if location.tab != nil || location.section != nil || catalog.settings[hit.setting].id.contains(".") {
                     Text(search.locationText(for: hit.setting))
                         .font(.system(size: 10))
@@ -102,6 +111,7 @@ private struct ResultRow: View {
                 switch search.askState {
                 case .idle:
                     Text("Ask: “\(search.query)”").lineLimit(1)
+                        .alignmentGuide(Self.titleCenter) { $0[VerticalAlignment.center] }
                     Text("Let Apple Intelligence find the setting")
                         .font(.system(size: 10))
                         .foregroundStyle(selected ? Color.white.opacity(0.8) : Color.secondary)
