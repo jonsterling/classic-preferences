@@ -1,3 +1,4 @@
+import Accelerate
 import Foundation
 import NaturalLanguage
 
@@ -72,7 +73,7 @@ final class SemanticIndex: @unchecked Sendable {
                     for (row, setting) in index.settings.enumerated() {
                         let base = row * index.dimension
                         var dot: Float = 0
-                        for i in 0..<index.dimension { dot += vectors[base + i] * q[i] }
+                        vDSP_dotpr(vectors.baseAddress! + base, 1, q.baseAddress!, 1, &dot, vDSP_Length(index.dimension))
                         if Double(dot) > result[setting] ?? -1 { result[setting] = Double(dot) }
                     }
                 }
