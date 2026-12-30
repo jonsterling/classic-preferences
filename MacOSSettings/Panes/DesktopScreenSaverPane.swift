@@ -15,6 +15,7 @@ struct DesktopScreenSaverPane: View {
 
 // MARK: - Thumbnails
 
+@MainActor
 private enum Thumbnails {
     private static let cache = NSCache<NSURL, NSImage>()
 
@@ -41,7 +42,7 @@ private enum Thumbnails {
         return image
     }
 
-    private static func thumbnailURL(for url: URL) -> URL? {
+    nonisolated private static func thumbnailURL(for url: URL) -> URL? {
         guard url.path.hasPrefix("/System/Library/Desktop Pictures/") else { return nil }
         let candidate = URL(fileURLWithPath: "/System/Library/Desktop Pictures/.thumbnails")
             .appendingPathComponent(url.deletingPathExtension().lastPathComponent + ".heic")

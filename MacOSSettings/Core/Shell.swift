@@ -1,5 +1,6 @@
 import Foundation
 import AppKit
+import Synchronization
 
 struct ShellResult {
     let status: Int32
@@ -27,11 +28,12 @@ enum Shell {
         } catch {
             return ShellResult(status: -1, out: "", err: error.localizedDescription)
         }
-        var errData = Data()
+        let errData = Mutex(Data())
         let group = DispatchGroup()
         group.enter()
         DispatchQueue.global().async {
-            errData = errPipe.fileHandleForReading.readDataToEndOfFile()
+            let data = errPipe.fileHandleForReading.readDataToEndOfFile()
+            errData.withLock { $0 = data }
             group.leave()
         }
         let outData = outPipe.fileHandleForReading.readDataToEndOfFile()
@@ -39,7 +41,7 @@ enum Shell {
         process.waitUntilExit()
         return ShellResult(status: process.terminationStatus,
                            out: String(decoding: outData, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines),
-                           err: String(decoding: errData, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines))
+                           err: String(decoding: errData.withLock { $0 }, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines))
     }
 
     /// Runs a command off the main thread.

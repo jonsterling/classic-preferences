@@ -6,6 +6,7 @@ import Observation
 /// Stored in this app's own defaults (`Bookmarks`), never in a system domain. Launch arguments can override it
 /// for snapshots without touching the saved list: `-Bookmarks '(general.appearance, dock.autohide)'`.
 @Observable
+@MainActor
 final class Bookmarks {
     static let shared = Bookmarks()
     private static let key = "Bookmarks"

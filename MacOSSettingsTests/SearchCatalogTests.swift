@@ -31,6 +31,7 @@ struct SearchCatalogTests {
     /// Panes whose `.prefTab` calls are inside sheets, not top-level tabs a search result could select.
     static let sheetTabPanes: Set<String> = ["network"]
 
+    @MainActor
     @Test func everyPaneHasAnEntry() {
         let paneEntries = Set(Self.catalog.settings.filter { $0.id == $0.location.pane }.map(\.id))
         for pane in PaneRegistry.all {
@@ -38,6 +39,7 @@ struct SearchCatalogTests {
         }
     }
 
+    @MainActor
     @Test func entriesPointAtExistingPanesTabsAndSections() throws {
         for setting in Self.catalog.settings {
             let location = setting.location

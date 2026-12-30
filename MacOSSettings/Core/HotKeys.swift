@@ -59,6 +59,7 @@ struct KeyShortcut: Codable, Equatable {
 }
 
 /// One system-wide shortcut via Carbon's `RegisterEventHotKey`, which works without any permission.
+@MainActor
 final class GlobalHotKey {
     static let shared = GlobalHotKey()
 
@@ -98,6 +99,7 @@ final class GlobalHotKey {
 
 /// Takes over ⌥ + brightness / volume / keyboard-light keys, which macOS uses to open the matching System Settings
 /// pane, and opens our pane instead. Needs an active event tap, so the app must have Accessibility access.
+@MainActor
 final class MediaKeyInterceptor {
     static let shared = MediaKeyInterceptor()
 

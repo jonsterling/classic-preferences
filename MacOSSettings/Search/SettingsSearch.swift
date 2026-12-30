@@ -4,6 +4,7 @@ import Observation
 /// Rank once per query using the indexes available when the user types.
 /// Finishing the background index must never reshuffle visible results.
 @Observable
+@MainActor
 final class SettingsSearch {
     static let shared = SettingsSearch()
 
@@ -32,7 +33,7 @@ final class SettingsSearch {
     private init() {}
 
     // An early query can share the lexical engine without waiting for embeddings.
-    private static let engine = SettingsSearchEngine(catalog: try! SearchCatalog.load())
+    nonisolated private static let engine = SettingsSearchEngine(catalog: try! SearchCatalog.load())
 
     @MainActor
     func prepareIndex() {

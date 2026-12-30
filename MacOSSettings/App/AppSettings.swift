@@ -1,11 +1,12 @@
 import AppKit
-import ApplicationServices
+@preconcurrency import var ApplicationServices.kAXTrustedCheckOptionPrompt
 import Observation
 import ServiceManagement
 
 /// This app's own preferences (Settings… / ⌘,): the global shortcut, taking over the ⌥ + media-key shortcuts that
 /// open System Settings, and launching at login. Stored in this app's defaults, never in a system domain.
 @Observable
+@MainActor
 final class AppSettings {
     static let shared = AppSettings()
 
@@ -77,7 +78,9 @@ final class AppSettings {
         if on {
             // Asked for only here, in response to the user turning this on.
             if !AXIsProcessTrusted() {
-                AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue(): true] as CFDictionary)
+                AXIsProcessTrustedWithOptions([
+                    kAXTrustedCheckOptionPrompt.takeUnretainedValue(): true
+                ] as CFDictionary)
             }
             startMediaKeys()
         } else {
@@ -121,6 +124,7 @@ final class AppSettings {
 }
 
 /// Brings the app and its main window to the front, reopening the window if it was closed.
+@MainActor
 enum AppActivation {
     /// Set by `MainView` (SwiftUI's `openWindow(id: "main")`).
     static var openMainWindow: (() -> Void)?

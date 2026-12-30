@@ -14,6 +14,7 @@ struct Pane: Identifiable {
     let makeView: () -> AnyView
 }
 
+@MainActor
 enum PaneRegistry {
     private static func pane<V: View>(_ id: String, _ title: String, _ icon: PaneIcon, _ row: PaneRow,
                                       settings: String?,

@@ -10,18 +10,17 @@ private struct BTDevice: Identifiable {
     let name: String
     let connected: Bool
     let symbol: String
-    let device: IOBluetoothDevice
 }
 
 private enum BTLoader {
-    /// Reads paired devices. IOBluetooth is used from the main thread only.
+    /// Reads paired devices. Only value snapshots cross queues.
     @MainActor
     static func devices() -> [BTDevice] {
         let paired = (IOBluetoothDevice.pairedDevices() as? [IOBluetoothDevice]) ?? []
         return paired.map { device in
             let name = device.nameOrAddress ?? device.addressString ?? "Unknown Device"
             return BTDevice(address: device.addressString ?? name, name: name, connected: device.isConnected(),
-                            symbol: symbol(for: device, name: name), device: device)
+                            symbol: symbol(for: device, name: name))
         }
         .sorted { ($0.connected ? 0 : 1, $0.name.lowercased()) < ($1.connected ? 0 : 1, $1.name.lowercased()) }
     }
@@ -200,10 +199,10 @@ struct BluetoothPane: View {
 
     private func toggle(_ device: BTDevice) {
         busy.insert(device.id)
-        let target = device.device
         let connect = !device.connected
         DispatchQueue.global(qos: .userInitiated).async {
-            let status = connect ? target.openConnection() : target.closeConnection()
+            let target = IOBluetoothDevice(addressString: device.address)
+            let status = connect ? target?.openConnection() : target?.closeConnection()
             DispatchQueue.main.async {
                 busy.remove(device.id)
                 refresh()

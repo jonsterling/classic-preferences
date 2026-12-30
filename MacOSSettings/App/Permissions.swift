@@ -7,6 +7,7 @@ import Observation
 /// Status of the macOS permissions this app uses, for the welcome guide. Reading a status never prompts; each
 /// `request…` is only called from a button the user clicked.
 @Observable
+@MainActor
 final class Permissions: NSObject {
     static let shared = Permissions()
 
@@ -23,7 +24,7 @@ final class Permissions: NSObject {
     @ObservationIgnored private let locationManager = CLLocationManager()
     @ObservationIgnored private var bluetoothManager: CBCentralManager?
 
-    private static let systemEvents = "com.apple.systemevents"
+    nonisolated private static let systemEvents = "com.apple.systemevents"
 
     private override init() {
         super.init()
@@ -82,7 +83,7 @@ final class Permissions: NSObject {
     }
 
     /// nil when it can't be determined (System Events not running).
-    private static func automationState(ask: Bool) -> State? {
+    nonisolated private static func automationState(ask: Bool) -> State? {
         var target = AEAddressDesc()
         let created = systemEvents.withCString {
             AECreateDesc(DescType(typeApplicationBundleID), $0, systemEvents.utf8.count, &target)
@@ -99,11 +100,11 @@ final class Permissions: NSObject {
 }
 
 extension Permissions: CLLocationManagerDelegate, CBCentralManagerDelegate {
-    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+    nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         DispatchQueue.main.async { self.refresh() }
     }
 
-    func centralManagerDidUpdateState(_ central: CBCentralManager) {
+    nonisolated func centralManagerDidUpdateState(_ central: CBCentralManager) {
         DispatchQueue.main.async { self.refresh() }
     }
 }

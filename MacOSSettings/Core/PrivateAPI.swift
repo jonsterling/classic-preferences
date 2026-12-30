@@ -136,6 +136,7 @@ enum PrivateAPI {
 
 // MARK: - Night Shift (CoreBrightness CBBlueLightClient)
 
+@MainActor
 final class NightShift {
     enum Mode: Int32 { case off = 0, sunsetToSunrise = 1, custom = 2 }
 

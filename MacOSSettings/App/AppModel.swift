@@ -3,6 +3,7 @@ import Observation
 
 /// Navigation and search state for the single preferences window.
 @Observable
+@MainActor
 final class AppModel {
     static let shared = AppModel()
 

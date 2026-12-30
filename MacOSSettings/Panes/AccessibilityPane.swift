@@ -202,6 +202,7 @@ private struct DisplayOption: Identifiable {
     let accessibilityKey: String        // com.apple.Accessibility
 }
 
+@MainActor
 private let displayOptions: [DisplayOption] = [
     DisplayOption(id: "invert", title: "Invert colors",
                   read: { NSWorkspace.shared.accessibilityDisplayShouldInvertColors },
