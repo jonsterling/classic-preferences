@@ -15,7 +15,7 @@ struct MacOSSettingsApp: App {
             MainView(model: model)
         }
         .windowResizability(.contentSize)
-				.windowToolbarStyle(.expanded)
+        .windowToolbarStyle(.expanded)
         .commands {
             CommandGroup(replacing: .newItem) {}
             CommandGroup(after: .pasteboard) {

@@ -32,25 +32,40 @@ struct MainView: View {
         }
         .environment(model)
         .navigationTitle(model.currentPane?.title ?? "System Preferences")
-        .toolbar {
-            ToolbarItemGroup(placement: .navigation) {
-                ControlGroup {
-                    Button { model.goBack() } label: { Image(systemName: "chevron.left") }
-                        .disabled(!model.canGoBack)
-                        .help("Back")
-                    Button { model.goForward() } label: { Image(systemName: "chevron.right") }
-                        .disabled(!model.canGoForward)
-                        .help("Forward")
+        .toolbar(id: "preferences") {
+            ToolbarItem(id: "history", placement: .navigation) {
+                // The outer group supplies the toolbar and palette title. The inner group draws the segments.
+                ControlGroup("Back/Forward") {
+                    ControlGroup {
+                        Button("Back", systemImage: "chevron.left") { model.goBack() }
+                            .disabled(!model.canGoBack)
+                            .help("Back")
+                        Button("Forward", systemImage: "chevron.right") { model.goForward() }
+                            .disabled(!model.canGoForward)
+                            .help("Forward")
+                    }
+                    .controlGroupStyle(.navigation)
                 }
-                .controlGroupStyle(.navigation)
                 .focusEffectDisabled()
+                .accessibilityLabel("Back/Forward")
+            }
+            .customizationBehavior(.disabled)
 
-                Button { model.showAll() } label: { Image(systemName: "square.grid.4x3.fill") }
+            if #available(macOS 26, *) {
+                ToolbarSpacer(.fixed, placement: .primaryAction)
+                    .customizationBehavior(.disabled)
+            }
+
+            ToolbarItem(id: "showAll", placement: .primaryAction) {
+                Button { model.showAll() } label: { Label("Show All", systemImage: "square.grid.4x3.fill") }
                     .help("Show All")
                     .focusEffectDisabled()
+            }
+            .customizationBehavior(.disabled)
 
+            ToolbarItem(id: "bookmarks", placement: .primaryAction) {
                 Button { showBookmarks.toggle() } label: {
-                    Image(systemName: Bookmarks.shared.ids.isEmpty ? "bookmark" : "bookmark.fill")
+                    Label("Bookmarks", systemImage: Bookmarks.shared.ids.isEmpty ? "bookmark" : "bookmark.fill")
                 }
                 .help("Bookmarks")
                 .focusEffectDisabled()
@@ -58,16 +73,20 @@ struct MainView: View {
                     BookmarksView { showBookmarks = false }
                 }
             }
+
+            if #available(macOS 26, *) {
+                ToolbarSpacer(.flexible, placement: .primaryAction)
+                    .customizationBehavior(.disabled)
+            } else {
+                ToolbarItem(id: "space", placement: .primaryAction) { Spacer() }
+                    .customizationBehavior(.disabled)
+            }
+            searchItem
         }
-        .searchable(text: $model.searchText, placement: .toolbar, prompt: "Search")
-        .searchFocused($searchFocused)
         .onChange(of: model.currentID) { _, pane in
             if pane != nil { searchFocused = false }
         }
         .focusedSceneValue(\.focusPreferencesSearch, $searchFocused)
-        .onSubmit(of: .search) {
-            SettingsSearch.shared.activateSelection()
-        }
         .onAppear {
             AppActivation.openMainWindow = { [openWindow] in openWindow(id: "main") }
             if WelcomeView.shouldShowAtLaunch { model.showWelcome = true }
@@ -82,6 +101,59 @@ struct MainView: View {
             Button("OK", role: .cancel) {}
         } message: {
             Text(model.errorMessage ?? "")
+        }
+    }
+
+    // A standalone NSSearchField avoids the .searchable snapshot crash during customisation.
+	  // See https://openradar.appspot.com/FB25516979
+    private var searchItem: some CustomizableToolbarContent {
+        ToolbarItem(id: "preferencesSearch", placement: .primaryAction) {
+            ToolbarSearchField(text: $model.searchText, showingPane: model.currentID != nil)
+                .accessibilityLabel("Search")
+                .frame(width: 190)
+                .focused($searchFocused)
+        }
+        .customizationBehavior(.disabled)
+    }
+}
+
+private struct ToolbarSearchField: NSViewRepresentable {
+    @Binding var text: String
+    let showingPane: Bool
+
+    func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
+
+    func makeNSView(context: Context) -> NSSearchField {
+        let field = NSSearchField()
+        field.placeholderString = "Search"
+        field.delegate = context.coordinator
+        return field
+    }
+
+    func updateNSView(_ field: NSSearchField, context: Context) {
+        // SwiftUI can clear its focus state while AppKit still owns the field editor.
+        if showingPane && !context.coordinator.wasShowingPane, field.currentEditor() != nil {
+            field.window?.makeFirstResponder(nil)
+        }
+        context.coordinator.wasShowingPane = showingPane
+        if field.stringValue != text { field.stringValue = text }
+    }
+
+    final class Coordinator: NSObject, NSSearchFieldDelegate {
+        let text: Binding<String>
+        var wasShowingPane = false
+
+        init(text: Binding<String>) { self.text = text }
+
+        func controlTextDidChange(_ notification: Notification) {
+            guard let field = notification.object as? NSSearchField else { return }
+            text.wrappedValue = field.stringValue
+        }
+
+        func control(_ control: NSControl, textView: NSTextView, doCommandBy selector: Selector) -> Bool {
+            guard selector == #selector(NSResponder.insertNewline(_:)) else { return false }
+            SettingsSearch.shared.activateSelection()
+            return true
         }
     }
 }
