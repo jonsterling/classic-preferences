@@ -25,7 +25,7 @@ struct BookmarksView: View {
                         .foregroundStyle(.secondary)
                     Text("No Bookmarks")
                         .font(.system(size: 13, weight: .medium))
-                    Text("Right-click (or Control-click) a setting in any pane and choose “Add to Bookmarks” to keep it here. Bookmarked settings have an orange dot and rank higher in search.")
+                    Text("Right-click (or Control-click) a pane icon or an individual setting and choose “Add to Bookmarks” to keep it here. Bookmarks have an orange dot and rank higher in search.")
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -60,7 +60,7 @@ struct BookmarksView: View {
             }
             VStack(alignment: .leading, spacing: 1) {
                 Text(catalog.title(of: setting)).lineLimit(1)
-                Text(search.locationText(for: setting))
+                Text(entry.id == entry.location.pane ? "Preference pane" : search.locationText(for: setting))
                     .font(.system(size: 10))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)

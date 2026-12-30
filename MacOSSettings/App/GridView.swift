@@ -76,6 +76,11 @@ private struct PaneTile: View {
         } label: {
             VStack(spacing: 4) {
                 PaneIconView(icon: pane.icon, size: 40)
+                    .overlay(alignment: .topTrailing) {
+                        if Bookmarks.shared.contains(pane.id) {
+                            BookmarkDot().offset(x: 8)
+                        }
+                    }
                 Text(pane.title)
                     .font(.system(size: 11))
                     .multilineTextAlignment(.center)
@@ -98,6 +103,7 @@ private struct PaneTile: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .bookmarkMenu(pane.id)
         .focusEffectDisabled()
         .opacity(dimmed ? 0.3 : 1)
         .animation(.easeOut(duration: 0.15), value: model.searchText)

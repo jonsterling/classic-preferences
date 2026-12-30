@@ -5,6 +5,16 @@ import AppKit
 // The same tag makes the control bookmarkable: right-click → "Add to Bookmarks", shown with a dot beside it.
 
 extension View {
+    func bookmarkMenu(_ id: String) -> some View {
+        contextMenu {
+            if Bookmarks.shared.contains(id) {
+                Button("Remove from Bookmarks", systemImage: "bookmark.slash") { Bookmarks.shared.remove(id) }
+            } else {
+                Button("Add to Bookmarks", systemImage: "bookmark") { Bookmarks.shared.toggle(id) }
+            }
+        }
+    }
+
     /// Marks this control (or row) as the place of search catalog entry `id` ("general.appearance"). Opening that
     /// search result scrolls it into view and spotlights it for a moment, and right-clicking it offers to bookmark it.
     ///
@@ -36,13 +46,7 @@ private struct SearchTargetModifier: ViewModifier {
                     // Beside the first line, so rows with a subtitle or a slider keep it next to their title.
                     if Bookmarks.shared.contains(id) { BookmarkDot().offset(x: -12, y: 5.5) }
                 }
-                .contextMenu {
-                    if Bookmarks.shared.contains(id) {
-                        Button("Remove from Bookmarks", systemImage: "bookmark.slash") { Bookmarks.shared.remove(id) }
-                    } else {
-                        Button("Add to Bookmarks", systemImage: "bookmark") { Bookmarks.shared.toggle(id) }
-                    }
-                }
+                .bookmarkMenu(id)
         } else {
             spotlighted(content)
         }

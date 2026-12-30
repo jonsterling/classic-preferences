@@ -101,7 +101,7 @@ private struct IntroPage: View {
                         text: "Type what you want, like “screen too yellow”. With Apple Intelligence you can also ask full questions.")
                 Feature(symbol: "bookmark",
                         title: "Bookmarks",
-                        text: "Right-click any setting to bookmark it. Bookmarks are in the toolbar and rank higher in search.")
+                        text: "Right-click a pane icon or setting to bookmark it. Bookmarks are in the toolbar and rank higher in search.")
                 Feature(symbol: "lock",
                         title: "Your password, only when needed",
                         text: "Some system-wide settings need an administrator password. macOS remembers it for a few minutes.")
