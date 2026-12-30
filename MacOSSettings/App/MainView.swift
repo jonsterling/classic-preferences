@@ -25,7 +25,7 @@ struct MainView: View {
             }
         }
         .environment(model)
-        .navigationTitle(model.currentPane?.title ?? "Preferences (Classic)")
+        .navigationTitle(model.currentPane?.title ?? "System Preferences")
         .toolbar {
             ToolbarItemGroup(placement: .navigation) {
                 ControlGroup {

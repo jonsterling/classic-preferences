@@ -135,7 +135,7 @@
 		D30DB1ACB648164DEFE4B0FA /* SoundPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPane.swift; sourceTree = "<group>"; };
 		D4CE78AA721D5746B55CD8AF /* SecurityPrivacyPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityPrivacyPane.swift; sourceTree = "<group>"; };
 		D754251D99370BC5DDE05E6C /* MousePane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MousePane.swift; sourceTree = "<group>"; };
-		DFEF4625BBCAAAA532FAF899 /* icon.icon */ = {isa = PBXFileReference; path = icon.icon; sourceTree = "<group>"; };
+		DFEF4625BBCAAAA532FAF899 /* icon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = icon.icon; sourceTree = "<group>"; };
 		E18BC683A2599ED0E5A0377A /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		E2B036E68B7E22BCF763BFB7 /* SettingsSearchEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSearchEngine.swift; sourceTree = "<group>"; };
 		E5FD03D9B4C5C4C93FADD84C /* SiriPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriPane.swift; sourceTree = "<group>"; };
@@ -341,7 +341,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					63C3D28369C45F1C4A234DAE = {
 						ProvisioningStyle = Manual;
@@ -352,7 +352,6 @@
 				};
 			};
 			buildConfigurationList = 05FC0FC38B62C58293158609 /* Build configuration list for PBXProject "MacOSSettings" */;
-			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -362,6 +361,7 @@
 			mainGroup = 86EDB7D3249DFBE703187D5A;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
+			productRefGroup = 2550F39282E300EED4BD958B /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -553,7 +553,7 @@
 				OTHER_LDFLAGS = "-weak_framework FoundationModels";
 				PRODUCT_BUNDLE_IDENTIFIER = com.terhechte.MacOSSettings;
 				PRODUCT_MODULE_NAME = MacOSSettings;
-				PRODUCT_NAME = Preferences;
+				PRODUCT_NAME = "System Preferences";
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -629,7 +629,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.terhechte.MacOSSettingsTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Preferences.app/Contents/MacOS/Preferences";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/System Preferences.app/Contents/MacOS/System Preferences";
 			};
 			name = Release;
 		};
@@ -648,7 +648,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.terhechte.MacOSSettingsTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Preferences.app/Contents/MacOS/Preferences";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/System Preferences.app/Contents/MacOS/System Preferences";
 			};
 			name = Debug;
 		};
@@ -673,7 +673,7 @@
 				OTHER_LDFLAGS = "-weak_framework FoundationModels";
 				PRODUCT_BUNDLE_IDENTIFIER = com.terhechte.MacOSSettings;
 				PRODUCT_MODULE_NAME = MacOSSettings;
-				PRODUCT_NAME = Preferences;
+				PRODUCT_NAME = "System Preferences";
 				SDKROOT = macosx;
 			};
 			name = Release;

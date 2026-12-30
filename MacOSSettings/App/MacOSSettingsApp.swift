@@ -6,7 +6,7 @@ struct MacOSSettingsApp: App {
     private let model = AppModel.shared
 
     var body: some Scene {
-        Window("Preferences (Classic)", id: "main") {
+        Window("System Preferences", id: "main") {
             MainView(model: model)
         }
         .windowResizability(.contentSize)

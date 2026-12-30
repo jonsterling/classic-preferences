@@ -82,7 +82,7 @@ private struct IntroPage: View {
                     .resizable()
                     .frame(width: 72, height: 72)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Welcome to Preferences (Classic)")
+                    Text("Welcome to System Preferences")
                         .font(.system(size: 20, weight: .semibold))
                     Text("The familiar System Preferences window, for today's macOS.")
                         .foregroundStyle(.secondary)
