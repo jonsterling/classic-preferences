@@ -93,7 +93,10 @@ final class SettingsSearch {
 
     func activate(_ row: Row) {
         switch row {
-        case .hit(let hit): AppModel.shared.open(setting: hit.setting)
+        case .hit(let hit):
+            askTask?.cancel()
+            askState = .idle
+            AppModel.shared.open(setting: hit.setting)
         case .ask: ask()
         }
     }

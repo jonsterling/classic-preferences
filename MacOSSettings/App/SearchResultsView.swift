@@ -18,10 +18,13 @@ struct SearchResultsView: View {
             }
             ForEach(Array(rows.enumerated()), id: \.element) { index, row in
                 if index > 0, row == .ask || rows[index - 1] == .ask { Divider().padding(.vertical, 3) }
-                ResultRow(row: row, selected: index == search.selection)
-                    .contentShape(Rectangle())
-                    .onHover { if $0 { search.selection = index } }
-                    .onTapGesture { search.activate(row) }
+                Button { search.activate(row) } label: {
+                    ResultRow(row: row, selected: index == search.selection)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .focusable(false)
+                .onHover { if $0 { search.selection = index } }
             }
         }
         .padding(5)

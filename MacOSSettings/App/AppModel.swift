@@ -16,6 +16,8 @@ final class AppModel {
 
     var searchText = "" {
         didSet {
+            // The search field can write its current value again when it loses focus.
+            guard searchText != oldValue else { return }
             // Like the classic app: typing a search returns to the icon grid.
             if !searchText.isEmpty, currentID != nil { navigate(to: nil) }
             SettingsSearch.shared.update(searchText)
@@ -32,7 +34,7 @@ final class AppModel {
     var currentPane: Pane? { currentID.flatMap(PaneRegistry.pane(id:)) }
     var canGoBack: Bool { !backStack.isEmpty }
     var canGoForward: Bool { !forwardStack.isEmpty }
-    var isSearching: Bool { !searchText.trimmingCharacters(in: .whitespaces).isEmpty }
+    var isSearching: Bool { currentID == nil && !searchText.trimmingCharacters(in: .whitespaces).isEmpty }
 
     /// Panes containing a current search result, spotlighted in the grid.
     var matchingPaneIDs: Set<String> {
@@ -43,6 +45,10 @@ final class AppModel {
 
     func open(_ id: String, tab: String? = nil, section: String? = nil) {
         searchText = ""
+        openPane(id, tab: tab, section: section)
+    }
+
+    private func openPane(_ id: String, tab: String?, section: String?) {
         pendingTab = tab
         pendingSection = section
         pendingHighlight = nil
@@ -52,7 +58,7 @@ final class AppModel {
     /// Opens the pane of a search catalog entry at its tab and sidebar item.
     func open(setting: Int) {
         let entry = SettingsSearch.shared.catalog.settings[setting]
-        open(entry.location.pane, tab: entry.location.tab, section: entry.location.section)
+        openPane(entry.location.pane, tab: entry.location.tab, section: entry.location.section)
         pendingHighlight = entry.id
         highlightRequested = Date()
     }

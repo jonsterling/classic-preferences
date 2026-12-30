@@ -121,3 +121,21 @@ struct SearchCatalogTests {
         #expect(top.contains(expected), "\"\(query)\" → \(top)")
     }
 }
+
+@MainActor
+@Test func openingSearchResultKeepsQueryForReturnToGrid() throws {
+    let model = AppModel()
+    defer { model.searchText = "" }
+    model.searchText = "display"
+    let hit = try #require(SettingsSearch.shared.results.first)
+    model.open(setting: hit.setting)
+    // Losing focus can commit the same query after the result opens.
+    model.searchText = "display"
+    #expect(model.currentID != nil)
+    #expect(model.searchText == "display")
+    #expect(!model.isSearching)
+
+    model.showAll()
+    #expect(model.isSearching)
+    #expect(model.matchingPaneIDs.contains(SettingsSearch.shared.catalog.settings[hit.setting].location.pane))
+}
