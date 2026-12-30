@@ -37,14 +37,17 @@ struct MainView: View {
                         .help("Forward")
                 }
                 .controlGroupStyle(.navigation)
+                .focusEffectDisabled()
 
                 Button { model.showAll() } label: { Image(systemName: "square.grid.4x3.fill") }
                     .help("Show All")
+                    .focusEffectDisabled()
 
                 Button { showBookmarks.toggle() } label: {
                     Image(systemName: Bookmarks.shared.ids.isEmpty ? "bookmark" : "bookmark.fill")
                 }
                 .help("Bookmarks")
+                .focusEffectDisabled()
                 .popover(isPresented: $showBookmarks, arrowEdge: .bottom) {
                     BookmarksView { showBookmarks = false }
                 }
