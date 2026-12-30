@@ -24,7 +24,7 @@ enum PaneRegistry {
 
     static let all: [Pane] = [
         // Personal
-        pane("general", "General", .uti("gear"), .personal, settings: "com.apple.Appearance-Settings.extension") { GeneralPane() },
+        pane("general", "General", .app("/System/Library/ExtensionKit/Extensions/Appearance.appex"), .personal, settings: "com.apple.Appearance-Settings.extension") { GeneralPane() },
         pane("desktop", "Desktop & Screen Saver", .uti("wallpaper"), .personal, settings: "com.apple.Wallpaper-Settings.extension") { DesktopScreenSaverPane() },
         pane("dock", "Dock & Menu Bar", .uti("desktop"), .personal, settings: "com.apple.Desktop-Settings.extension") { DockPane() },
         pane("missioncontrol", "Mission Control", .app("/System/Applications/Mission Control.app"), .personal, settings: "com.apple.Desktop-Settings.extension") { MissionControlPane() },
