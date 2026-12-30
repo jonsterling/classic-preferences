@@ -63,8 +63,8 @@ The window footer already has "Open in System Settings…" for the pane's `setti
 ## Conventions
 
 - Window width is 668 pt; pane content gets 20 pt padding. Keep each pane ≲ 560 pt tall. Use classic tabs
-  (`PrefTabView { X().prefTab("Title") … }`, e.g. Keyboard/Text/Shortcuts) when a pane has more than that. Don't use
-  SwiftUI's `TabView`: on macOS 26+ it moves into the toolbar or collapses to a single segment.
+  (`PrefTabView { X().prefTab("Title") … }`, e.g. Keyboard/Text/Shortcuts) when a pane has more than that.
+  This wrapper uses SwiftUI’s grouped `TabView` and lets search results select tabs by title.
 - Sidebar panes add `.prefSection { title in … }` to their list so search results can select an item.
 - Mirror the classic pane's labels and layout where possible (US English, "Label:" with a trailing colon).
 - **Loading must never write.** Read state in `onAppear`/`.task`; only write in response to user actions.

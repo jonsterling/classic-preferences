@@ -332,9 +332,7 @@ extension View {
     }
 }
 
-/// Classic System Preferences tabs: a segmented control straddling the top edge of a group box.
-/// SwiftUI's own `TabView` is unusable here on macOS 26+: the automatic style moves into the toolbar and the
-/// grouped style collapses the tab bar to a single segment.
+/// A grouped SwiftUI TabView keeps the tabs inside the pane. The wrapper handles search and tagged selection.
 ///
 ///     PrefTabView {
 ///         KeyboardTab().prefTab("Keyboard")
@@ -362,37 +360,26 @@ struct PrefTabView<Content: View>: View {
     var body: some View {
         Group(subviews: content) { subviews in
             let current = currentIndex(in: subviews)
-            ZStack(alignment: .top) {
-                GroupBox {
-                    Group {
-                        if subviews.indices.contains(current) {
-                            subviews[current]
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .top)
-                    .padding(.top, 24)
-                    .padding(.horizontal, 12)
-                    .padding(.bottom, 16)
-                }
-                .padding(.top, 11)
-
-                Picker("", selection: Binding(
-                    get: { current },
-                    set: { newIndex in
-                        index = newIndex
-                        if let selection, subviews.indices.contains(newIndex) {
-                            selection.wrappedValue = subviews[newIndex].containerValues.prefTabTag
-                        }
-                    }
-                )) {
-                    ForEach(subviews.indices, id: \.self) { i in
-                        Text(subviews[i].containerValues.prefTabTitle ?? "Tab \(i + 1)").tag(i)
+            TabView(selection: Binding<Int>(
+                get: { current },
+                set: { newIndex in
+                    index = newIndex
+                    if let selection, subviews.indices.contains(newIndex) {
+                        selection.wrappedValue = subviews[newIndex].containerValues.prefTabTag
                     }
                 }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .fixedSize()
+            )) {
+                ForEach(subviews.indices, id: \.self) { i in
+                    Tab(value: i) {
+                        subviews[i]
+                            .frame(maxWidth: .infinity, alignment: .top)
+                            .padding(12)
+                    } label: {
+                        Text(subviews[i].containerValues.prefTabTitle ?? "Tab \(i + 1)")
+                    }
+                }
             }
+            .tabViewStyle(.grouped)
             .onAppear { selectPendingTab(in: subviews) }
             .onChange(of: AppModel.shared.pendingTab) { selectPendingTab(in: subviews) }
         }
