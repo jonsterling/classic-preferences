@@ -157,7 +157,7 @@ private struct DefaultBrowserPicker: View {
                 Label {
                     Text(FileManager.default.displayName(atPath: url.path).replacingOccurrences(of: ".app", with: ""))
                 } icon: {
-                    Image(nsImage: NSWorkspace.shared.icon(forFile: url.path))
+                    Image(nsImage: browserIcon(for: url))
                 }
                 .tag(Optional(url))
             }
@@ -167,6 +167,12 @@ private struct DefaultBrowserPicker: View {
             browsers = NSWorkspace.shared.urlsForApplications(toOpen: probe)
             current = NSWorkspace.shared.urlForApplication(toOpen: probe)
         }
+    }
+
+    private func browserIcon(for url: URL) -> NSImage {
+        let icon = NSWorkspace.shared.icon(forFile: url.path)
+        icon.size = NSSize(width: 16, height: 16)
+        return icon
     }
 
     private func setBrowser(_ url: URL?) {
