@@ -6,7 +6,7 @@ let preferencesWindowWidth: CGFloat = 668
 struct MainView: View {
     @Bindable var model: AppModel
     @State private var showBookmarks = false
-    @FocusState private var searchFocused: Bool
+    @State private var searchFocus = ToolbarSearchFocus()
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
@@ -18,7 +18,7 @@ struct MainView: View {
                 GridView()
                     .contentShape(Rectangle())
                     .simultaneousGesture(TapGesture().onEnded {
-                        searchFocused = false
+                        searchFocus.clear()
                         if !model.searchText.isEmpty { model.searchText = "" }
                     })
             }
@@ -83,10 +83,7 @@ struct MainView: View {
             }
             searchItem
         }
-        .onChange(of: model.currentID) { _, pane in
-            if pane != nil { searchFocused = false }
-        }
-        .focusedSceneValue(\.focusPreferencesSearch, $searchFocused)
+        .focusedSceneValue(\.preferencesSearchFocus, searchFocus)
         .onAppear {
             AppActivation.openMainWindow = { [openWindow] in openWindow(id: "main") }
             if WelcomeView.shouldShowAtLaunch { model.showWelcome = true }
@@ -105,21 +102,36 @@ struct MainView: View {
     }
 
     // A standalone NSSearchField avoids the .searchable snapshot crash during customisation.
-	  // See https://openradar.appspot.com/FB25516979
+    // See https://openradar.appspot.com/FB25516979
     private var searchItem: some CustomizableToolbarContent {
         ToolbarItem(id: "preferencesSearch", placement: .primaryAction) {
-            ToolbarSearchField(text: $model.searchText, showingPane: model.currentID != nil)
+            ToolbarSearchField(text: $model.searchText, showingPane: model.currentID != nil, focus: searchFocus)
                 .accessibilityLabel("Search")
                 .frame(width: 190)
-                .focused($searchFocused)
         }
         .customizationBehavior(.disabled)
+    }
+}
+
+@MainActor
+final class ToolbarSearchFocus {
+    weak var field: NSSearchField?
+
+    func focus() {
+        guard let field else { return }
+        field.window?.makeFirstResponder(field)
+    }
+
+    func clear() {
+        guard let field, field.currentEditor() != nil else { return }
+        field.window?.makeFirstResponder(nil)
     }
 }
 
 private struct ToolbarSearchField: NSViewRepresentable {
     @Binding var text: String
     let showingPane: Bool
+    let focus: ToolbarSearchFocus
 
     func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
 
@@ -127,11 +139,12 @@ private struct ToolbarSearchField: NSViewRepresentable {
         let field = NSSearchField()
         field.placeholderString = "Search"
         field.delegate = context.coordinator
+        focus.field = field
         return field
     }
 
     func updateNSView(_ field: NSSearchField, context: Context) {
-        // SwiftUI can clear its focus state while AppKit still owns the field editor.
+        // End editing when navigation opens a pane.
         if showingPane && !context.coordinator.wasShowingPane, field.currentEditor() != nil {
             field.window?.makeFirstResponder(nil)
         }

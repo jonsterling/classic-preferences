@@ -1,14 +1,14 @@
 import SwiftUI
 
 extension FocusedValues {
-    @Entry var focusPreferencesSearch: FocusState<Bool>.Binding?
+    @Entry var preferencesSearchFocus: ToolbarSearchFocus?
 }
 
 @main
 struct MacOSSettingsApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     private let model = AppModel.shared
-    @FocusedValue(\.focusPreferencesSearch) private var focusSearch
+    @FocusedValue(\.preferencesSearchFocus) private var searchFocus
 
     var body: some Scene {
         Window("System Preferences", id: "main") {
@@ -20,9 +20,9 @@ struct MacOSSettingsApp: App {
             CommandGroup(replacing: .newItem) {}
             CommandGroup(after: .pasteboard) {
                 Divider()
-                Button("Search") { focusSearch?.wrappedValue = true }
+                Button("Search") { searchFocus?.focus() }
                     .keyboardShortcut("f", modifiers: .command)
-                    .disabled(focusSearch == nil)
+                    .disabled(searchFocus == nil)
             }
             CommandGroup(before: .toolbar) {
                 Button("Back") { model.goBack() }
