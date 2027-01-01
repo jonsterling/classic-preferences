@@ -94,7 +94,7 @@ The window footer already has "Open in System Settings…" for the pane's `setti
   weighted by rarity. `SemanticIndex` compares `NLEmbedding.sentenceEmbedding` vectors; they're built on first launch
   and cached in `~/Library/Caches/com.terhechte.MacOSSettings/SearchEmbeddings`, keyed by language, embedding
   revision, OS build and a hash of the phrasings, so editing the JSON rebuilds them automatically.
-- `SettingPicker` (FoundationModels, macOS 26+) gets the question and the top 8 candidates, and uses a
+- `SettingPicker` (FoundationModels) gets the question and the top 8 candidates, and uses a
   `DynamicGenerationSchema` with `anyOf` so it can only return one of their ids or "none". Never put the whole
   catalog in the prompt; the on-device context is ~4K tokens.
 - Opening a result sets `AppModel.pendingTab` / `pendingSection` / `pendingHighlight`; `PrefTabView` and
@@ -163,8 +163,8 @@ Steps for a new release:
 2. Raise `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in `project.yml` and `version` in
    `website/2-desktop/site.toml`. If the minimum macOS version or features changed, update `text/en.toml` (and any
    translations) and the README too. Run `xcodegen generate`, then commit and push.
-3. Write release notes in a file outside the repo (e.g. the scratchpad): what's new, what's fixed, "Requires macOS 15
-   Sequoia or later", and how to install (open the disk image, drag Preferences to Applications). Look at
+3. Write release notes in a file outside the repo (e.g. the scratchpad): what's new, what's fixed, "Requires macOS 27
+   or later", and how to install (open the disk image, drag Preferences to Applications). Look at
    `gh release view v1.0` for the tone. `git log v<previous>..HEAD` lists what changed.
 4. `RELEASE_NOTES=<notes file> ./release.sh --publish`. It builds Release for Intel and Apple Silicon, signs, notarizes
    and staples the app, packs `build/release/Preferences.dmg`, signs, notarizes and staples that, then creates and

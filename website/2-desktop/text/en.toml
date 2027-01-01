@@ -12,7 +12,7 @@ language_name = "English"
 title = "Preferences Classic — the System Preferences window you remember, on today’s macOS"
 description = """
 Preferences Classic is a free, open-source re-creation of the System Preferences window from macOS
-Mojave, for macOS 15 and later. The icon grid is back and settings change right in the window;
+Mojave, for macOS 27 and later. The icon grid is back and settings change right in the window;
 search understands things like “screen too yellow”.
 """
 og_description = "The System Preferences window from macOS Mojave, rebuilt for today’s macOS. Free and open source."
@@ -52,7 +52,7 @@ you’re done. Search even knows what “screen too yellow” means.
 """
 version = "Version {{site.version}}"
 license = "Free and open source"
-requires = "macOS 15 Sequoia or later"
+requires = "macOS 27 or later"
 window_alt = """
 The app’s main window: 29 pane icons in four rows, from General, Desktop & Screen Saver and Dock &
 Menu Bar down to Date & Time, Time Machine and Accessibility, with a search field in the toolbar.
@@ -197,7 +197,7 @@ point1_text = """
 377 settings, each with around twenty phrasings, plus on-device language embeddings for the wordings
 nobody wrote down. Typos and half-typed words are fine too.
 """
-point2_title = "Ask, on macOS 26"
+point2_title = "Ask with Apple Intelligence"
 point2_text = """
 With Apple Intelligence on, an “Ask” row at the end of the results takes whole questions, like “how
 do I stop my Mac from sleeping when I close the lid”, and hands them to the on-device model, which
@@ -315,7 +315,7 @@ name) and Automation are all optional, and nothing is requested until you click 
 
 [download]
 title = "Get Preferences Classic"
-lede = "Version {{site.version}} for macOS 15 Sequoia or later. Free, no account, no trial."
+lede = "Version {{site.version}} for macOS 27 or later. Free, no account, no trial."
 note = """
 It comes straight from GitHub rather than the Mac App Store: an app that changes system settings
 can’t be sandboxed, and App Store apps have to be. The <a href="{{site.github}}">source</a> is right
@@ -363,7 +363,7 @@ download from GitHub.
 """
 q6 = "Which macOS versions does it run on?"
 a6 = """
-macOS 15 Sequoia or later. The “Ask” row in search needs macOS 26 with Apple Intelligence turned on;
+macOS 27 or later. The “Ask” row in search needs Apple Intelligence turned on;
 everything else works without it.
 """
 q7 = "Can it change everything?"
@@ -403,5 +403,5 @@ started = "Your download should be on its way."
 fallback = """
 If it doesn’t start, <a href="{{site.download_file}}">click here</a>.
 """
-details = "Version {{site.version}} for macOS 15 Sequoia or later."
+details = "Version {{site.version}} for macOS 27 or later."
 all_versions = "All versions and release notes"

@@ -1,7 +1,5 @@
 import Foundation
-#if canImport(FoundationModels)
 import FoundationModels
-#endif
 
 /// Asks the on-device Apple Intelligence model which of a few candidate settings answers a question.
 ///
@@ -22,48 +20,35 @@ enum SettingPicker {
 
     static let noneID = "none"
 
-    /// Whether the model can be used right now (macOS 26+, Apple silicon, Apple Intelligence on and downloaded).
+    /// Whether the model can be used right now (Apple silicon, Apple Intelligence on and downloaded).
     static var isAvailable: Bool {
-        #if canImport(FoundationModels)
-        if #available(macOS 26, *) {
-            return SystemLanguageModel.default.isAvailable
-        }
-        #endif
-        return false
+        SystemLanguageModel.default.isAvailable
     }
 
     /// Loads the model ahead of the first question, e.g. once the user has typed a few words.
     static func prewarm() {
-        #if canImport(FoundationModels)
-        if #available(macOS 26, *), SystemLanguageModel.default.isAvailable {
-            LanguageModelSession(instructions: instructions).prewarm()
-        }
-        #endif
+        guard isAvailable else { return }
+        LanguageModelSession(instructions: instructions).prewarm()
     }
 
     /// The chosen candidate's id, or nil if the model found none of them fitting.
     static func pick(question: String, from candidates: [Candidate]) async throws -> String? {
-        #if canImport(FoundationModels)
-        if #available(macOS 26, *) {
-            guard SystemLanguageModel.default.isAvailable else { throw Failure.unavailable }
-            let choice = DynamicGenerationSchema(
-                name: "SettingChoice",
-                properties: [
-                    .init(name: "settingID",
-                          description: "The id of the setting that best answers the request, or \"none\".",
-                          schema: DynamicGenerationSchema(name: "SettingID", anyOf: candidates.map(\.id) + [noneID]))
-                ]
-            )
-            let schema = try GenerationSchema(root: choice, dependencies: [])
-            let session = LanguageModelSession(instructions: instructions)
-            let response = try await session.respond(to: prompt(question: question, candidates: candidates),
-                                                     schema: schema,
-                                                     options: GenerationOptions(samplingMode: .greedy))
-            let id = try response.content.value(String.self, forProperty: "settingID")
-            return id == noneID ? nil : id
-        }
-        #endif
-        throw Failure.unavailable
+        guard isAvailable else { throw Failure.unavailable }
+        let choice = DynamicGenerationSchema(
+            name: "SettingChoice",
+            properties: [
+                .init(name: "settingID",
+                      description: "The id of the setting that best answers the request, or \"none\".",
+                      schema: DynamicGenerationSchema(name: "SettingID", anyOf: candidates.map(\.id) + [noneID]))
+            ]
+        )
+        let schema = try GenerationSchema(root: choice, dependencies: [])
+        let session = LanguageModelSession(instructions: instructions)
+        let response = try await session.respond(to: prompt(question: question, candidates: candidates),
+                                                 schema: schema,
+                                                 options: GenerationOptions(samplingMode: .greedy))
+        let id = try response.content.value(String.self, forProperty: "settingID")
+        return id == noneID ? nil : id
     }
 
     private static let instructions = """

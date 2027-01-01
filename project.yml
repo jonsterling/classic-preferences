@@ -2,12 +2,12 @@ name: MacOSSettings
 options:
   bundleIdPrefix: com.terhechte
   deploymentTarget:
-    macOS: "15.0"
+    macOS: "27.0"
   createIntermediateGroups: true
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MACOSX_DEPLOYMENT_TARGET: "15.0"
+    MACOSX_DEPLOYMENT_TARGET: "27.0"
 targets:
   MacOSSettings:
     type: application
@@ -42,8 +42,6 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.terhechte.MacOSSettings
         PRODUCT_NAME: System Preferences
         PRODUCT_MODULE_NAME: MacOSSettings
-        # FoundationModels only exists on macOS 26+; the app still launches on 15.
-        OTHER_LDFLAGS: "-weak_framework FoundationModels"
         # Local builds are signed ad hoc; release.sh re-signs with Developer ID and notarizes.
         CODE_SIGN_IDENTITY: "-"
         CODE_SIGN_STYLE: Manual

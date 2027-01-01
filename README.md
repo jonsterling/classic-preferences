@@ -11,7 +11,7 @@ xcodebuild -project MacOSSettings.xcodeproj -scheme MacOSSettings -derivedDataPa
 open "build/main/Build/Products/Debug/Preferences.app"
 ```
 
-Requires macOS 15+. The app isn't sandboxed. Settings that need root ask
+Requires macOS 27 or later. The app isn't sandboxed. Settings that need root ask
 for an administrator password, and macOS remembers it for about 5 minutes. See `DEVELOPING.md` for the architecture,
 and `research/` for how every setting was investigated.
 
@@ -24,7 +24,7 @@ understands other wordings ("monitor", "screen too yellow", "taskbar"), unfinish
    matched word by word, with rare words weighted higher.
 2. **On-device embeddings**: `NLEmbedding` sentence vectors catch queries that share no words with any phrasing. They're
    computed on first launch (~15 s in the background) and cached per OS build.
-3. **Apple Intelligence** (macOS 26+, when enabled): for sentence-like queries an "Ask" row lets the on-device model
+3. **Apple Intelligence** (when enabled): for sentence-like queries an "Ask" row lets the on-device model
    pick the best of the top 8 candidates, e.g. "how do I stop my Mac from sleeping when I close the lid". The model
    can only answer with one of those candidates.
 

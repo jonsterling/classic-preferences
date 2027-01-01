@@ -51,10 +51,8 @@ struct MainView: View {
             }
             .customizationBehavior(.disabled)
 
-            if #available(macOS 26, *) {
-                ToolbarSpacer(.fixed, placement: .primaryAction)
-                    .customizationBehavior(.disabled)
-            }
+            ToolbarSpacer(.fixed, placement: .primaryAction)
+                .customizationBehavior(.disabled)
 
             ToolbarItem(id: "showAll", placement: .primaryAction) {
                 Button { model.showAll() } label: { Label("Show All", systemImage: "square.grid.4x3.fill") }
@@ -74,14 +72,12 @@ struct MainView: View {
                 }
             }
 
-            if #available(macOS 26, *) {
-                ToolbarSpacer(.flexible, placement: .primaryAction)
-                    .customizationBehavior(.disabled)
-            } else {
-                ToolbarItem(id: "space", placement: .primaryAction) { Spacer() }
-                    .customizationBehavior(.disabled)
-            }
+            ToolbarSpacer(.flexible, placement: .primaryAction)
+                .customizationBehavior(.disabled)
+  					ToolbarSpacer(.fixed, placement: .primaryAction)
+	  						.customizationBehavior(.disabled)
             searchItem
+    						.customizationBehavior(.disabled)
         }
         .focusedSceneValue(\.preferencesSearchFocus, searchFocus)
         .onAppear {
