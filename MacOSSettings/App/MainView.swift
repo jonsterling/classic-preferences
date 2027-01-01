@@ -74,10 +74,10 @@ struct MainView: View {
 
             ToolbarSpacer(.flexible, placement: .primaryAction)
                 .customizationBehavior(.disabled)
-  					ToolbarSpacer(.fixed, placement: .primaryAction)
-	  						.customizationBehavior(.disabled)
             searchItem
-    						.customizationBehavior(.disabled)
+        }
+        .background {
+            PreferencesToolbarCustomization().allowsHitTesting(false)
         }
         .focusedSceneValue(\.preferencesSearchFocus, searchFocus)
         .onAppear {
@@ -105,7 +105,115 @@ struct MainView: View {
                 .accessibilityLabel("Search")
                 .frame(width: 190)
         }
-        .customizationBehavior(.disabled)
+        // The palette's compact default-set preview otherwise drops the search field.
+			  // WTF SwiftUI!
+        .visibilityPriority(.high)
+				.customizationBehavior(.disabled)
+    }
+}
+
+private struct PreferencesToolbarCustomization: NSViewRepresentable {
+    func makeNSView(context: Context) -> ToolbarPolicyView { ToolbarPolicyView() }
+
+    func updateNSView(_ view: ToolbarPolicyView, context: Context) {
+        view.installWhenReady()
+    }
+
+    final class ToolbarPolicyView: NSView, NSToolbarDelegate {
+        private let bookmarks = NSToolbarItem.Identifier("bookmarks")
+        private let search = NSToolbarItem.Identifier("preferencesSearch")
+        private weak var toolbar: NSToolbar?
+        private weak var original: (any NSToolbarDelegate)?
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            if toolbar !== window?.toolbar {
+                if toolbar?.delegate === self {
+                    toolbar?.delegate = original
+                }
+                toolbar = nil
+            }
+            installWhenReady()
+        }
+
+        func installWhenReady() {
+            guard let window, window.toolbar?.delegate !== self else { return }
+            // SwiftUI sets up its toolbar while attaching the window's content.
+            Task { @MainActor [weak self] in
+                guard let self, let toolbar = self.window?.toolbar,
+                      let original = toolbar.delegate, original !== self else { return }
+                self.toolbar = toolbar
+                self.original = original
+                toolbar.delegate = self
+                self.restoreSearchSpacing(in: toolbar)
+            }
+        }
+
+        private func restoreSearchSpacing(in toolbar: NSToolbar) {
+            let currentItems = toolbar.itemIdentifiers
+            let bookmarksIndex = currentItems.firstIndex(of: bookmarks)
+            var lockedItems = currentItems.filter { $0 != bookmarks }
+            guard let searchIndex = lockedItems.firstIndex(of: search) else { return }
+
+            let spacerIndex: Int
+            if searchIndex > 0, lockedItems[searchIndex - 1] == .space {
+                spacerIndex = searchIndex - 1
+            } else {
+                spacerIndex = searchIndex
+                lockedItems.insert(.space, at: spacerIndex)
+            }
+
+            if let bookmarksIndex {
+                lockedItems.insert(bookmarks, at: min(bookmarksIndex, spacerIndex))
+            }
+            if lockedItems != currentItems {
+                toolbar.itemIdentifiers = lockedItems
+            }
+        }
+
+        func toolbarImmovableItemIdentifiers(_ toolbar: NSToolbar) -> Set<NSToolbarItem.Identifier> {
+            // SwiftUI's disabled customization behavior skips the standard spacer identifiers.
+            Set(toolbarAllowedItemIdentifiers(toolbar)).subtracting([bookmarks])
+        }
+
+        func toolbar(_ toolbar: NSToolbar, itemIdentifier: NSToolbarItem.Identifier, canBeInsertedAt index: Int) -> Bool {
+            guard itemIdentifier == bookmarks,
+                  original?.toolbar?(toolbar, itemIdentifier: itemIdentifier, canBeInsertedAt: index) ?? true else {
+                return false
+            }
+            if index == NSNotFound { return true }
+
+            // Use the order after removing the dragged item. The slot immediately
+            // before Search is reserved for its fixed spacer.
+            let lockedItems = toolbar.itemIdentifiers.filter { $0 != bookmarks }
+            guard let searchIndex = lockedItems.firstIndex(of: search) else { return true }
+            return index < searchIndex
+        }
+
+        func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
+            original?.toolbarAllowedItemIdentifiers?(toolbar) ?? []
+        }
+
+        func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
+            original?.toolbarDefaultItemIdentifiers?(toolbar) ?? []
+        }
+
+        func toolbarSelectableItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
+            original?.toolbarSelectableItemIdentifiers?(toolbar) ?? []
+        }
+
+        func toolbar(_ toolbar: NSToolbar, itemForItemIdentifier identifier: NSToolbarItem.Identifier,
+                     willBeInsertedIntoToolbar insert: Bool) -> NSToolbarItem? {
+            original?.toolbar?(toolbar, itemForItemIdentifier: identifier, willBeInsertedIntoToolbar: insert)
+        }
+
+        func toolbarWillAddItem(_ notification: Notification) {
+            original?.toolbarWillAddItem?(notification)
+        }
+
+        func toolbarDidRemoveItem(_ notification: Notification) {
+            original?.toolbarDidRemoveItem?(notification)
+        }
     }
 }
 
@@ -132,10 +240,10 @@ private struct ToolbarSearchField: NSViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
 
     func makeNSView(context: Context) -> NSSearchField {
-        let field = NSSearchField()
+        let field = SearchField()
+        field.focus = focus
         field.placeholderString = "Search"
         field.delegate = context.coordinator
-        focus.field = field
         return field
     }
 
@@ -146,6 +254,20 @@ private struct ToolbarSearchField: NSViewRepresentable {
         }
         context.coordinator.wasShowingPane = showingPane
         if field.stringValue != text { field.stringValue = text }
+    }
+
+    private final class SearchField: NSSearchField {
+        weak var focus: ToolbarSearchFocus?
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            // The customization palette creates its own copy of the search field.
+            if window?.toolbar != nil {
+                focus?.field = self
+            } else if focus?.field === self {
+                focus?.field = nil
+            }
+        }
     }
 
     final class Coordinator: NSObject, NSSearchFieldDelegate {
